@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="fr" data-theme="fete">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- SEO : titre (≈ 50-60 caractères) et description (≈ 150-160 caractères) -->
+  <title>Lancer de dés en ligne gratuit – D4, D6, D8, D10, D12, D20, D100</title>
+  <meta name="description" content="Lancez des dés virtuels en ligne gratuitement : choisissez le nombre de dés et de faces (D6, D20, D100…). Tirage 100 % aléatoire, rapide, sans inscription.">
+  <link rel="canonical" href="https://www.votre-domaine.fr/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#7b2ff7">
+
+  <!-- Open Graph / réseaux sociaux -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Lance les Dés !">
+  <meta property="og:title" content="Lancer de dés en ligne gratuit – choisissez vos dés">
+  <meta property="og:description" content="Lancez 1 à 20 dés de 2 à 1000 faces en un clic. Idéal pour les jeux de société, le jeu de rôle et les soirées entre amis.">
+  <meta property="og:url" content="https://www.votre-domaine.fr/">
+  <meta property="og:image" content="https://www.votre-domaine.fr/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="site.webmanifest">
+
+  <!-- Polices : préconnexion pour la performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Données structurées (Schema.org) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Lance les Dés !",
+        "url": "https://www.votre-domaine.fr/",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Tous (navigateur web)",
+        "inLanguage": "fr",
+        "description": "Lanceur de dés virtuels en ligne : choisissez le nombre de dés et le nombre de faces.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Le lancer de dés est-il vraiment aléatoire ?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Oui. Chaque résultat est tiré avec crypto.getRandomValues(), le générateur cryptographique de votre navigateur, avec une méthode qui évite les biais : chaque face a exactement la même probabilité de sortir." }
+          },
+          {
+            "@type": "Question",
+            "name": "Combien de dés puis-je lancer en même temps ?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Vous pouvez lancer de 1 à 20 dés à la fois, chacun ayant de 2 à 1000 faces." }
+          },
+          {
+            "@type": "Question",
+            "name": "Que signifie 2D6 ou 1D20 ?",
+            "acceptedAnswer": { "@type": "Answer", "text": "C'est la notation des joueurs : le premier nombre indique combien de dés lancer, le nombre après le « D » indique le nombre de faces. 2D6 = deux dés à six faces, 1D20 = un dé à vingt faces." }
+          },
+          {
+            "@type": "Question",
+            "name": "Faut-il créer un compte ou installer une application ?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Non. Le site fonctionne directement dans le navigateur, sur ordinateur, tablette et smartphone, sans inscription." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#lanceur">Aller au lanceur de dés</a>
+
+  <header class="site-header">
+    <a class="logo" href="./" aria-label="Lance les Dés ! – accueil">
+      <span class="logo-dice" aria-hidden="true">🎲</span> Lance les Dés&nbsp;!
+    </a>
+    <div class="theme-picker" role="group" aria-label="Choisir une ambiance">
+      <button type="button" class="theme-btn" data-theme-choice="fete" aria-pressed="true" title="Fête foraine">🎪</button>
+      <button type="button" class="theme-btn" data-theme-choice="neon" aria-pressed="false" title="Néon arcade">🕹️</button>
+      <button type="button" class="theme-btn" data-theme-choice="tropical" aria-pressed="false" title="Tropical">🌴</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Lancer de dés en ligne <span class="highlight">gratuit</span></h1>
+      <p class="tagline">Choisissez vos dés, secouez… et que la chance soit avec vous&nbsp;! 🎉</p>
+    </section>
+
+    <section id="lanceur" class="roller card" aria-labelledby="titre-lanceur">
+      <h2 id="titre-lanceur" class="visually-hidden">Lanceur de dés</h2>
+
+      <form id="dice-form" class="controls" novalidate>
+        <div class="field">
+          <label for="dice-count">Nombre de dés</label>
+          <div class="stepper">
+            <button type="button" class="step" data-step="-1" aria-label="Retirer un dé">−</button>
+            <input id="dice-count" name="count" type="number" inputmode="numeric" min="1" max="20" value="2" required>
+            <button type="button" class="step" data-step="1" aria-label="Ajouter un dé">+</button>
+          </div>
+        </div>
+
+        <fieldset class="field">
+          <legend>Nombre de faces</legend>
+          <div class="presets" id="presets">
+            <button type="button" class="preset" data-faces="4">D4</button>
+            <button type="button" class="preset is-active" data-faces="6" aria-pressed="true">D6</button>
+            <button type="button" class="preset" data-faces="8">D8</button>
+            <button type="button" class="preset" data-faces="10">D10</button>
+            <button type="button" class="preset" data-faces="12">D12</button>
+            <button type="button" class="preset" data-faces="20">D20</button>
+            <button type="button" class="preset" data-faces="100">D100</button>
+          </div>
+          <label for="dice-faces" class="custom-label">ou personnalisé&nbsp;:</label>
+          <input id="dice-faces" name="faces" type="number" inputmode="numeric" min="2" max="1000" value="6" required>
+        </fieldset>
+
+        <p class="notation" aria-live="polite">Formule&nbsp;: <strong id="notation">2D6</strong></p>
+        <p class="error" id="form-error" role="alert" hidden></p>
+
+        <button type="submit" class="roll-btn" id="roll-btn">
+          <span aria-hidden="true">🎲</span> Lancer les dés&nbsp;!
+        </button>
+        <p class="hint">Astuce&nbsp;: appuyez sur <kbd>Espace</kbd> pour relancer.</p>
+      </form>
+
+      <div class="results">
+        <div class="tray" id="tray" aria-hidden="true"></div>
+        <div class="summary" id="summary" aria-live="polite" aria-atomic="true">
+          <p class="placeholder">Vos résultats apparaîtront ici ✨</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card history-card" aria-labelledby="titre-historique">
+      <div class="history-head">
+        <h2 id="titre-historique">Historique des lancers</h2>
+        <button type="button" class="link-btn" id="clear-history">Effacer</button>
+      </div>
+      <ol class="history" id="history"></ol>
+    </section>
+
+    <!-- Contenu éditorial : indispensable pour le référencement -->
+    <article class="card content">
+      <h2>Comment utiliser notre lanceur de dés virtuel&nbsp;?</h2>
+      <ol>
+        <li><strong>Choisissez le nombre de dés</strong> à lancer, de 1 à 20.</li>
+        <li><strong>Sélectionnez le type de dé</strong>&nbsp;: D4, D6, D8, D10, D12, D20, D100, ou saisissez un nombre de faces personnalisé (jusqu'à 1000).</li>
+        <li><strong>Cliquez sur «&nbsp;Lancer les dés&nbsp;»</strong>&nbsp;: chaque résultat s'affiche, avec le total, le minimum et le maximum.</li>
+      </ol>
+
+      <h2>Des dés pour tous les jeux</h2>
+      <div class="usecases">
+        <div class="usecase">
+          <span class="usecase-icon" aria-hidden="true">🎯</span>
+          <h3>Jeux de société</h3>
+          <p>Vous avez perdu les dés du Monopoly, du Yams ou du 421&nbsp;? Lancez 2 ou 5 dés à six faces directement sur votre téléphone.</p>
+        </div>
+        <div class="usecase">
+          <span class="usecase-icon" aria-hidden="true">🐉</span>
+          <h3>Jeux de rôle</h3>
+          <p>Pour Donjons&nbsp;&amp;&nbsp;Dragons, Pathfinder ou L'Appel de Cthulhu&nbsp;: D20 pour les tests, D100 pour les pourcentages, D4 à D12 pour les dégâts.</p>
+        </div>
+        <div class="usecase">
+          <span class="usecase-icon" aria-hidden="true">🍻</span>
+          <h3>Soirées et défis</h3>
+          <p>Tirages au sort, jeux à boire (avec modération&nbsp;!), gages ou choix du prochain joueur&nbsp;: laissez le hasard décider.</p>
+        </div>
+        <div class="usecase">
+          <span class="usecase-icon" aria-hidden="true">🏫</span>
+          <h3>École et probabilités</h3>
+          <p>Idéal pour illustrer les probabilités en classe&nbsp;: lancez plusieurs fois et observez la répartition des résultats.</p>
+        </div>
+      </div>
+
+      <h2>Questions fréquentes</h2>
+      <details>
+        <summary>Le lancer de dés est-il vraiment aléatoire&nbsp;?</summary>
+        <p>Oui. Chaque résultat est tiré avec <code>crypto.getRandomValues()</code>, le générateur cryptographique de votre navigateur, avec une méthode qui évite les biais&nbsp;: chaque face a exactement la même probabilité de sortir.</p>
+      </details>
+      <details>
+        <summary>Combien de dés puis-je lancer en même temps&nbsp;?</summary>
+        <p>Vous pouvez lancer de 1 à 20 dés à la fois, chacun ayant de 2 à 1000 faces.</p>
+      </details>
+      <details>
+        <summary>Que signifie 2D6 ou 1D20&nbsp;?</summary>
+        <p>C'est la notation des joueurs&nbsp;: le premier nombre indique combien de dés lancer, le nombre après le «&nbsp;D&nbsp;» indique le nombre de faces. 2D6 = deux dés à six faces, 1D20 = un dé à vingt faces.</p>
+      </details>
+      <details>
+        <summary>Faut-il créer un compte ou installer une application&nbsp;?</summary>
+        <p>Non. Le site fonctionne directement dans le navigateur, sur ordinateur, tablette et smartphone, sans inscription.</p>
+      </details>
+    </article>
+
+    <!-- Emplacement publicitaire réservé (évite les décalages de mise en page / CLS) -->
+    <!-- <aside class="ad-slot" aria-label="Publicité"></aside> -->
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year">2026</span> Lance les Dés&nbsp;! – Lanceur de dés en ligne gratuit.</p>
+    <p><a href="mentions-legales.html">Mentions légales</a></p>
+  </footer>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <script src="app.js" defer></script>
+</body>
+</html>
