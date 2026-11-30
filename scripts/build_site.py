@@ -67,6 +67,9 @@ L = {
         "c_note": "Liste établie automatiquement à partir de Wikidata (personnes ayant au moins 50 articles "
                   "Wikipédia et un lieu de sépulture géolocalisé). Elle n'est pas exhaustive et peut contenir "
                   "des erreurs : chaque nom renvoie vers sa fiche Wikidata.",
+        "c_note_local": "Ce pays étant très peuplé et moins couvert par les Wikipédia occidentales, "
+                        "le seuil y est abaissé : les personnalités ayant au moins 10 articles Wikipédia "
+                        "(5 si nécessaire) sont aussi incluses.",
         "bc": "av. J.-C.",
         "months": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
                    "septembre", "octobre", "novembre", "décembre"],
@@ -110,6 +113,9 @@ L = {
         "c_note": "This list is built automatically from Wikidata (people with at least 50 Wikipedia "
                   "articles and a geolocated burial place). It is not exhaustive and may contain errors: "
                   "each name links to its Wikidata entry.",
+        "c_note_local": "Because this country is very populous and less covered by Western Wikipedias, "
+                        "the threshold is lowered here: people with at least 10 Wikipedia articles "
+                        "(5 if needed) are also included.",
         "bc": "BC",
         "months": ["January", "February", "March", "April", "May", "June", "July", "August",
                    "September", "October", "November", "December"],
@@ -307,6 +313,7 @@ def country_page(lang, qid, c, slugs):
         f"<li><span><strong>{e(l10(p['name'], lang))}</strong><br><span class=\"muted\">{e(l10(p['burial']['name'], lang))}</span></span></li>"
         for p in famous)
 
+    local_note = " " + t["c_note_local"] if any(p["sitelinks"] < 50 for p in people) else ""
     playable = sum(1 for p in people if p.get("img")) >= MIN_PLAYABLE
     game_href = f"{root}{PREFIX[lang]}?c={qid}"
     play = f'<p><a class="button primary" href="{game_href}">{e(t["c_play"](name))}</a></p>' if playable else ""
@@ -342,7 +349,7 @@ def country_page(lang, qid, c, slugs):
   {top_block}
   <h2>{t['c_list']}</h2>
   {''.join(sections)}
-  <p class="muted note">{t['c_note']}</p>
+  <p class="muted note">{t['c_note']}{local_note}</p>
 </main>
 {footer(lang)}<script id="pts" type="application/json">{pts_json}</script>
 <script src="{root}vendor/maplibre/maplibre-gl.js"></script>

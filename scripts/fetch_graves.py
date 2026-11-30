@@ -3,6 +3,10 @@
 (libellés en français et en anglais, identifiant Wikidata du pays).
 
 Usage : python scripts/fetch_graves.py [min_sitelinks]
+
+En plus du seuil mondial, les pays les plus peuplés (population Wikidata,
+P1082) reçoivent un seuil abaissé : leurs personnalités sont souvent moins
+présentes dans les Wikipédia occidentales, donc sous-représentées.
 Source : Wikidata (données CC0) — https://query.wikidata.org
 
 La « notoriété » est approximée par le nombre d'articles Wikipédia
@@ -32,6 +36,27 @@ SELECT ?p ?b ?sl WHERE {
   FILTER(?sl >= %d)
 }
 """
+
+# Étape 1 bis : pays souverains actuels les plus peuplés (population Wikidata).
+POPULOUS_COUNT = 20
+Q_POPULOUS = """
+SELECT DISTINCT ?c ?pop WHERE {
+  ?c wdt:P31 wd:Q3624078 ; wdt:P1082 ?pop .
+  FILTER NOT EXISTS { ?c wdt:P576 [] }
+} ORDER BY DESC(?pop) LIMIT 60
+"""
+# Personnes inhumées dans un pays donné, avec un seuil de notoriété bas.
+Q_COUNTRY_PAIRS = """
+SELECT DISTINCT ?p ?sl WHERE {
+  ?b wdt:P17 wd:%s ; wdt:P625 [] .
+  ?p wdt:P119 ?b ; wdt:P31 wd:Q5 ; wikibase:sitelinks ?sl .
+  FILTER(?sl >= %d)
+}
+"""
+LOCAL_MIN = 10        # seuil abaissé pour les pays peuplés
+LOCAL_FLOOR = 5       # seuil de dernier recours si moins de LOCAL_TARGET personnes
+LOCAL_TARGET = 50
+LOCAL_MAX = 300       # plafond d'ajouts par pays
 
 # Étape 2 : détails pour un lot de personnes.
 Q_DETAILS = """
@@ -99,10 +124,56 @@ def km(a, b):
     return 2 * 6371 * math.asin(math.sqrt(h))
 
 
+Q_WATER = """
+SELECT DISTINCT ?b WHERE {
+  VALUES ?b { %s }
+  ?b wdt:P31/wdt:P279* wd:Q15324 .
+  # Wikidata classe parfois à tort des monuments comme « source » ou « puits
+  # sacré » : on garde tout lieu qui est aussi un édifice, une localité, un site
+  # archéologique ou un lieu de sépulture.
+  FILTER NOT EXISTS {
+    VALUES ?keep { wd:Q811979 wd:Q486972 wd:Q839954 wd:Q3240715 wd:Q39614 }
+    ?b wdt:P31/wdt:P279* ?keep .
+  }
+}
+"""
+
+
+def water_places(burial_qids):
+    """Lieux qui sont des étendues d'eau (mer, baie, lac...) : cendres dispersées
+    ou immersion. Leurs coordonnées (centre de la mer) et leur pays sont
+    arbitraires, on écarte donc ces personnes."""
+    ids, found = sorted(burial_qids), set()
+    for i in range(0, len(ids), 300):
+        rows = sparql(Q_WATER % " ".join("wd:" + x for x in ids[i:i + 300]))
+        found |= {qid(r["b"]["value"]) for r in rows}
+        time.sleep(1)
+    return found
+
+
 def main():
     pairs = sparql(Q_PAIRS % MIN_SITELINKS)
     sitelinks = {qid(r["p"]["value"]): int(r["sl"]["value"]) for r in pairs}
     print(f"{len(sitelinks)} personnes avec >= {MIN_SITELINKS} sitelinks et un P119")
+
+    populous = []
+    for r in sparql(Q_POPULOUS):
+        c = qid(r["c"]["value"])
+        if c not in populous:
+            populous.append(c)
+    for c in populous[:POPULOUS_COUNT]:
+        rows = sparql(Q_COUNTRY_PAIRS % (c, LOCAL_FLOOR))
+        cand = sorted({qid(r["p"]["value"]): int(r["sl"]["value"]) for r in rows}.items(),
+                      key=lambda kv: -kv[1])
+        strong = [kv for kv in cand if kv[1] >= LOCAL_MIN]
+        chosen = (strong if len(strong) >= LOCAL_TARGET else cand[:LOCAL_TARGET])[:LOCAL_MAX]
+        added = 0
+        for pid, sl in chosen:
+            if pid not in sitelinks:
+                sitelinks[pid] = sl
+                added += 1
+        print(f"  {c} : {added} personnes ajoutées (seuil local)")
+        time.sleep(1)
 
     ids = sorted(sitelinks)
     people = {}
@@ -165,6 +236,9 @@ def main():
             burials = [{**burials[0], "lat": precise["lat"], "lon": precise["lon"]}]
         p["burial"] = burials[0]
         out.append(p)
+    water = water_places({p["burial"]["qid"] for p in out})
+    out = [p for p in out if p["burial"]["qid"] not in water]
+    print(f"{len(water)} lieux de type étendue d'eau écartés")
     out.sort(key=lambda p: -p["sitelinks"])
     path = pathlib.Path(__file__).resolve().parent.parent / "site" / "data" / "graves.json"
     path.parent.mkdir(parents=True, exist_ok=True)

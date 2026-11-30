@@ -13,6 +13,7 @@ const STYLE_URL = "https://tiles.openfreemap.org/styles/liberty";
 // Le défi quotidien puise dans les ~400 personnalités les plus connues
 // (mesure : nombre d'articles Wikipédia) pour rester accessible au grand public.
 const POOLS = { daily: 400, easy: 300, hard: Infinity, country: Infinity };
+const GLOBAL_MIN_SITELINKS = 50;   // doit correspondre au seuil de fetch_graves.py
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -151,7 +152,10 @@ const modeLabel = (mode) => mode === "country" ? T.countryMode(countryName(COUNT
 // ---------- Partie ----------
 function newGame(mode) {
   let pool = DATA.people.filter((p) => p.img);
+  // Les personnalités ajoutées avec un seuil local (pays très peuplés) ne
+  // servent qu'au mode pays : les modes mondiaux gardent le seuil de notoriété global.
   if (mode === "country") pool = pool.filter((p) => p.burial.country === COUNTRY);
+  else pool = pool.filter((p) => p.sitelinks >= GLOBAL_MIN_SITELINKS);
   pool = pool.slice(0, POOLS[mode]);
   let picks, saved = null;
   if (mode === "daily") {

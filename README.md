@@ -50,7 +50,14 @@ URL absolues pour le sitemap et les balises hreflang (liens FR ↔ EN).
 ## Règles appliquées aux données
 
 - personne humaine (P31 = Q5) avec un lieu de sépulture (P119) géolocalisé (P625) ;
-- notoriété = nombre d'articles Wikipédia (sitelinks) ≥ seuil ;
+- notoriété = nombre d'articles Wikipédia (sitelinks) ≥ seuil (50 par défaut) ;
+- pour les 20 pays souverains les plus peuplés (population Wikidata, P1082),
+  seuil abaissé à 10 articles (5 si moins de 50 personnes), au plus 300 par
+  pays : ces personnalités sont sous-représentées dans les Wikipédia
+  occidentales. Elles n'apparaissent que dans les fiches pays et le mode par
+  pays ; défi du jour et modes libres restent au seuil de 50 ;
+- sépultures dans une étendue d'eau (cendres dispersées en mer, dans un
+  fleuve…) écartées : coordonnées (centre de la mer) et pays arbitraires ;
 - plusieurs lieux de sépulture à moins de 3 km (ex. « cimetière du Père-Lachaise »
   + « tombe de X ») : fusionnés ; plus éloignés (transfert de corps, cœur inhumé
   à part, ex. Napoléon, Chopin) : personne écartée car la réponse serait ambiguë ;
