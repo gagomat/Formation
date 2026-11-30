@@ -35,7 +35,6 @@ L = {
         "play": "Jouer",
         "countries": "Pays",
         "countries_dir": "pays",
-        "switch": "English",
         "daily": "Défi du jour", "easy": "Libre · facile", "hard": "Libre · expert",
         "hint": "Indice : le pays (−30 %)",
         "click": "Cliquez sur la carte",
@@ -82,7 +81,6 @@ L = {
         "play": "Play",
         "countries": "Countries",
         "countries_dir": "countries",
-        "switch": "Français",
         "daily": "Daily challenge", "easy": "Free play · easy", "hard": "Free play · expert",
         "hint": "Hint: the country (−30%)",
         "click": "Click on the map",
@@ -120,10 +118,109 @@ L = {
         "months": ["January", "February", "March", "April", "May", "June", "July", "August",
                    "September", "October", "November", "December"],
     },
+    "es": {
+        "site": "¿Dónde descansa?",
+        "tagline": "El juego de las tumbas famosas",
+        "game_desc": "Una celebridad, un mapa del mundo: adivina dónde está enterrada. "
+                     "Reto diario de 5 rondas con datos abiertos de Wikidata.",
+        "play": "Jugar",
+        "countries": "Países",
+        "countries_dir": "paises",
+        "daily": "Reto del día", "easy": "Libre · fácil", "hard": "Libre · experto",
+        "hint": "Pista: el país (−30 %)",
+        "click": "Haz clic en el mapa",
+        "next": "Siguiente ronda",
+        "result": "Resultado",
+        "copy": "Copiar mi resultado",
+        "again": "Jugar de nuevo",
+        "map_label": "Mapa del mundo: haz clic para colocar tu respuesta",
+        "credits": 'Datos: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · '
+                   'Fotos: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> '
+                   '(licencia indicada en cada archivo) · Mapa: '
+                   '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, '
+                   '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores de OpenStreetMap</a>',
+        "idx_title": "Tumbas famosas por país",
+        "idx_intro": "¿Dónde están enterradas las celebridades de todo el mundo? Elige un país para ver el "
+                     "mapa de sus tumbas y jugar solo con ese país.",
+        "n_people": lambda n: f"{n} {'personalidades' if n > 1 else 'personalidad'}",
+        "c_title": lambda c: f"Tumbas famosas: {c}",
+        "c_meta": lambda c, n, top: f"{c}: ¿dónde están enterradas las celebridades? Mapa de {n} tumbas famosas"
+                                    + (f": {top}…" if top else "."),
+        "c_intro": lambda c, n, m: f"{c}: <strong>{n} {'personalidades' if n > 1 else 'personalidad'}</strong> de nuestra base "
+                                   f"{'descansan' if n > 1 else 'descansa'} aquí, en <strong>{m} "
+                                   f"{'lugares distintos' if m > 1 else 'lugar'}</strong>.",
+        "c_top_places": "Lugares con más tumbas",
+        "c_famous": "Entre las más conocidas",
+        "c_play": lambda c: "Jugar con este país ▸",
+        "c_list": "Todas las tumbas, por lugar",
+        "c_back": "← Todos los países",
+        "c_note": "Lista elaborada automáticamente a partir de Wikidata (personas con al menos 50 artículos "
+                  "en Wikipedia y un lugar de sepultura geolocalizado). No es exhaustiva y puede contener "
+                  "errores: cada nombre enlaza a su ficha de Wikidata.",
+        "c_note_local": "Como este país es muy poblado y está menos cubierto por las Wikipedias occidentales, "
+                        "el umbral es más bajo: también se incluyen personas con al menos 10 artículos "
+                        "en Wikipedia (5 si es necesario).",
+        "bc": "a. C.",
+        "day1": "1",
+        "months": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
+                   "septiembre", "octubre", "noviembre", "diciembre"],
+    },
+    "pt": {
+        "site": "Onde descansa?",
+        "tagline": "O jogo dos túmulos famosos",
+        "game_desc": "Uma celebridade, um mapa-múndi: adivinhe onde ela está enterrada. "
+                     "Desafio diário de 5 rodadas com dados abertos do Wikidata.",
+        "play": "Jogar",
+        "countries": "Países",
+        "countries_dir": "paises",
+        "daily": "Desafio do dia", "easy": "Livre · fácil", "hard": "Livre · especialista",
+        "hint": "Dica: o país (−30%)",
+        "click": "Clique no mapa",
+        "next": "Próxima rodada",
+        "result": "Resultado",
+        "copy": "Copiar meu resultado",
+        "again": "Jogar de novo",
+        "map_label": "Mapa-múndi: clique para marcar sua resposta",
+        "credits": 'Dados: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · '
+                   'Fotos: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> '
+                   '(licença indicada em cada arquivo) · Mapa: '
+                   '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, '
+                   '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores do OpenStreetMap</a>',
+        "idx_title": "Túmulos famosos por país",
+        "idx_intro": "Onde estão enterradas as celebridades do mundo todo? Escolha um país para ver o mapa "
+                     "dos túmulos e jogar só com esse país.",
+        "n_people": lambda n: f"{n} {'personalidades' if n > 1 else 'personalidade'}",
+        "c_title": lambda c: f"Túmulos famosos: {c}",
+        "c_meta": lambda c, n, top: f"{c}: onde estão enterradas as celebridades? Mapa de {n} túmulos famosos"
+                                    + (f": {top}…" if top else "."),
+        "c_intro": lambda c, n, m: f"{c}: <strong>{n} {'personalidades' if n > 1 else 'personalidade'}</strong> da nossa base "
+                                   f"{'descansam' if n > 1 else 'descansa'} aqui, em <strong>{m} "
+                                   f"{'locais diferentes' if m > 1 else 'local'}</strong>.",
+        "c_top_places": "Locais com mais túmulos",
+        "c_famous": "Entre as mais conhecidas",
+        "c_play": lambda c: "Jogar com este país ▸",
+        "c_list": "Todos os túmulos, por local",
+        "c_back": "← Todos os países",
+        "c_note": "Lista gerada automaticamente a partir do Wikidata (pessoas com pelo menos 50 artigos "
+                  "na Wikipédia e um local de sepultamento geolocalizado). Não é exaustiva e pode conter "
+                  "erros: cada nome leva à sua ficha no Wikidata.",
+        "c_note_local": "Como este país é muito populoso e menos coberto pelas Wikipédias ocidentais, "
+                        "o limite é menor aqui: também são incluídas pessoas com pelo menos 10 artigos "
+                        "na Wikipédia (5 se necessário).",
+        "bc": "a.C.",
+        "day1": "1º",
+        "months": ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto",
+                   "setembro", "outubro", "novembro", "dezembro"],
+    },
 }
 
 # Préfixe d'URL de chaque langue (le français est à la racine).
-PREFIX = {"fr": "", "en": "en/"}
+PREFIX = {"fr": "", "en": "en/", "es": "es/", "pt": "pt/"}
+
+
+def depth(prefix):
+    """Chemin relatif vers la racine depuis le dossier d'une langue."""
+    return "../" * prefix.count("/")
 
 
 def e(s):
@@ -152,6 +249,8 @@ def fmt_date(iso, lang):
     month = L[lang]["months"][m - 1]
     if lang == "en":
         return f"{month} {d}, {year}"
+    if lang in ("es", "pt"):
+        return f"{L[lang]['day1'] if d == 1 else d} de {month} de {year}"
     return f"{'1er' if d == 1 else d} {month} {year}"
 
 
@@ -182,17 +281,23 @@ def head(lang, title, desc, root, alternates, extra=""):
 """
 
 
-def header(lang, root, switch_href, current):
+LANG_NAMES = {"fr": "Français", "en": "English", "es": "Español", "pt": "Português"}
+
+
+def header(lang, root, alternates, current):
     t = L[lang]
-    home = f"{root}{PREFIX[lang]}"
+    home = f"{root}{PREFIX[lang]}" or "./"
     cdir = f"{root}{PREFIX[lang]}{t['countries_dir']}/"
-    other = "en" if lang == "fr" else "fr"
+    langs = " ".join(
+        f'<a href="{root}{alternates[lg]}" hreflang="{lg}" lang="{lg}">{lg.upper()}</a>' if lg != lang
+        else f'<span aria-current="true" title="{LANG_NAMES[lg]}">{lg.upper()}</span>'
+        for lg in L)
     return f"""<header class="top">
-  <a class="brand" href="{home or './'}">⚰️ {e(t['site'])}</a>
+  <a class="brand" href="{home}">⚰️ {e(t['site'])}</a>
   <nav class="site-nav">
-    <a href="{home or './'}"{' aria-current="page"' if current == 'play' else ''}>{t['play']}</a>
+    <a href="{home}"{' aria-current="page"' if current == 'play' else ''}>{t['play']}</a>
     <a href="{cdir}"{' aria-current="page"' if current == 'countries' else ''}>{t['countries']}</a>
-    <a href="{switch_href}" hreflang="{other}" lang="{other}">{t['switch']}</a>
+    <span class="langs">{langs}</span>
   </nav>
 </header>
 """
@@ -204,11 +309,10 @@ def footer(lang):
 
 def game_page(lang):
     t = L[lang]
-    root = "" if lang == "fr" else "../"
-    alternates = {"fr": "", "en": "en/"}
-    switch = "en/" if lang == "fr" else "../"
+    root = depth(PREFIX[lang])
+    alternates = {lg: PREFIX[lg] for lg in L}
     return head(lang, f"{t['site']} — {t['tagline']}", t["game_desc"], root, alternates) + f"""<body class="game-page" data-root="{root}">
-{header(lang, root, switch, 'play')}
+{header(lang, root, alternates, 'play')}
 <div class="modes-bar">
   <nav class="modes" aria-label="Mode">
     <button data-mode="daily" class="active">{t['daily']}</button>
@@ -262,17 +366,15 @@ def game_page(lang):
 
 def country_index(lang, countries, slugs):
     t = L[lang]
-    root = "../" if lang == "fr" else "../../"
+    root = depth(PREFIX[lang]) + "../"
     alternates = {lg: f"{PREFIX[lg]}{L[lg]['countries_dir']}/" for lg in L}
-    other = "en" if lang == "fr" else "fr"
-    switch = f"{root}{alternates[other]}"
     items = sorted(countries.items(), key=lambda kv: (-len(kv[1]["people"]), l10(kv[1]["label"], lang)))
     lis = "\n".join(
         f'    <li><a href="{slugs[lang][q]}.html">{e(l10(c["label"], lang))}</a> '
         f'<span class="muted">{t["n_people"](len(c["people"]))}</span></li>'
         for q, c in items)
     return head(lang, f"{t['idx_title']} — {t['site']}", t["idx_intro"], root, alternates) + f"""<body>
-{header(lang, root, switch, 'countries')}
+{header(lang, root, alternates, 'countries')}
 <main class="page">
   <h1>{t['idx_title']}</h1>
   <p class="lead">{t['idx_intro']}</p>
@@ -287,12 +389,10 @@ def country_index(lang, countries, slugs):
 
 def country_page(lang, qid, c, slugs):
     t = L[lang]
-    root = "../" if lang == "fr" else "../../"
+    root = depth(PREFIX[lang]) + "../"
     name = l10(c["label"], lang)
     people = c["people"]
     alternates = {lg: f"{PREFIX[lg]}{L[lg]['countries_dir']}/{slugs[lg][qid]}.html" for lg in L}
-    other = "en" if lang == "fr" else "fr"
-    switch = f"{root}{alternates[other]}"
 
     by_place = defaultdict(list)
     for p in people:
@@ -337,7 +437,7 @@ def country_page(lang, qid, c, slugs):
 
     return head(lang, f"{t['c_title'](name)} — {t['site']}", t["c_meta"](name, len(people), top_names),
                 root, alternates) + f"""<body>
-{header(lang, root, switch, 'countries')}
+{header(lang, root, alternates, 'countries')}
 <main class="page">
   <p><a href="./">{t['c_back']}</a></p>
   <h1>{e(t['c_title'](name))}</h1>
@@ -378,7 +478,7 @@ def main():
             slugs[lang][q] = s if used[s] == 1 else f"{s}-{q.lower()}"
 
     # Nettoyage des pages générées précédemment.
-    for d in (SITE / "pays", SITE / "en"):
+    for d in [SITE / "pays"] + [SITE / PREFIX[lg] for lg in L if PREFIX[lg]]:
         if d.exists():
             shutil.rmtree(d)
 

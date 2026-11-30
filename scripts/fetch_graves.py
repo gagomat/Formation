@@ -151,6 +151,46 @@ def water_places(burial_qids):
     return found
 
 
+# Langues supplémentaires (en plus du français et de l'anglais).
+EXTRA_LANGS = ["es", "pt"]
+Q_LABELS = """
+SELECT ?x ?l ?lm ?d WHERE {
+  VALUES ?x { %s }
+  OPTIONAL { ?x rdfs:label ?l FILTER(LANG(?l) = "%s") }
+  OPTIONAL { ?x rdfs:label ?lm FILTER(LANG(?lm) = "mul") }
+  OPTIONAL { ?x schema:description ?d FILTER(LANG(?d) = "%s") }
+}
+"""
+
+
+def add_languages(data, langs=EXTRA_LANGS):
+    """Ajoute les libellés (et descriptions des personnes) dans d'autres langues.
+    Repli : libellé multilingue (« mul ») de Wikidata, sinon rien (le site
+    retombera sur l'anglais)."""
+    objs = {}
+    for p in data["people"]:
+        objs.setdefault(p["qid"], []).append((p["name"], p["desc"]))
+        objs.setdefault(p["burial"]["qid"], []).append((p["burial"]["name"], None))
+    for q, c in data["countries"].items():
+        objs.setdefault(q, []).append((c, None))
+    ids = sorted(objs)
+    for lang in langs:
+        for i in range(0, len(ids), 300):
+            chunk = ids[i:i + 300]
+            rows = sparql(Q_LABELS % (" ".join("wd:" + x for x in chunk), lang, lang))
+            for r in rows:
+                q = qid(r["x"]["value"])
+                label = v(r, "l") or v(r, "lm")
+                desc = v(r, "d")
+                for name, d in objs[q]:
+                    if label:
+                        name[lang] = label
+                    if d is not None and desc:
+                        d[lang] = desc
+            print(f"  libellés {lang} : {min(i + 300, len(ids))}/{len(ids)}")
+            time.sleep(1)
+
+
 def main():
     pairs = sparql(Q_PAIRS % MIN_SITELINKS)
     sitelinks = {qid(r["p"]["value"]): int(r["sl"]["value"]) for r in pairs}
@@ -244,6 +284,7 @@ def main():
     path.parent.mkdir(parents=True, exist_ok=True)
     used = {p["burial"]["country"] for p in out}
     data = {"countries": {k: c for k, c in countries.items() if k in used}, "people": out}
+    add_languages(data)
     path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     print(f"{len(out)} personnalités retenues -> {path}")
 

@@ -1,7 +1,9 @@
 "use strict";
 
-const LANG = document.documentElement.lang === "en" ? "en" : "fr";
+const LANG = window.I18N[document.documentElement.lang] ? document.documentElement.lang : "en";
 const T = window.I18N[LANG];
+// Le français met une espace avant les deux-points, pas les autres langues.
+const COLON = LANG === "fr" ? "\u00a0: " : ": ";
 const ROOT = document.body.dataset.root || "";        // chemin relatif vers la racine du site
 const ROUNDS = 5;
 const MAX_POINTS = 5000;
@@ -138,7 +140,10 @@ function fmtDate(iso) {
   // Avant 1583, Wikidata convertit en calendrier grégorien : le jour différerait
   // de celui des livres d'histoire (julien). On n'affiche que l'année.
   if (!m || !d || (m === 1 && d === 1) || neg || y < 1583) return year;
-  return T.dateOrder === "mdy" ? `${T.months[m - 1]} ${d}, ${year}` : `${d === 1 ? T.day1 : d} ${T.months[m - 1]} ${year}`;
+  const day = d === 1 ? T.day1 : d;
+  if (T.dateOrder === "mdy") return `${T.months[m - 1]} ${d}, ${year}`;
+  if (T.dateOrder === "dmy-de") return `${day} de ${T.months[m - 1]} de ${year}`;
+  return `${day} ${T.months[m - 1]} ${year}`;
 }
 const thumb = (url, w = 480) => url ? url.replace(/^http:/, "https:") + `?width=${w}` : "";
 const fmtKm = (km) => km < 1 ? `${Math.round(km * 1000)} m` : `${Math.round(km).toLocaleString(T.locale)} km`;
@@ -189,14 +194,14 @@ function showRound() {
   $("round").textContent = `${modeLabel(state.mode)} · ${T.round(state.i + 1, state.people.length)}`;
   $("photo").src = thumb(p.img); $("photo").alt = T.portrait(L10(p.name));
   const file = decodeURIComponent(p.img.split("/").pop());
-  $("photo-credit").innerHTML = `${T.image} : <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file)}" target="_blank" rel="noopener">Wikimedia Commons</a>`;
+  $("photo-credit").innerHTML = `${T.image}${COLON}<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file)}" target="_blank" rel="noopener">Wikimedia Commons</a>`;
   $("name").textContent = L10(p.name);
   $("dates").textContent = `${fmtDate(p.birth)} – ${fmtDate(p.death)}`;
   $("desc").textContent = capital(L10(p.desc));
   const showHint = state.mode !== "country" && p.burial.country;
   $("hint").hidden = !showHint; $("hint").disabled = false; $("hint").textContent = T.hint;
   $("guess").hidden = false; $("guess").disabled = true; $("guess").textContent = T.clickMap;
-  $("running").textContent = state.results.length ? `${T.runningTotal} : ${fmtN(total())} ${T.pts}` : "";
+  $("running").textContent = state.results.length ? `${T.runningTotal}${COLON}${fmtN(total())} ${T.pts}` : "";
   if (state.mode === "country") fitCountry(); else map.jumpTo({ center: [10, 30], zoom: 1 });
 }
 
@@ -239,7 +244,7 @@ function reveal() {
     `<a href="https://www.wikidata.org/wiki/${p.burial.qid}" target="_blank" rel="noopener">${T.place}</a> · ` +
     `<a href="https://www.openstreetmap.org/?mlat=${p.burial.lat}&mlon=${p.burial.lon}#map=16/${p.burial.lat}/${p.burial.lon}" target="_blank" rel="noopener">${T.osm}</a>`;
   $("next").textContent = state.finished ? T.seeResult : T.next;
-  $("running").textContent = `${T.total} : ${fmtN(total())} / ${fmtN(state.people.length * MAX_POINTS)} ${T.pts}`;
+  $("running").textContent = `${T.total}${COLON}${fmtN(total())} / ${fmtN(state.people.length * MAX_POINTS)} ${T.pts}`;
   $("result").scrollIntoView({ block: "nearest", behavior: "smooth" });
 }
 

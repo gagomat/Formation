@@ -1,6 +1,6 @@
-# Où repose-t-il ? / Where Do They Rest?
+# Où repose-t-il ? / Where Do They Rest? / ¿Dónde descansa? / Onde descansa?
 
-Jeu de géolocalisation des tombes célèbres, en français et en anglais.
+Jeu de géolocalisation des tombes célèbres, en français, anglais, espagnol et portugais.
 Une personnalité décédée s'affiche (photo, dates, description) : le joueur clique
 sur la carte du monde à l'endroit où il pense qu'elle est enterrée. Score de
 0 à 5 000 points selon la distance, 5 manches par partie.
@@ -11,7 +11,7 @@ sur la carte du monde à l'endroit où il pense qu'elle est enterrée. Score de
 - **Libre · expert** : tirage parmi toutes.
 - **Par pays** : `?c=<QID Wikidata du pays>` (lien depuis chaque fiche pays).
 - Indice optionnel : le pays (score × 0,7).
-- **Fiches pays** (FR + EN) : carte des sépultures, personnalités les plus
+- **Fiches pays** (FR, EN, ES, PT) : carte des sépultures, personnalités les plus
   connues, lieux les plus représentés, liste complète par lieu.
 
 ## Structure
@@ -19,9 +19,10 @@ sur la carte du monde à l'endroit où il pense qu'elle est enterrée. Score de
 ```
 site/                    site statique, à déposer tel quel sur un hébergeur
   index.html             jeu en français         (généré)
-  en/index.html          jeu en anglais          (généré)
+  en/, es/, pt/          jeu dans les autres langues (généré)
   pays/…                 fiches pays en français (généré)
   en/countries/…         fiches pays en anglais  (généré)
+  es/paises/…, pt/paises/…  fiches pays en espagnol / portugais (généré)
   app.js, i18n.js        logique et textes du jeu
   country.js             carte des fiches pays
   style.css
@@ -45,7 +46,15 @@ cd site && python3 -m http.server 8000 # test local : http://localhost:8000
 ```
 
 `SITE_URL` est nécessaire une fois le nom de domaine choisi : Google exige des
-URL absolues pour le sitemap et les balises hreflang (liens FR ↔ EN).
+URL absolues pour le sitemap et les balises hreflang (liens entre les langues).
+
+## Langues
+
+Textes de l'interface : `site/i18n.js` (jeu) et le dictionnaire `L` de
+`scripts/build_site.py` (pages). Noms, descriptions et lieux viennent de
+Wikidata dans chaque langue ; s'il manque une traduction, l'anglais est
+affiché. Les traductions espagnole et portugaise de l'interface n'ont pas été
+relues par un locuteur natif.
 
 ## Règles appliquées aux données
 

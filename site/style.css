@@ -118,3 +118,7 @@ button.secondary { background: transparent; color: var(--ink); border-color: var
   .country-map { height: 340px; }
   .page h1 { font-size: 1.5rem; }
 }
+
+/* Sélecteur de langue */
+.langs { display: inline-flex; gap: 8px; font-size: .9rem; }
+.langs span[aria-current] { font-weight: 700; color: var(--ink); }
