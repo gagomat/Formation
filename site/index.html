@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Où repose-t-il ? — Le jeu des tombes célèbres</title>
+  <meta name="description" content="Une personnalité, une carte du monde : devinez où elle est enterrée. Défi quotidien de 5 manches, données ouvertes Wikidata.">
+  <meta property="og:title" content="Où repose-t-il ? — Le jeu des tombes célèbres">
+  <meta property="og:description" content="Devinez sur la carte où sont enterrées les personnalités. Un nouveau défi chaque jour.">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>⚰️ Où repose-t-il&nbsp;?</h1>
+    <nav class="modes" aria-label="Mode de jeu">
+      <button data-mode="daily" class="active">Défi du jour</button>
+      <button data-mode="easy">Libre · facile</button>
+      <button data-mode="hard">Libre · expert</button>
+    </nav>
+  </header>
+
+  <main class="game">
+    <aside class="card" id="card">
+      <div class="round" id="round">Chargement…</div>
+      <figure class="portrait">
+        <img id="photo" alt="" referrerpolicy="no-referrer">
+        <figcaption id="photo-credit"></figcaption>
+      </figure>
+      <h2 id="name"></h2>
+      <p class="dates" id="dates"></p>
+      <p class="desc" id="desc"></p>
+
+      <div class="actions">
+        <button id="hint" class="secondary">Indice : le pays (−30 %)</button>
+        <button id="guess" class="primary" disabled>Cliquez sur la carte</button>
+      </div>
+
+      <div id="result" class="result" hidden>
+        <p class="score" id="score"></p>
+        <p id="answer"></p>
+        <p class="links" id="links"></p>
+        <button id="next" class="primary">Manche suivante</button>
+      </div>
+
+      <div id="summary" class="summary" hidden>
+        <h2>Résultat</h2>
+        <p class="total" id="total"></p>
+        <pre id="share-text"></pre>
+        <button id="share" class="primary">Copier mon résultat</button>
+        <p class="muted" id="comeback"></p>
+      </div>
+
+      <p class="total-running" id="running"></p>
+    </aside>
+
+    <section class="map-wrap">
+      <div id="map" role="application" aria-label="Carte du monde : cliquez pour placer votre réponse"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    Données : <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) ·
+    Photos : <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (licences indiquées sur chaque fichier) ·
+    Fond de carte © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">contributeurs OpenStreetMap</a>
+  </footer>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
