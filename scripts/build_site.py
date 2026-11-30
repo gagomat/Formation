@@ -1,0 +1,403 @@
+"""Génère les pages HTML du site à partir de site/data/graves.json.
+
+    python scripts/build_site.py                     # sans URL publique
+    SITE_URL=https://exemple.com python scripts/build_site.py
+
+Pages produites (dans site/) :
+    index.html                 jeu (français)
+    en/index.html              jeu (anglais)
+    pays/index.html            liste des pays (français)
+    pays/<slug>.html           une fiche par pays (français)
+    en/countries/index.html    liste des pays (anglais)
+    en/countries/<slug>.html   une fiche par pays (anglais)
+    sitemap.xml, robots.txt    seulement si SITE_URL est défini (URL absolues requises)
+"""
+import html
+import json
+import os
+import pathlib
+import re
+import shutil
+import unicodedata
+from collections import Counter, defaultdict
+
+SITE = pathlib.Path(__file__).resolve().parent.parent / "site"
+SITE_URL = os.environ.get("SITE_URL", "").rstrip("/")
+MIN_PEOPLE = 3        # en dessous, pas de fiche pays (contenu trop mince)
+MIN_PLAYABLE = 5      # minimum de personnalités avec photo pour proposer le jeu du pays
+
+L = {
+    "fr": {
+        "site": "Où repose-t-il ?",
+        "tagline": "Le jeu des tombes célèbres",
+        "game_desc": "Une personnalité, une carte du monde : devinez où elle est enterrée. "
+                     "Défi quotidien de 5 manches, données ouvertes Wikidata.",
+        "play": "Jouer",
+        "countries": "Pays",
+        "countries_dir": "pays",
+        "switch": "English",
+        "daily": "Défi du jour", "easy": "Libre · facile", "hard": "Libre · expert",
+        "hint": "Indice : le pays (−30 %)",
+        "click": "Cliquez sur la carte",
+        "next": "Manche suivante",
+        "result": "Résultat",
+        "copy": "Copier mon résultat",
+        "again": "Rejouer",
+        "map_label": "Carte du monde : cliquez pour placer votre réponse",
+        "credits": 'Données : <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · '
+                   'Photos : <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> '
+                   '(licences indiquées sur chaque fichier) · Carte : '
+                   '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, '
+                   '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">contributeurs OpenStreetMap</a>',
+        "idx_title": "Tombes célèbres par pays",
+        "idx_intro": "Où reposent les personnalités du monde entier ? Choisissez un pays pour voir la carte "
+                     "de leurs sépultures et jouer uniquement avec ce pays.",
+        "n_people": lambda n: f"{n} personnalité{'s' if n > 1 else ''}",
+        "c_title": lambda c: f"Tombes célèbres : {c}",
+        "c_meta": lambda c, n, top: f"{c} : où sont enterrées les personnalités ? Carte de {n} sépultures célèbres"
+                                    + (f" : {top}…" if top else "."),
+        "c_intro": lambda c, n, m: f"{c} : <strong>{n} personnalité{'s' if n > 1 else ''}</strong> de notre base "
+                                   f"{'y reposent' if n > 1 else 'y repose'}, dans <strong>{m} lieu{'x' if m > 1 else ''}</strong> "
+                                   f"différent{'s' if m > 1 else ''}.",
+        "c_top_places": "Lieux les plus représentés",
+        "c_famous": "Parmi les plus connues",
+        "c_play": lambda c: f"Jouer avec ce pays ▸",
+        "c_list": "Toutes les sépultures, par lieu",
+        "c_back": "← Tous les pays",
+        "c_note": "Liste établie automatiquement à partir de Wikidata (personnes ayant au moins 50 articles "
+                  "Wikipédia et un lieu de sépulture géolocalisé). Elle n'est pas exhaustive et peut contenir "
+                  "des erreurs : chaque nom renvoie vers sa fiche Wikidata.",
+        "bc": "av. J.-C.",
+        "months": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
+                   "septembre", "octobre", "novembre", "décembre"],
+    },
+    "en": {
+        "site": "Where Do They Rest?",
+        "tagline": "The famous graves game",
+        "game_desc": "One famous person, one world map: guess where they are buried. "
+                     "A 5-round daily challenge built on Wikidata open data.",
+        "play": "Play",
+        "countries": "Countries",
+        "countries_dir": "countries",
+        "switch": "Français",
+        "daily": "Daily challenge", "easy": "Free play · easy", "hard": "Free play · expert",
+        "hint": "Hint: the country (−30%)",
+        "click": "Click on the map",
+        "next": "Next round",
+        "result": "Result",
+        "copy": "Copy my result",
+        "again": "Play again",
+        "map_label": "World map: click to place your guess",
+        "credits": 'Data: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · '
+                   'Photos: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> '
+                   '(license shown on each file) · Map: '
+                   '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, '
+                   '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>',
+        "idx_title": "Famous graves by country",
+        "idx_intro": "Where are the world's famous people buried? Pick a country to see a map of their "
+                     "graves and play with that country only.",
+        "n_people": lambda n: f"{n} {'people' if n > 1 else 'person'}",
+        "c_title": lambda c: f"Famous graves: {c}",
+        "c_meta": lambda c, n, top: f"{c}: where are famous people buried? Map of {n} notable graves"
+                                    + (f": {top}…" if top else "."),
+        "c_intro": lambda c, n, m: f"{c}: <strong>{n} notable {'people' if n > 1 else 'person'}</strong> from our database "
+                                   f"{'rest' if n > 1 else 'rests'} here, across <strong>{m} different place{'s' if m > 1 else ''}</strong>.",
+        "c_top_places": "Most represented places",
+        "c_famous": "Among the best known",
+        "c_play": lambda c: "Play this country ▸",
+        "c_list": "All graves, by place",
+        "c_back": "← All countries",
+        "c_note": "This list is built automatically from Wikidata (people with at least 50 Wikipedia "
+                  "articles and a geolocated burial place). It is not exhaustive and may contain errors: "
+                  "each name links to its Wikidata entry.",
+        "bc": "BC",
+        "months": ["January", "February", "March", "April", "May", "June", "July", "August",
+                   "September", "October", "November", "December"],
+    },
+}
+
+# Préfixe d'URL de chaque langue (le français est à la racine).
+PREFIX = {"fr": "", "en": "en/"}
+
+
+def e(s):
+    return html.escape(s or "", quote=True)
+
+
+def l10(obj, lang):
+    return (obj or {}).get(lang) or (obj or {}).get("en") or (obj or {}).get("fr") or ""
+
+
+def slugify(s):
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-") or "x"
+
+
+def fmt_date(iso, lang):
+    """Mêmes règles que app.js : année seule avant 1583, au 1er janvier, et av. J.-C."""
+    if not iso:
+        return "?"
+    neg = iso.startswith("-")
+    parts = [int(x) for x in iso.lstrip("-").split("-")]
+    y, m, d = (parts + [0, 0])[:3]
+    year = f"{y + 1} {L[lang]['bc']}" if neg else str(y)
+    if neg or y < 1583 or not m or not d or (m == 1 and d == 1):
+        return year
+    month = L[lang]["months"][m - 1]
+    if lang == "en":
+        return f"{month} {d}, {year}"
+    return f"{'1er' if d == 1 else d} {month} {year}"
+
+
+def thumb(url, w):
+    return (url or "").replace("http:", "https:", 1) + f"?width={w}"
+
+
+def head(lang, title, desc, root, alternates, extra=""):
+    alt = ""
+    canon = ""
+    if SITE_URL:
+        for lg, path in alternates.items():
+            alt += f'  <link rel="alternate" hreflang="{lg}" href="{SITE_URL}/{path}">\n'
+        alt += f'  <link rel="alternate" hreflang="x-default" href="{SITE_URL}/{alternates["en"]}">\n'
+        canon = f'  <link rel="canonical" href="{SITE_URL}/{alternates[lang]}">\n'
+    return f"""<!doctype html>
+<html lang="{lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{e(title)}</title>
+  <meta name="description" content="{e(desc)}">
+  <meta property="og:title" content="{e(title)}">
+  <meta property="og:description" content="{e(desc)}">
+{canon}{alt}  <link rel="stylesheet" href="{root}vendor/maplibre/maplibre-gl.css">
+  <link rel="stylesheet" href="{root}style.css">
+{extra}</head>
+"""
+
+
+def header(lang, root, switch_href, current):
+    t = L[lang]
+    home = f"{root}{PREFIX[lang]}"
+    cdir = f"{root}{PREFIX[lang]}{t['countries_dir']}/"
+    other = "en" if lang == "fr" else "fr"
+    return f"""<header class="top">
+  <a class="brand" href="{home or './'}">⚰️ {e(t['site'])}</a>
+  <nav class="site-nav">
+    <a href="{home or './'}"{' aria-current="page"' if current == 'play' else ''}>{t['play']}</a>
+    <a href="{cdir}"{' aria-current="page"' if current == 'countries' else ''}>{t['countries']}</a>
+    <a href="{switch_href}" hreflang="{other}" lang="{other}">{t['switch']}</a>
+  </nav>
+</header>
+"""
+
+
+def footer(lang):
+    return f'<footer class="foot">{L[lang]["credits"]}</footer>\n'
+
+
+def game_page(lang):
+    t = L[lang]
+    root = "" if lang == "fr" else "../"
+    alternates = {"fr": "", "en": "en/"}
+    switch = "en/" if lang == "fr" else "../"
+    return head(lang, f"{t['site']} — {t['tagline']}", t["game_desc"], root, alternates) + f"""<body class="game-page" data-root="{root}">
+{header(lang, root, switch, 'play')}
+<div class="modes-bar">
+  <nav class="modes" aria-label="Mode">
+    <button data-mode="daily" class="active">{t['daily']}</button>
+    <button data-mode="easy">{t['easy']}</button>
+    <button data-mode="hard">{t['hard']}</button>
+  </nav>
+</div>
+<main class="game">
+  <aside class="card" id="card">
+    <div class="round" id="round"></div>
+    <figure class="portrait">
+      <img id="photo" alt="" referrerpolicy="no-referrer">
+      <figcaption id="photo-credit"></figcaption>
+    </figure>
+    <h1 id="name" class="person"></h1>
+    <p class="dates" id="dates"></p>
+    <p class="desc" id="desc"></p>
+    <div class="actions">
+      <button id="hint" class="secondary">{t['hint']}</button>
+      <button id="guess" class="primary" disabled>{t['click']}</button>
+    </div>
+    <div id="result" class="result" hidden>
+      <p class="score" id="score"></p>
+      <p id="answer"></p>
+      <p class="links" id="links"></p>
+      <button id="next" class="primary">{t['next']}</button>
+    </div>
+    <div id="summary" class="summary" hidden>
+      <h2>{t['result']}</h2>
+      <p class="total" id="total"></p>
+      <pre id="share-text"></pre>
+      <div class="actions">
+        <button id="share" class="primary">{t['copy']}</button>
+        <button id="again" class="secondary">{t['again']}</button>
+      </div>
+      <p class="muted" id="comeback"></p>
+    </div>
+    <p class="total-running" id="running"></p>
+  </aside>
+  <section class="map-wrap">
+    <div id="map" role="application" aria-label="{e(t['map_label'])}"></div>
+  </section>
+</main>
+{footer(lang)}<script src="{root}vendor/maplibre/maplibre-gl.js"></script>
+<script src="{root}i18n.js"></script>
+<script src="{root}app.js"></script>
+</body>
+</html>
+"""
+
+
+def country_index(lang, countries, slugs):
+    t = L[lang]
+    root = "../" if lang == "fr" else "../../"
+    alternates = {lg: f"{PREFIX[lg]}{L[lg]['countries_dir']}/" for lg in L}
+    other = "en" if lang == "fr" else "fr"
+    switch = f"{root}{alternates[other]}"
+    items = sorted(countries.items(), key=lambda kv: (-len(kv[1]["people"]), l10(kv[1]["label"], lang)))
+    lis = "\n".join(
+        f'    <li><a href="{slugs[lang][q]}.html">{e(l10(c["label"], lang))}</a> '
+        f'<span class="muted">{t["n_people"](len(c["people"]))}</span></li>'
+        for q, c in items)
+    return head(lang, f"{t['idx_title']} — {t['site']}", t["idx_intro"], root, alternates) + f"""<body>
+{header(lang, root, switch, 'countries')}
+<main class="page">
+  <h1>{t['idx_title']}</h1>
+  <p class="lead">{t['idx_intro']}</p>
+  <ul class="country-list">
+{lis}
+  </ul>
+</main>
+{footer(lang)}</body>
+</html>
+"""
+
+
+def country_page(lang, qid, c, slugs):
+    t = L[lang]
+    root = "../" if lang == "fr" else "../../"
+    name = l10(c["label"], lang)
+    people = c["people"]
+    alternates = {lg: f"{PREFIX[lg]}{L[lg]['countries_dir']}/{slugs[lg][qid]}.html" for lg in L}
+    other = "en" if lang == "fr" else "fr"
+    switch = f"{root}{alternates[other]}"
+
+    by_place = defaultdict(list)
+    for p in people:
+        by_place[p["burial"]["qid"]].append(p)
+    places = sorted(by_place.values(), key=lambda ps: (-len(ps), l10(ps[0]["burial"]["name"], lang)))
+    famous = people[:6]  # déjà triés par notoriété
+    top_names = ", ".join(l10(p["name"], lang) for p in people[:3])
+
+    top_places = "".join(
+        f"<li>{e(l10(ps[0]['burial']['name'], lang))} <span class=\"muted\">({len(ps)})</span></li>"
+        for ps in places[:5] if len(ps) > 1)
+    top_block = f"<h2>{t['c_top_places']}</h2><ul>{top_places}</ul>" if top_places else ""
+
+    cards = "".join(
+        f"""<li><img loading="lazy" referrerpolicy="no-referrer" src="{e(thumb(p['img'], 160))}" alt="">
+        <span><strong>{e(l10(p['name'], lang))}</strong><br><span class="muted">{e(l10(p['burial']['name'], lang))}</span></span></li>"""
+        if p.get("img") else
+        f"<li><span><strong>{e(l10(p['name'], lang))}</strong><br><span class=\"muted\">{e(l10(p['burial']['name'], lang))}</span></span></li>"
+        for p in famous)
+
+    playable = sum(1 for p in people if p.get("img")) >= MIN_PLAYABLE
+    game_href = f"{root}{PREFIX[lang]}?c={qid}"
+    play = f'<p><a class="button primary" href="{game_href}">{e(t["c_play"](name))}</a></p>' if playable else ""
+
+    sections = []
+    for ps in places:
+        b = ps[0]["burial"]
+        rows = "".join(
+            f'<li><a href="https://www.wikidata.org/wiki/{p["qid"]}" target="_blank" rel="noopener">'
+            f'{e(l10(p["name"], lang))}</a> <span class="muted">({e(fmt_date(p["birth"], lang))} – '
+            f'{e(fmt_date(p["death"], lang))})</span>'
+            + (f' — {e(l10(p["desc"], lang))}' if l10(p["desc"], lang) else "") + "</li>"
+            for p in ps)
+        sections.append(
+            f'<section class="place"><h3><a href="https://www.wikidata.org/wiki/{b["qid"]}" target="_blank" '
+            f'rel="noopener">{e(l10(b["name"], lang))}</a></h3><ul>{rows}</ul></section>')
+
+    pts = [[p["burial"]["lon"], p["burial"]["lat"], l10(p["name"], lang), l10(p["burial"]["name"], lang)]
+           for p in people]
+    pts_json = json.dumps(pts, ensure_ascii=False).replace("</", "<\\/")
+
+    return head(lang, f"{t['c_title'](name)} — {t['site']}", t["c_meta"](name, len(people), top_names),
+                root, alternates) + f"""<body>
+{header(lang, root, switch, 'countries')}
+<main class="page">
+  <p><a href="./">{t['c_back']}</a></p>
+  <h1>{e(t['c_title'](name))}</h1>
+  <p class="lead">{t['c_intro'](e(name), len(people), len(places))}</p>
+  {play}
+  <div id="cmap" class="country-map" role="img" aria-label="{e(t['c_title'](name))}"></div>
+  <h2>{t['c_famous']}</h2>
+  <ul class="famous">{cards}</ul>
+  {top_block}
+  <h2>{t['c_list']}</h2>
+  {''.join(sections)}
+  <p class="muted note">{t['c_note']}</p>
+</main>
+{footer(lang)}<script id="pts" type="application/json">{pts_json}</script>
+<script src="{root}vendor/maplibre/maplibre-gl.js"></script>
+<script src="{root}country.js"></script>
+</body>
+</html>
+"""
+
+
+def main():
+    data = json.loads((SITE / "data" / "graves.json").read_text())
+    countries = {}
+    for p in data["people"]:
+        q = p["burial"]["country"]
+        if q and q in data["countries"]:
+            countries.setdefault(q, {"label": data["countries"][q], "people": []})["people"].append(p)
+    countries = {q: c for q, c in countries.items() if len(c["people"]) >= MIN_PEOPLE}
+
+    slugs = {}
+    for lang in L:
+        used = Counter()
+        slugs[lang] = {}
+        for q in sorted(countries, key=lambda q: int(q[1:])):
+            s = slugify(l10(countries[q]["label"], lang))
+            used[s] += 1
+            slugs[lang][q] = s if used[s] == 1 else f"{s}-{q.lower()}"
+
+    # Nettoyage des pages générées précédemment.
+    for d in (SITE / "pays", SITE / "en"):
+        if d.exists():
+            shutil.rmtree(d)
+
+    urls = []
+    for lang in L:
+        out = SITE / PREFIX[lang]
+        cdir = out / L[lang]["countries_dir"]
+        cdir.mkdir(parents=True, exist_ok=True)
+        (out / "index.html").write_text(game_page(lang))
+        (cdir / "index.html").write_text(country_index(lang, countries, slugs))
+        urls += [PREFIX[lang], f"{PREFIX[lang]}{L[lang]['countries_dir']}/"]
+        for q, c in countries.items():
+            (cdir / f"{slugs[lang][q]}.html").write_text(country_page(lang, q, c, slugs))
+            urls.append(f"{PREFIX[lang]}{L[lang]['countries_dir']}/{slugs[lang][q]}.html")
+
+    for f in ("sitemap.xml", "robots.txt"):
+        (SITE / f).unlink(missing_ok=True)
+    if SITE_URL:
+        body = "".join(f"  <url><loc>{SITE_URL}/{u}</loc></url>\n" for u in urls)
+        (SITE / "sitemap.xml").write_text(
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "</urlset>\n")
+        (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")
+
+    print(f"{len(countries)} pays avec au moins {MIN_PEOPLE} personnalités, {len(urls)} pages générées")
+
+
+if __name__ == "__main__":
+    main()

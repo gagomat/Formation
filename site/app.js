@@ -1,18 +1,18 @@
 "use strict";
 
+const LANG = document.documentElement.lang === "en" ? "en" : "fr";
+const T = window.I18N[LANG];
+const ROOT = document.body.dataset.root || "";        // chemin relatif vers la racine du site
 const ROUNDS = 5;
 const MAX_POINTS = 5000;
 const HINT_FACTOR = 0.7;
 // Barème : 5000 pts à 0 km, ~1840 pts à 1500 km, ~0 au-delà de 8000 km.
 const SCALE_KM = 1500;
+const STYLE_URL = "https://tiles.openfreemap.org/styles/liberty";
 
-const POOLS = {
-  // Le défi quotidien puise dans les ~400 personnalités les plus connues
-  // (mesure : nombre d'articles Wikipédia) pour rester accessible au grand public.
-  daily: { size: 400, label: "Défi du jour" },
-  easy: { size: 300, label: "Libre · facile" },
-  hard: { size: Infinity, label: "Libre · expert" },
-};
+// Le défi quotidien puise dans les ~400 personnalités les plus connues
+// (mesure : nombre d'articles Wikipédia) pour rester accessible au grand public.
+const POOLS = { daily: 400, easy: 300, hard: Infinity, country: Infinity };
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -20,32 +20,75 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* stockage indisponible */ } },
 };
 
-let ALL = [];
+let DATA = null;
 let state = null;
-let guessLatLng = null;
+let guess = null;          // {lng, lat} tel que cliqué (non normalisé)
 let guessMarker = null;
-let layers = [];
+let markers = [];
+const COUNTRY = new URLSearchParams(location.search).get("c");
 
 // ---------- Carte ----------
-const map = L.map("map", { worldCopyJump: true, minZoom: 1 }).setView([30, 10], 2);
-L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-  maxZoom: 18,
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-}).addTo(map);
-
-const pinIcon = (color) => L.divIcon({
-  className: "",
-  html: `<svg width="26" height="38" viewBox="0 0 26 38"><path d="M13 0C5.8 0 0 5.8 0 13c0 9.7 13 25 13 25s13-15.3 13-25C26 5.8 20.2 0 13 0z" fill="${color}" stroke="#fff" stroke-width="2"/><circle cx="13" cy="13" r="4.5" fill="#fff"/></svg>`,
-  iconSize: [26, 38], iconAnchor: [13, 38],
+const map = new maplibregl.Map({
+  container: "map",
+  style: STYLE_URL,
+  center: [10, 30],
+  zoom: 1,
+  minZoom: 0,
+  dragRotate: false,
+  touchPitch: false,
+  attributionControl: { compact: true },
 });
+map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-left");
+map.touchZoomRotate.disableRotation();
+
+map.on("load", () => {
+  localizeLabels(map, LANG);
+  map.addSource("lines", { type: "geojson", data: emptyFC() });
+  map.addLayer({
+    id: "lines", type: "line", source: "lines",
+    paint: { "line-color": "#c0392b", "line-width": 2, "line-dasharray": [2, 2] },
+  });
+});
+
+function emptyFC() { return { type: "FeatureCollection", features: [] }; }
+function setLines(pairs) {
+  const src = map.getSource("lines");
+  if (!src) return;
+  src.setData({
+    type: "FeatureCollection",
+    features: pairs.map(([a, b]) => ({ type: "Feature", geometry: { type: "LineString", coordinates: [a, b] } })),
+  });
+}
+
+// Libellés de la carte dans la langue du site (repli : nom latin puis nom local).
+function localizeLabels(m, lang) {
+  for (const layer of m.getStyle().layers) {
+    if (layer.type !== "symbol" || !m.getLayoutProperty(layer.id, "text-field")) continue;
+    m.setLayoutProperty(layer.id, "text-field",
+      ["coalesce", ["get", `name:${lang}`], ["get", "name_en"], ["get", "name:latin"], ["get", "name"]]);
+  }
+}
+
+function pin(color) {
+  const el = document.createElement("div");
+  el.innerHTML = `<svg width="26" height="38" viewBox="0 0 26 38" aria-hidden="true"><path d="M13 0C5.8 0 0 5.8 0 13c0 9.7 13 25 13 25s13-15.3 13-25C26 5.8 20.2 0 13 0z" fill="${color}" stroke="#fff" stroke-width="2"/><circle cx="13" cy="13" r="4.5" fill="#fff"/></svg>`;
+  el.style.cursor = "pointer";
+  return el;
+}
+const addMarker = (lngLat, color, popup) => {
+  const m = new maplibregl.Marker({ element: pin(color), anchor: "bottom" }).setLngLat(lngLat).addTo(map);
+  if (popup) m.setPopup(new maplibregl.Popup({ offset: 30, closeButton: false }).setHTML(popup));
+  markers.push(m);
+  return m;
+};
 
 map.on("click", (e) => {
   if (!state || state.revealed || state.finished) return;
-  guessLatLng = e.latlng.wrap();
-  if (guessMarker) guessMarker.setLatLng(e.latlng);
-  else guessMarker = L.marker(e.latlng, { icon: pinIcon("#c0392b") }).addTo(map);
+  guess = e.lngLat;
+  if (guessMarker) guessMarker.setLngLat(guess);
+  else guessMarker = new maplibregl.Marker({ element: pin("#c0392b"), anchor: "bottom" }).setLngLat(guess).addTo(map);
   $("guess").disabled = false;
-  $("guess").textContent = "Valider ma réponse";
+  $("guess").textContent = T.validate;
 });
 
 // ---------- Utilitaires ----------
@@ -53,11 +96,11 @@ function haversineKm(a, b) {
   const R = 6371, rad = Math.PI / 180;
   const dLat = (b.lat - a.lat) * rad, dLon = (b.lng - a.lng) * rad;
   const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLon / 2) ** 2;
-  return 2 * R * Math.asin(Math.sqrt(h));
+  return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
 }
 function points(km, hinted) {
-  const p = MAX_POINTS * Math.exp(-km / SCALE_KM);
-  return Math.round((km < 0.5 ? MAX_POINTS : p) * (hinted ? HINT_FACTOR : 1));
+  const p = km < 0.5 ? MAX_POINTS : MAX_POINTS * Math.exp(-km / SCALE_KM);
+  return Math.round(p * (hinted ? HINT_FACTOR : 1));
 }
 function mulberry32(seed) {
   return function () {
@@ -89,24 +132,27 @@ function fmtDate(iso) {
   const neg = iso.startsWith("-");
   const [y, m, d] = iso.replace(/^-/, "").split("-").map(Number);
   // Wikidata (RDF) numérote les années av. J.-C. de façon astronomique : -0043 = 44 av. J.-C.
-  const year = neg ? `${y + 1} av. J.-C.` : String(y);
-  // Une date au 1er janvier est le plus souvent une date connue à l'année près seulement.
-  // Avant 1583, Wikidata convertit les dates en calendrier grégorien : le jour
-  // affiché différerait de celui des livres d'histoire (julien). On montre l'année.
+  const year = neg ? `${y + 1} ${T.bc}` : String(y);
+  // 1er janvier = le plus souvent une date connue à l'année près seulement.
+  // Avant 1583, Wikidata convertit en calendrier grégorien : le jour différerait
+  // de celui des livres d'histoire (julien). On n'affiche que l'année.
   if (!m || !d || (m === 1 && d === 1) || neg || y < 1583) return year;
-  return `${d === 1 ? "1er" : d} ${MONTHS[m - 1]} ${year}`;
+  return T.dateOrder === "mdy" ? `${T.months[m - 1]} ${d}, ${year}` : `${d === 1 ? T.day1 : d} ${T.months[m - 1]} ${year}`;
 }
-const MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
-function thumb(url, w = 480) {
-  if (!url) return null;
-  return url.replace(/^http:/, "https:") + `?width=${w}`;
-}
-function fmtKm(km) { return km < 1 ? `${Math.round(km * 1000)} m` : `${Math.round(km).toLocaleString("fr-FR")} km`; }
+const thumb = (url, w = 480) => url ? url.replace(/^http:/, "https:") + `?width=${w}` : "";
+const fmtKm = (km) => km < 1 ? `${Math.round(km * 1000)} m` : `${Math.round(km).toLocaleString(T.locale)} km`;
+const fmtN = (n) => n.toLocaleString(T.locale);
 function esc(s) { return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+const L10 = (obj) => obj ? (obj[LANG] || obj.en || obj.fr || "") : "";
+const countryName = (qid) => qid && DATA.countries[qid] ? L10(DATA.countries[qid]) : "";
+const capital = (s) => s ? s.charAt(0).toUpperCase() + s.slice(1) : "";
+const modeLabel = (mode) => mode === "country" ? T.countryMode(countryName(COUNTRY)) : T[mode];
 
 // ---------- Partie ----------
 function newGame(mode) {
-  const pool = ALL.filter((p) => p.img).slice(0, POOLS[mode].size);
+  let pool = DATA.people.filter((p) => p.img);
+  if (mode === "country") pool = pool.filter((p) => p.burial.country === COUNTRY);
+  pool = pool.slice(0, POOLS[mode]);
   let picks, saved = null;
   if (mode === "daily") {
     const key = todayKey();
@@ -115,18 +161,20 @@ function newGame(mode) {
   } else {
     picks = pick(pool, ROUNDS, Math.random);
   }
-  state = saved && saved.ids?.join() === picks.map((p) => p.qid).join()
+  const ids = picks.map((p) => p.qid);
+  state = saved && saved.ids?.join() === ids.join()
     ? { ...saved, mode, people: picks }
-    : { mode, people: picks, ids: picks.map((p) => p.qid), i: 0, results: [], finished: false };
+    : { mode, people: picks, ids, i: 0, results: [], finished: false };
   state.revealed = false;
   document.querySelectorAll(".modes button").forEach((b) => b.classList.toggle("active", b.dataset.mode === mode));
   if (state.finished) showSummary(); else showRound();
 }
 
 function clearMap() {
-  layers.forEach((l) => map.removeLayer(l)); layers = [];
-  if (guessMarker) { map.removeLayer(guessMarker); guessMarker = null; }
-  guessLatLng = null;
+  markers.forEach((m) => m.remove()); markers = [];
+  if (guessMarker) { guessMarker.remove(); guessMarker = null; }
+  guess = null;
+  setLines([]);
 }
 
 function showRound() {
@@ -134,94 +182,123 @@ function showRound() {
   const p = state.people[state.i];
   state.revealed = false; state.hinted = false;
   $("summary").hidden = true; $("result").hidden = true;
-  $("round").textContent = `${POOLS[state.mode].label} · manche ${state.i + 1} / ${ROUNDS}`;
-  $("photo").src = thumb(p.img); $("photo").alt = `Portrait de ${p.name}`;
+  $("round").textContent = `${modeLabel(state.mode)} · ${T.round(state.i + 1, state.people.length)}`;
+  $("photo").src = thumb(p.img); $("photo").alt = T.portrait(L10(p.name));
   const file = decodeURIComponent(p.img.split("/").pop());
-  $("photo-credit").innerHTML = `Image : <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file)}" target="_blank" rel="noopener">Wikimedia Commons</a>`;
-  $("name").textContent = p.name;
+  $("photo-credit").innerHTML = `${T.image} : <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file)}" target="_blank" rel="noopener">Wikimedia Commons</a>`;
+  $("name").textContent = L10(p.name);
   $("dates").textContent = `${fmtDate(p.birth)} – ${fmtDate(p.death)}`;
-  $("desc").textContent = p.desc ? p.desc.charAt(0).toUpperCase() + p.desc.slice(1) : "";
-  $("hint").disabled = !p.burial.country; $("hint").textContent = "Indice : le pays (−30 %)";
-  $("guess").disabled = true; $("guess").textContent = "Cliquez sur la carte";
-  $("guess").hidden = false; $("hint").hidden = false;
-  $("running").textContent = state.results.length ? `Total provisoire : ${total().toLocaleString("fr-FR")} pts` : "";
-  map.setView([30, 10], 2);
+  $("desc").textContent = capital(L10(p.desc));
+  const showHint = state.mode !== "country" && p.burial.country;
+  $("hint").hidden = !showHint; $("hint").disabled = false; $("hint").textContent = T.hint;
+  $("guess").hidden = false; $("guess").disabled = true; $("guess").textContent = T.clickMap;
+  $("running").textContent = state.results.length ? `${T.runningTotal} : ${fmtN(total())} ${T.pts}` : "";
+  if (state.mode === "country") fitCountry(); else map.jumpTo({ center: [10, 30], zoom: 1 });
 }
 
-function total() { return state.results.reduce((s, r) => s + r.pts, 0); }
+// En mode pays, le joueur connaît déjà le pays : on cadre la carte sur
+// l'ensemble des tombes de ce pays plutôt que sur le monde entier.
+function fitCountry() {
+  const pts = DATA.people.filter((p) => p.burial.country === COUNTRY);
+  const b = new maplibregl.LngLatBounds();
+  pts.forEach((p) => b.extend([p.burial.lon, p.burial.lat]));
+  map.fitBounds(b, { padding: 40, maxZoom: 7, animate: false });
+}
+
+const total = () => state.results.reduce((s, r) => s + r.pts, 0);
 
 function reveal() {
   const p = state.people[state.i];
-  const truth = L.latLng(p.burial.lat, p.burial.lon);
-  // On mesure la distance avec la copie du monde la plus proche du clic.
-  const km = haversineKm(guessLatLng, truth);
+  const g = guess.wrap();
+  const truth = new maplibregl.LngLat(p.burial.lon, p.burial.lat);
+  const km = haversineKm(g, truth);
   const pts = points(km, state.hinted);
   state.revealed = true;
   state.results.push({ km, pts, hinted: state.hinted });
   state.i += 1;
-  if (state.i >= ROUNDS) state.finished = true;
+  if (state.i >= state.people.length) state.finished = true;
   if (state.mode === "daily") store.set("daily-" + todayKey(), { ids: state.ids, i: state.i, results: state.results, finished: state.finished });
 
-  const g = guessMarker.getLatLng();
-  const t = L.latLng(truth.lat, truth.lng + Math.round((g.lng - truth.lng) / 360) * 360);
-  layers.push(L.marker(t, { icon: pinIcon("#2f5d50") }).addTo(map).bindPopup(esc(p.burial.name)));
-  layers.push(L.polyline([g, t], { color: "#c0392b", dashArray: "6 6", weight: 2 }).addTo(map));
-  map.fitBounds(L.latLngBounds([g, t]).pad(0.3), { maxZoom: 12 });
+  // Copie de la vraie position la plus proche du clic (passage de l'antiméridien).
+  const tLng = truth.lng + Math.round((guess.lng - truth.lng) / 360) * 360;
+  const placeName = L10(p.burial.name);
+  addMarker([tLng, truth.lat], "#2f5d50", esc(placeName));
+  setLines([[[guess.lng, guess.lat], [tLng, truth.lat]]]);
+  const b = new maplibregl.LngLatBounds([guess.lng, guess.lat], [guess.lng, guess.lat]).extend([tLng, truth.lat]);
+  map.fitBounds(b, { padding: 70, maxZoom: 12 });
 
   $("guess").hidden = true; $("hint").hidden = true;
   $("result").hidden = false;
+  $("score").textContent = `${fmtN(pts)} ${T.pts} · ${fmtKm(km)}`;
+  $("answer").innerHTML = T.restsAt(esc(L10(p.name)), esc(placeName), esc(countryName(p.burial.country)));
+  $("links").innerHTML = `<a href="https://www.wikidata.org/wiki/${p.qid}" target="_blank" rel="noopener">${T.wikidata}</a> · ` +
+    `<a href="https://www.wikidata.org/wiki/${p.burial.qid}" target="_blank" rel="noopener">${T.place}</a> · ` +
+    `<a href="https://www.openstreetmap.org/?mlat=${p.burial.lat}&mlon=${p.burial.lon}#map=16/${p.burial.lat}/${p.burial.lon}" target="_blank" rel="noopener">${T.osm}</a>`;
+  $("next").textContent = state.finished ? T.seeResult : T.next;
+  $("running").textContent = `${T.total} : ${fmtN(total())} / ${fmtN(state.people.length * MAX_POINTS)} ${T.pts}`;
   $("result").scrollIntoView({ block: "nearest", behavior: "smooth" });
-  $("score").textContent = `${pts.toLocaleString("fr-FR")} pts · ${fmtKm(km)}`;
-  $("answer").innerHTML = `${esc(p.name)} repose à <strong>${esc(p.burial.name)}</strong>${p.burial.country ? ` (${esc(p.burial.country)})` : ""}.`;
-  $("links").innerHTML = `<a href="https://www.wikidata.org/wiki/${p.qid}" target="_blank" rel="noopener">Fiche Wikidata</a> · ` +
-    `<a href="https://www.wikidata.org/wiki/${p.burial.qid}" target="_blank" rel="noopener">Le lieu</a> · ` +
-    `<a href="https://www.openstreetmap.org/?mlat=${p.burial.lat}&mlon=${p.burial.lon}#map=16/${p.burial.lat}/${p.burial.lon}" target="_blank" rel="noopener">Voir sur OSM</a>`;
-  $("next").textContent = state.finished ? "Voir mon résultat" : "Manche suivante";
-  $("running").textContent = `Total : ${total().toLocaleString("fr-FR")} / ${(ROUNDS * MAX_POINTS).toLocaleString("fr-FR")} pts`;
 }
 
-function scoreEmoji(pts) { return pts >= 4500 ? "🟩" : pts >= 3000 ? "🟨" : pts >= 1000 ? "🟧" : "🟥"; }
+const scoreEmoji = (pts) => pts >= 4500 ? "🟩" : pts >= 3000 ? "🟨" : pts >= 1000 ? "🟧" : "🟥";
 
 function showSummary() {
   clearMap();
   $("result").hidden = true; $("guess").hidden = true; $("hint").hidden = true;
   $("summary").hidden = false;
-  $("round").textContent = POOLS[state.mode].label + " · terminé";
-  const last = state.people[ROUNDS - 1];
-  $("photo").src = thumb(last.img); $("name").textContent = ""; $("dates").textContent = ""; $("desc").textContent = "";
-  $("photo-credit").textContent = "";
-  $("total").textContent = `${total().toLocaleString("fr-FR")} / ${(ROUNDS * MAX_POINTS).toLocaleString("fr-FR")}`;
+  $("round").textContent = `${modeLabel(state.mode)} · ${T.finished}`;
+  $("photo").src = thumb(state.people[state.people.length - 1].img);
+  $("name").textContent = ""; $("dates").textContent = ""; $("desc").textContent = ""; $("photo-credit").textContent = "";
+  const max = state.people.length * MAX_POINTS;
+  $("total").textContent = `${fmtN(total())} / ${fmtN(max)}`;
   const line = state.results.map((r) => scoreEmoji(r.pts)).join("");
-  const title = state.mode === "daily" ? `Où repose-t-il ? ${todayKey()}` : "Où repose-t-il ?";
-  $("share-text").textContent = `${title}\n${line} ${total().toLocaleString("fr-FR")} pts\n${location.origin}${location.pathname}`;
-  $("comeback").textContent = state.mode === "daily" ? "Nouveau défi demain à minuit. En attendant, essayez le mode libre !" : "";
+  const label = state.mode === "daily" ? `${T.title} ${todayKey()}` : state.mode === "country" ? `${T.title} · ${countryName(COUNTRY)}` : T.title;
+  $("share-text").textContent = `${label}\n${line} ${fmtN(total())} ${T.pts}\n${location.origin}${location.pathname}${location.search}`;
+  $("comeback").textContent = state.mode === "daily" ? T.comeback : "";
+  $("again").hidden = state.mode === "daily";
   $("running").innerHTML = state.people.map((p, k) =>
-    `${scoreEmoji(state.results[k].pts)} ${esc(p.name)} — ${esc(p.burial.name)} (${fmtKm(state.results[k].km)})`).join("<br>");
-  state.people.forEach((p) => layers.push(
-    L.marker([p.burial.lat, p.burial.lon], { icon: pinIcon("#2f5d50") }).addTo(map).bindPopup(`${esc(p.name)}<br>${esc(p.burial.name)}`)));
-  map.fitBounds(L.latLngBounds(state.people.map((p) => [p.burial.lat, p.burial.lon])).pad(0.2));
+    `${scoreEmoji(state.results[k].pts)} ${esc(L10(p.name))} — ${esc(L10(p.burial.name))} (${fmtKm(state.results[k].km)})`).join("<br>");
+  const b = new maplibregl.LngLatBounds();
+  state.people.forEach((p) => {
+    addMarker([p.burial.lon, p.burial.lat], "#2f5d50", `${esc(L10(p.name))}<br>${esc(L10(p.burial.name))}`);
+    b.extend([p.burial.lon, p.burial.lat]);
+  });
+  map.fitBounds(b, { padding: 50, maxZoom: 10 });
 }
 
 // ---------- Événements ----------
-$("guess").addEventListener("click", () => { if (guessLatLng && !state.revealed) reveal(); });
+$("guess").addEventListener("click", () => { if (guess && !state.revealed) reveal(); });
 $("hint").addEventListener("click", () => {
-  const p = state.people[state.i];
   state.hinted = true;
   $("hint").disabled = true;
-  $("hint").textContent = `Pays : ${p.burial.country}`;
+  $("hint").textContent = T.hintShown(countryName(state.people[state.i].burial.country));
 });
-$("next").addEventListener("click", () => {
-  if (state.finished) showSummary(); else showRound();
-});
+$("next").addEventListener("click", () => { if (state.finished) showSummary(); else showRound(); });
+$("again").addEventListener("click", () => newGame(state.mode));
 $("share").addEventListener("click", async () => {
-  const text = $("share-text").textContent;
-  try { await navigator.clipboard.writeText(text); $("share").textContent = "Copié !"; }
-  catch { $("share").textContent = "Copie impossible — sélectionnez le texte"; }
-  setTimeout(() => { $("share").textContent = "Copier mon résultat"; }, 2000);
+  try { await navigator.clipboard.writeText($("share-text").textContent); $("share").textContent = T.copied; }
+  catch { $("share").textContent = T.copyFail; }
+  setTimeout(() => { $("share").textContent = T.copy; }, 2000);
 });
-document.querySelectorAll(".modes button").forEach((b) => b.addEventListener("click", () => newGame(b.dataset.mode)));
+document.querySelectorAll(".modes button").forEach((b) => b.addEventListener("click", () => {
+  if (COUNTRY) { location.href = location.pathname + (b.dataset.mode === "daily" ? "" : `?m=${b.dataset.mode}`); return; }
+  newGame(b.dataset.mode);
+}));
 
-fetch("data/graves.json")
+$("round").textContent = T.loading;
+fetch(ROOT + "data/graves.json")
   .then((r) => r.json())
-  .then((data) => { ALL = data; newGame("daily"); })
-  .catch(() => { $("round").textContent = "Impossible de charger les données."; });
+  .then((data) => {
+    DATA = data;
+    const start = () => {
+      if (COUNTRY && DATA.countries[COUNTRY]) {
+        document.querySelector(".modes").insertAdjacentHTML("beforeend",
+          `<button data-mode="country" class="active">${esc(T.countryMode(countryName(COUNTRY)))}</button>`);
+        newGame("country");
+      } else {
+        const m = new URLSearchParams(location.search).get("m");
+        newGame(POOLS[m] && m !== "country" ? m : "daily");
+      }
+    };
+    if (map.loaded()) start(); else map.once("load", start);
+  })
+  .catch(() => { $("round").textContent = T.loadError; });

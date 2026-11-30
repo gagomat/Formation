@@ -1,5 +1,6 @@
 """Extrait depuis Wikidata les personnalités décédées dont le lieu de sépulture
-(P119) possède des coordonnées (P625). Produit site/data/graves.json.
+(P119) possède des coordonnées (P625). Produit site/data/graves.json
+(libellés en français et en anglais, identifiant Wikidata du pays).
 
 Usage : python scripts/fetch_graves.py [min_sitelinks]
 Source : Wikidata (données CC0) — https://query.wikidata.org
@@ -10,6 +11,7 @@ La « notoriété » est approximée par le nombre d'articles Wikipédia
 import json
 import math
 import pathlib
+import re
 import sys
 import time
 import urllib.parse
@@ -33,16 +35,22 @@ SELECT ?p ?b ?sl WHERE {
 
 # Étape 2 : détails pour un lot de personnes.
 Q_DETAILS = """
-SELECT ?p ?pLabel ?pDesc ?img ?birth ?death ?b ?bLabel ?coord ?countryLabel WHERE {
+SELECT ?p ?pFr ?pEn ?dFr ?dEn ?img ?birth ?death ?b ?bFr ?bEn ?coord
+       ?country ?cFr ?cEn WHERE {
   VALUES ?p { %s }
   ?p wdt:P31 wd:Q5 ; wdt:P119 ?b .
   ?b wdt:P625 ?coord .
   OPTIONAL { ?p wdt:P18 ?img }
   OPTIONAL { ?p wdt:P569 ?birth }
   OPTIONAL { ?p wdt:P570 ?death }
-  OPTIONAL { ?b wdt:P17 ?country }
-  OPTIONAL { ?p schema:description ?pDesc FILTER(LANG(?pDesc) = "fr") }
-  SERVICE wikibase:label { bd:serviceParam wikibase:language "fr,en". }
+  # Pays actuel seulement : on écarte les États dissous (P576), ex. Empire russe.
+  OPTIONAL { ?b wdt:P17 ?country . FILTER NOT EXISTS { ?country wdt:P576 [] } }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "fr,mul,en".
+    ?p rdfs:label ?pFr . ?p schema:description ?dFr .
+    ?b rdfs:label ?bFr . ?country rdfs:label ?cFr . }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul,fr".
+    ?p rdfs:label ?pEn . ?p schema:description ?dEn .
+    ?b rdfs:label ?bEn . ?country rdfs:label ?cEn . }
 }
 """
 
@@ -68,6 +76,21 @@ def qid(uri):
     return uri.rsplit("/", 1)[1]
 
 
+def v(row, key):
+    """Valeur d'une variable SPARQL, ou None si absente ou si c'est un QID brut."""
+    val = row.get(key, {}).get("value")
+    if not val or (val[0] == "Q" and val[1:].isdigit()):
+        return None
+    return val
+
+
+def date(row, key):
+    """Date ISO (AAAA-MM-JJ, éventuellement négative), ou None si absente ou
+    « valeur inconnue » (Wikidata renvoie alors un nœud anonyme, pas une date)."""
+    val = row.get(key, {}).get("value", "").split("T")[0]
+    return val if re.fullmatch(r"-?\d{1,}-\d{2}-\d{2}", val) else None
+
+
 def km(a, b):
     r = math.pi / 180
     h = (math.sin((b["lat"] - a["lat"]) * r / 2) ** 2
@@ -83,6 +106,7 @@ def main():
 
     ids = sorted(sitelinks)
     people = {}
+    countries = {}
     for i in range(0, len(ids), 250):
         batch = ids[i:i + 250]
         rows = sparql(Q_DETAILS % " ".join("wd:" + x for x in batch))
@@ -93,27 +117,32 @@ def main():
                 continue  # coordonnée sur un autre astre (ex. Lune)
             lon, lat = wkt[6:-1].split(" ")
             burial = {
-                "name": r["bLabel"]["value"],
+                "name": {"fr": v(r, "bFr"), "en": v(r, "bEn")},
                 "qid": qid(r["b"]["value"]),
                 "lat": round(float(lat), 5),
                 "lon": round(float(lon), 5),
-                "country": r.get("countryLabel", {}).get("value"),
+                "country": qid(r["country"]["value"]) if "country" in r else None,
             }
+            if burial["country"]:
+                countries[burial["country"]] = {"fr": v(r, "cFr"), "en": v(r, "cEn")}
             p = people.get(pid)
             if p is None:
-                name = r["pLabel"]["value"]
-                if name.startswith("Q") and name[1:].isdigit():
+                name = {"fr": v(r, "pFr"), "en": v(r, "pEn")}
+                if not name["fr"] or not name["en"]:
                     continue  # pas de libellé exploitable
                 p = people[pid] = {
                     "qid": pid,
                     "name": name,
-                    "desc": r.get("pDesc", {}).get("value"),
+                    "desc": {"fr": v(r, "dFr"), "en": v(r, "dEn")},
                     "img": r.get("img", {}).get("value"),
-                    "birth": r.get("birth", {}).get("value", "").split("T")[0] or None,
-                    "death": r.get("death", {}).get("value", "").split("T")[0] or None,
+                    "birth": date(r, "birth"),
+                    "death": date(r, "death"),
                     "sitelinks": sitelinks[pid],
                     "burials": {},
                 }
+            prev = p["burials"].get(burial["qid"])
+            if prev and prev["country"] and not burial["country"]:
+                burial["country"] = prev["country"]
             p["burials"][burial["qid"]] = burial
         print(f"  lot {i // 250 + 1} : {len(people)} personnes")
         time.sleep(1)
@@ -139,7 +168,9 @@ def main():
     out.sort(key=lambda p: -p["sitelinks"])
     path = pathlib.Path(__file__).resolve().parent.parent / "site" / "data" / "graves.json"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(out, ensure_ascii=False, indent=1))
+    used = {p["burial"]["country"] for p in out}
+    data = {"countries": {k: c for k, c in countries.items() if k in used}, "people": out}
+    path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     print(f"{len(out)} personnalités retenues -> {path}")
 
 

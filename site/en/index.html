@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Where Do They Rest? — The famous graves game</title>
+  <meta name="description" content="One famous person, one world map: guess where they are buried. A 5-round daily challenge built on Wikidata open data.">
+  <meta property="og:title" content="Where Do They Rest? — The famous graves game">
+  <meta property="og:description" content="One famous person, one world map: guess where they are buried. A 5-round daily challenge built on Wikidata open data.">
+  <link rel="stylesheet" href="../vendor/maplibre/maplibre-gl.css">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="game-page" data-root="../">
+<header class="top">
+  <a class="brand" href="../en/">⚰️ Where Do They Rest?</a>
+  <nav class="site-nav">
+    <a href="../en/" aria-current="page">Play</a>
+    <a href="../en/countries/">Countries</a>
+    <a href="../" hreflang="fr" lang="fr">Français</a>
+  </nav>
+</header>
+
+<div class="modes-bar">
+  <nav class="modes" aria-label="Mode">
+    <button data-mode="daily" class="active">Daily challenge</button>
+    <button data-mode="easy">Free play · easy</button>
+    <button data-mode="hard">Free play · expert</button>
+  </nav>
+</div>
+<main class="game">
+  <aside class="card" id="card">
+    <div class="round" id="round"></div>
+    <figure class="portrait">
+      <img id="photo" alt="" referrerpolicy="no-referrer">
+      <figcaption id="photo-credit"></figcaption>
+    </figure>
+    <h1 id="name" class="person"></h1>
+    <p class="dates" id="dates"></p>
+    <p class="desc" id="desc"></p>
+    <div class="actions">
+      <button id="hint" class="secondary">Hint: the country (−30%)</button>
+      <button id="guess" class="primary" disabled>Click on the map</button>
+    </div>
+    <div id="result" class="result" hidden>
+      <p class="score" id="score"></p>
+      <p id="answer"></p>
+      <p class="links" id="links"></p>
+      <button id="next" class="primary">Next round</button>
+    </div>
+    <div id="summary" class="summary" hidden>
+      <h2>Result</h2>
+      <p class="total" id="total"></p>
+      <pre id="share-text"></pre>
+      <div class="actions">
+        <button id="share" class="primary">Copy my result</button>
+        <button id="again" class="secondary">Play again</button>
+      </div>
+      <p class="muted" id="comeback"></p>
+    </div>
+    <p class="total-running" id="running"></p>
+  </aside>
+  <section class="map-wrap">
+    <div id="map" role="application" aria-label="World map: click to place your guess"></div>
+  </section>
+</main>
+<footer class="foot">Data: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Photos: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (license shown on each file) · Map: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></footer>
+<script src="../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../i18n.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

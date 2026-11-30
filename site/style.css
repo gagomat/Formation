@@ -6,7 +6,7 @@
   --line: #ddd6c8;
   --accent: #2f5d50;
   --accent-ink: #ffffff;
-  --gold: #b8860b;
+  --gold: #9a6f00;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -21,79 +21,100 @@
   }
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; }
+html, body { margin: 0; }
 body {
   background: var(--bg);
   color: var(--ink);
-  font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 a { color: var(--accent); }
 
+/* ---------- En-tête ---------- */
 .top {
-  display: flex; flex-wrap: wrap; gap: 8px 24px;
+  display: flex; flex-wrap: wrap; gap: 6px 20px;
   align-items: center; justify-content: space-between;
-  padding: 10px 16px; border-bottom: 1px solid var(--line);
+  padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--panel);
 }
-.top h1 { font-size: 1.25rem; margin: 0; }
+.brand { font-weight: 700; font-size: 1.15rem; color: var(--ink); text-decoration: none; }
+.site-nav { display: flex; gap: 16px; flex-wrap: wrap; }
+.site-nav a { color: var(--muted); text-decoration: none; }
+.site-nav a:hover, .site-nav a[aria-current] { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
+.modes-bar { padding: 8px 16px; border-bottom: 1px solid var(--line); }
 .modes { display: flex; gap: 6px; flex-wrap: wrap; }
 .modes button {
   border: 1px solid var(--line); background: var(--panel); color: var(--ink);
-  border-radius: 999px; padding: 6px 12px; cursor: pointer; font: inherit; font-size: .9rem;
+  border-radius: 999px; padding: 5px 12px; cursor: pointer; font: inherit; font-size: .9rem;
 }
 .modes button.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 
+/* ---------- Jeu ---------- */
+body.game-page { height: 100vh; }
 .game { flex: 1; display: grid; grid-template-columns: 340px 1fr; min-height: 0; }
-.card {
-  background: var(--panel); border-right: 1px solid var(--line);
-  padding: 16px; overflow-y: auto;
-}
-.round { color: var(--muted); font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; }
+.card { background: var(--panel); border-right: 1px solid var(--line); padding: 16px; overflow-y: auto; }
+.round { color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; }
 .portrait { margin: 10px 0; }
 .portrait img {
   width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: top;
   border-radius: 8px; background: var(--line); display: block;
 }
 .portrait figcaption { font-size: .7rem; color: var(--muted); margin-top: 4px; }
-.card h2 { margin: 6px 0 2px; font-size: 1.35rem; }
+.person { margin: 6px 0 2px; font-size: 1.35rem; }
 .dates { margin: 0; color: var(--muted); }
 .desc { margin: 6px 0 14px; }
 
 .actions { display: flex; flex-direction: column; gap: 8px; }
-button.primary, button.secondary {
+button.primary, button.secondary, a.button {
   font: inherit; padding: 10px 14px; border-radius: 8px; cursor: pointer; border: 1px solid transparent;
+  text-align: center;
 }
-button.primary { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
-button.primary:disabled { opacity: .5; cursor: default; }
+button.primary, a.button.primary { background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; display: inline-block; }
+button.primary:disabled, button.secondary:disabled { opacity: .5; cursor: default; }
 button.secondary { background: transparent; color: var(--ink); border-color: var(--line); }
-button.secondary:disabled { opacity: .5; cursor: default; }
 
 .result, .summary { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.summary h2 { margin: 0 0 4px; font-size: 1.1rem; }
 .score { font-size: 1.6rem; font-weight: 700; margin: 0; color: var(--gold); }
 .total { font-size: 2rem; font-weight: 800; color: var(--gold); margin: 0 0 8px; }
 .links { font-size: .9rem; }
-.summary pre {
-  background: var(--bg); padding: 10px; border-radius: 8px; white-space: pre-wrap; font-size: .9rem;
-}
-.muted { color: var(--muted); font-size: .9rem; }
+.summary pre { background: var(--bg); padding: 10px; border-radius: 8px; white-space: pre-wrap; font-size: .9rem; }
+.muted { color: var(--muted); }
 .total-running { color: var(--muted); font-size: .9rem; margin-top: 12px; }
 
 .map-wrap { position: relative; min-height: 0; }
 #map { position: absolute; inset: 0; }
+.maplibregl-popup-content { color: #1f1d1a; }
 
-.foot {
-  font-size: .75rem; color: var(--muted); padding: 6px 16px; border-top: 1px solid var(--line);
-}
+/* ---------- Pages de contenu ---------- */
+.page { width: 100%; max-width: 960px; margin: 0 auto; padding: 16px 16px 40px; flex: 1; }
+.page h1 { font-size: 1.8rem; margin: 8px 0; }
+.page h2 { font-size: 1.25rem; margin-top: 32px; }
+.lead { font-size: 1.1rem; }
+.country-map { height: 440px; border-radius: 10px; border: 1px solid var(--line); margin: 16px 0; }
+.country-list { list-style: none; padding: 0; columns: 3 220px; column-gap: 24px; }
+.country-list li { break-inside: avoid; padding: 4px 0; }
+.famous { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.famous li { display: flex; gap: 10px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
+.famous img { width: 56px; height: 70px; object-fit: cover; object-position: top; border-radius: 6px; background: var(--line); flex: none; }
+.place h3 { font-size: 1.05rem; margin: 20px 0 6px; }
+.place ul { margin: 0; padding-left: 20px; }
+.place li { margin: 3px 0; }
+.note { margin-top: 32px; font-size: .9rem; }
 
+.foot { font-size: .75rem; color: var(--muted); padding: 6px 16px; border-top: 1px solid var(--line); }
+
+/* ---------- Mobile ---------- */
 @media (max-width: 760px) {
-  html, body { height: auto; }
+  body.game-page { height: auto; }
   .game { display: flex; flex-direction: column; }
   .card { border-right: 0; border-bottom: 1px solid var(--line); overflow: visible; }
   .portrait { float: left; width: 96px; margin: 4px 12px 4px 0; }
-  .portrait img { aspect-ratio: 4 / 5; }
   .portrait figcaption { display: none; }
-  .desc { clear: none; }
   .actions, .result, .summary { clear: both; }
   .map-wrap { height: 65vh; min-height: 320px; }
+  .country-map { height: 340px; }
+  .page h1 { font-size: 1.5rem; }
 }
