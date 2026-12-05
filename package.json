@@ -1,0 +1,13 @@
+{
+  "name": "ou-repose-t-il",
+  "private": true,
+  "type": "module",
+  "description": "Jeu : deviner où reposent les personnalités. Site statique servi par Cloudflare Workers.",
+  "scripts": {
+    "deploy": "cf deploy ./site",
+    "deploy:check": "cf deploy ./site --dry-run"
+  },
+  "devDependencies": {
+    "cf": "1.0.0-rc.7"
+  }
+}

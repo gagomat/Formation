@@ -23,9 +23,8 @@ from collections import Counter, defaultdict
 
 SITE = pathlib.Path(__file__).resolve().parent.parent / "site"
 SITE_URL = os.environ.get("SITE_URL", "").rstrip("/")
-# Thème visuel par défaut (fichier site/themes/<THEME>.css, voir build_themes.py).
-# Pour prévisualiser un autre thème sans regénérer : ajouter ?theme=<nom> à l'URL.
-THEME = os.environ.get("THEME", "ofrenda")
+# Thème visuel (fichier site/themes/<THEME>.css, généré par build_themes.py).
+THEME = "ofrenda"
 MIN_PEOPLE = 3        # en dessous, pas de fiche pays (contenu trop mince)
 MIN_PLAYABLE = 5      # minimum de personnalités avec photo pour proposer le jeu du pays
 
@@ -35,6 +34,8 @@ L = {
         "tagline": "Le jeu des tombes célèbres",
         "game_desc": "Une personnalité, une carte du monde : devinez où elle est enterrée. "
                      "Défi quotidien de 5 manches, données ouvertes Wikidata.",
+        "nf_title": "Page introuvable",
+        "nf_text": "Cette page n’existe pas ou a été déplacée.",
         "play": "Jouer",
         "countries": "Pays",
         "countries_dir": "pays",
@@ -81,6 +82,8 @@ L = {
         "tagline": "The famous graves game",
         "game_desc": "One famous person, one world map: guess where they are buried. "
                      "A 5-round daily challenge built on Wikidata open data.",
+        "nf_title": "Page not found",
+        "nf_text": "This page doesn’t exist or has moved.",
         "play": "Play",
         "countries": "Countries",
         "countries_dir": "countries",
@@ -126,6 +129,8 @@ L = {
         "tagline": "El juego de las tumbas famosas",
         "game_desc": "Una celebridad, un mapa del mundo: adivina dónde está enterrada. "
                      "Reto diario de 5 rondas con datos abiertos de Wikidata.",
+        "nf_title": "Página no encontrada",
+        "nf_text": "Esta página no existe o se ha movido.",
         "play": "Jugar",
         "countries": "Países",
         "countries_dir": "paises",
@@ -173,6 +178,8 @@ L = {
         "tagline": "O jogo dos túmulos famosos",
         "game_desc": "Uma celebridade, um mapa-múndi: adivinhe onde ela está enterrada. "
                      "Desafio diário de 5 rodadas com dados abertos do Wikidata.",
+        "nf_title": "Página não encontrada",
+        "nf_text": "Esta página não existe ou foi movida.",
         "play": "Jogar",
         "countries": "Países",
         "countries_dir": "paises",
@@ -261,10 +268,10 @@ def thumb(url, w):
     return (url or "").replace("http:", "https:", 1) + f"?width={w}"
 
 
-def head(lang, title, desc, root, alternates, extra=""):
+def head(lang, title, desc, root, alternates, extra="", seo=True):
     alt = ""
     canon = ""
-    if SITE_URL:
+    if SITE_URL and seo:
         for lg, path in alternates.items():
             alt += f'  <link rel="alternate" hreflang="{lg}" href="{SITE_URL}/{path}">\n'
         alt += f'  <link rel="alternate" hreflang="x-default" href="{SITE_URL}/{alternates["en"]}">\n'
@@ -280,9 +287,7 @@ def head(lang, title, desc, root, alternates, extra=""):
   <meta property="og:description" content="{e(desc)}">
 {canon}{alt}  <link rel="stylesheet" href="{root}vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="{root}style.css">
-  <link rel="stylesheet" id="theme-css" href="{root}themes/{THEME}.css">
-  <script>(function () {{ var t = new URLSearchParams(location.search).get("theme");
-    if (t && /^[a-z]+$/.test(t)) {{ var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\\.css$/, t + ".css"); }} }})();</script>
+  <link rel="stylesheet" href="{root}themes/{THEME}.css">
 {extra}</head>
 """
 
@@ -367,6 +372,27 @@ def game_page(lang):
 <script src="{root}i18n.js"></script>
 <script src="{root}app.js"></script>
 </body>
+</html>
+"""
+
+
+def not_found_page(lang):
+    """Page 404 servie par Cloudflare pour toute adresse inconnue de la langue :
+    liens absolus (/…), car l'adresse demandée peut être n'importe où."""
+    t = L[lang]
+    root = "/"
+    alternates = {lg: PREFIX[lg] for lg in L}
+    home = f"/{PREFIX[lang]}"
+    return head(lang, f"{t['nf_title']} — {t['site']}", t["nf_text"], root, alternates,
+                '  <meta name="robots" content="noindex">\n', seo=False) + f"""<body>
+{header(lang, root, alternates, '')}
+<main class="page">
+  <h1>{t['nf_title']}</h1>
+  <p class="lead">{t['nf_text']}</p>
+  <p><a class="button primary" href="{home}">{t['play']}</a></p>
+  <p><a href="{home}{t['countries_dir']}/">{t['countries']}</a></p>
+</main>
+{footer(lang)}</body>
 </html>
 """
 
@@ -496,6 +522,7 @@ def main():
         cdir = out / L[lang]["countries_dir"]
         cdir.mkdir(parents=True, exist_ok=True)
         (out / "index.html").write_text(game_page(lang))
+        (out / "404.html").write_text(not_found_page(lang))
         (cdir / "index.html").write_text(country_index(lang, countries, slugs))
         urls += [PREFIX[lang], f"{PREFIX[lang]}{L[lang]['countries_dir']}/"]
         for q, c in countries.items():

@@ -25,12 +25,19 @@ site/                    site statique, à déposer tel quel sur un hébergeur
   es/paises/…, pt/paises/…  fiches pays en espagnol / portugais (généré)
   app.js, i18n.js        logique et textes du jeu
   country.js             carte des fiches pays
-  style.css
+  style.css              structure de la page
+  themes/ofrenda.css     design (généré par build_themes.py)
+  fonts/                 polices Sancreek et Karla (SIL OFL)
+  404.html, en/404.html… pages « introuvable » (généré)
+  _headers               en-têtes HTTP appliqués par Cloudflare
   data/graves.json       jeu de données (généré depuis Wikidata)
   vendor/maplibre/       MapLibre GL JS 5.24.0 (licence BSD-3)
 scripts/
   fetch_graves.py        régénère site/data/graves.json depuis Wikidata
   build_site.py          régénère toutes les pages HTML
+  build_themes.py        régénère site/themes/ofrenda.css
+cloudflare.config.ts     configuration Cloudflare (nom, pages 404)
+.github/workflows/deploy.yml   mise en ligne automatique
 ```
 
 Les fichiers marqués « généré » sont écrasés par `build_site.py` : modifier le
@@ -50,18 +57,68 @@ URL absolues pour le sitemap et les balises hreflang (liens entre les langues).
 
 ## Design
 
-Thème par défaut : **ofrenda** (inspiré du Día de Muertos : papel picado, arche
-de cempasúchil autour du portrait, cierge pour la réponse du joueur, chemin de
-pétales sur la carte). Les thèmes sont générés par `scripts/build_themes.py`
-dans `site/themes/` ; `site/style.css` ne contient que la structure.
+Thème **ofrenda**, inspiré du Día de Muertos : papel picado, arche de
+cempasúchil autour du portrait, cierge pour la réponse du joueur, chemin de
+pétales sur la carte. Il est généré par `scripts/build_themes.py`
+(`python3 scripts/build_themes.py`) ; `site/style.css` ne contient que la
+structure.
 
-```
-python3 scripts/build_themes.py               # régénère les thèmes
-THEME=tresor python3 scripts/build_site.py    # autre thème par défaut
+## Mise en ligne (Cloudflare)
+
+Le site est servi par **Cloudflare Workers** en mode « fichiers statiques »
+(Static Assets), la solution que Cloudflare recommande pour les nouveaux sites.
+Pas de code serveur : les requêtes vers des fichiers statiques sont gratuites et
+illimitées, sans frais de stockage
+([doc](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/)).
+Limites du plan gratuit : 20 000 fichiers et 25 Mio par fichier
+([doc](https://developers.cloudflare.com/workers/platform/limits/#static-assets)) ;
+le site en compte ~370, le plus gros fait 4 Mo.
+
+Outil : la CLI officielle `cf` (version figée dans `package.json`).
+
+### Première mise en ligne, depuis un ordinateur (Node.js 22.18+)
+
+```bash
+npm ci
+npx cf auth login        # ouvre le navigateur pour se connecter à Cloudflare
+npm run deploy:check     # vérification sans rien envoyer
+npm run deploy           # mise en ligne → https://ou-repose-t-il.<sous-domaine>.workers.dev
 ```
 
-Aperçu d'un autre thème sans rien régénérer : ajouter `?theme=classique`,
-`?theme=tresor` ou `?theme=plateau` à l'adresse d'une page.
+### Mise en ligne automatique depuis GitHub
+
+`.github/workflows/deploy.yml` met le site en ligne à chaque push sur `main`
+(et ne fait qu'une vérification sur les pull requests). À faire une fois :
+
+1. Cloudflare > **My Profile** > **API Tokens** > **Create Token** > modèle
+   **Edit Cloudflare Workers**
+   ([doc](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/)).
+   Le jeton n'est affiché qu'une fois.
+2. Copier l'**Account ID** : **Workers & Pages** > section **Account Details**
+   ([doc](https://developers.cloudflare.com/fundamentals/account/find-account-and-zone-ids/)).
+3. GitHub > dépôt > **Settings** > **Secrets and variables** > **Actions** :
+   - secrets `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID` ;
+   - variable `SITE_URL` = l'adresse définitive du site (ex.
+     `https://www.mon-domaine.com`), une fois le domaine choisi : elle active
+     sitemap, robots.txt, canonical et hreflang.
+
+### Nom de domaine
+
+Le domaine doit être géré par Cloudflare (acheté chez Cloudflare Registrar ou
+transféré). Puis : **Workers & Pages** > `ou-repose-t-il` > **Settings** >
+**Domains & Routes** > **Add** > **Custom Domain**. Cloudflare crée l'entrée
+DNS et le certificat HTTPS
+([doc](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)).
+Penser ensuite à renseigner `SITE_URL`.
+
+### Réglages
+
+- `cloudflare.config.ts` : nom du Worker, `notFoundHandling: "404-page"` (une
+  page 404 par langue, la plus proche de l'adresse demandée),
+  `htmlHandling: "auto-trailing-slash"`.
+- `site/_headers` : en-têtes de sécurité ; cache long pour les polices (1 an),
+  MapLibre (1 semaine) et les données (1 heure). Le reste (HTML, JS, CSS) est
+  revérifié à chaque visite, donc une mise à jour est visible tout de suite.
 
 ## Langues
 
