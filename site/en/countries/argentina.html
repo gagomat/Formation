@@ -9,10 +9,13 @@
   <meta property="og:description" content="Argentina: where are famous people buried? Map of 25 notable graves: Diego Maradona, Eva Perón, Juan Domingo Perón…">
   <link rel="stylesheet" href="../../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" id="theme-css" href="../../themes/classique.css">
+  <script>(function () { var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) { var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\.css$/, t + ".css"); } })();</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../../en/">⚰️ Where Do They Rest?</a>
+  <a class="brand" href="../../en/"><span class="brand-mark" aria-hidden="true"></span>Where Do They Rest?</a>
   <nav class="site-nav">
     <a href="../../en/">Play</a>
     <a href="../../en/countries/" aria-current="page">Countries</a>
@@ -42,6 +45,7 @@
 <footer class="foot">Data: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Photos: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (license shown on each file) · Map: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></footer>
 <script id="pts" type="application/json">[[-58.71818, -34.59809, "Diego Maradona", "Jardín Bella Vista"], [-58.39306, -34.58806, "Eva Perón", "Recoleta Cemetery"], [-58.43427, -35.02042, "Juan Domingo Perón", "San Vicente Partido"], [-58.37328, -34.60741, "José de San Martín", "Buenos Aires Cathedral"], [-69.2214, -51.6361, "Néstor Kirchner", "Mausoleum of Néstor Kirchner"], [-58.83694, -34.44244, "Jorge Rafael Videla", ""], [-36.50723, -54.285, "Ernest Shackleton", "Grytviken Cemetery"], [-58.56111, -34.70556, "Carlos Menem", "San Justo Islamic Cemetery"], [-58.39306, -34.58806, "Raúl Alfonsín", "Recoleta Cemetery"], [-58.46505, -34.58932, "Friedrich Bergius", "German Cemetery"], [-58.45972, -34.59083, "Bernardo Houssay", "La Chacarita Cemetery"], [-58.70373, -34.46351, "Astor Piazzolla", "Cementerio Jardín de Paz de Pilar"], [-58.45972, -34.59083, "Carlos Gardel", "La Chacarita Cemetery"], [-58.39306, -34.58806, "Luis Federico Leloir", "Recoleta Cemetery"], [-60.26797, -33.37745, "Omar Sívori", "Celestial Cemetery"], [-58.39306, -34.58806, "Carlos Saavedra Lamas", "Recoleta Cemetery"], [-58.45972, -34.59083, "Leopoldo Galtieri", "La Chacarita Cemetery"], [-58.45972, -34.59083, "Alfonsina Storni", "La Chacarita Cemetery"], [-58.39306, -34.58806, "Domingo Faustino Sarmiento", "Recoleta Cemetery"], [-58.83694, -34.44244, "Fernando de la Rúa", ""], [-60.9923, -31.12618, "Emiliano Sala", "Progreso Communal Cemetery"], [-58.39424, -34.58687, "Hipólito Yrigoyen", "Mausoleum of the Fallen in the Revolution of 1890"], [-58.45972, -34.59083, "Guillermo Stábile", "La Chacarita Cemetery"], [-58.37167, -34.61306, "Manuel Belgrano", "Santo Domingo convent"], [-58.39306, -34.58806, "Juan Manuel de Rosas meow", "Recoleta Cemetery"]]</script>
 <script src="../../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../../maptheme.js"></script>
 <script src="../../country.js"></script>
 </body>
 </html>

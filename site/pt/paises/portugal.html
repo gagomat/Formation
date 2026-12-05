@@ -9,10 +9,13 @@
   <meta property="og:description" content="Portugal: onde estão enterradas as celebridades? Mapa de 38 túmulos famosos: Vasco da Gama, Luís de Camões, Fernando Pessoa…">
   <link rel="stylesheet" href="../../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" id="theme-css" href="../../themes/classique.css">
+  <script>(function () { var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) { var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\.css$/, t + ".css"); } })();</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../../pt/">⚰️ Onde descansa?</a>
+  <a class="brand" href="../../pt/"><span class="brand-mark" aria-hidden="true"></span>Onde descansa?</a>
   <nav class="site-nav">
     <a href="../../pt/">Jogar</a>
     <a href="../../pt/paises/" aria-current="page">Países</a>
@@ -42,6 +45,7 @@
 <footer class="foot">Dados: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Fotos: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (licença indicada em cada arquivo) · Mapa: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores do OpenStreetMap</a></footer>
 <script id="pts" type="application/json">[[-9.2056, 38.69785, "Vasco da Gama", "Mosteiro dos Jerónimos"], [-9.2056, 38.69785, "Luís de Camões", "Mosteiro dos Jerónimos"], [-9.2056, 38.69785, "Fernando Pessoa", "Mosteiro dos Jerónimos"], [-9.125, 38.715, "Eusébio", "Igreja de Santa Engrácia"], [-8.13333, 40.4, "António de Oliveira Salazar", "Santa Comba Dão"], [-8.68028, 39.23472, "Pedro Álvares Cabral", "Igreja da Graça (Santarém)"], [-9.16062, 38.71661, "Henry Fielding", "Cemitério Britânico de Lisboa"], [-16.90253, 32.67597, "Carlos I da Áustria", "Igreja de Nossa Senhora do Monte"], [-9.13902, 38.70804, "Afonso de Albuquerque", "Lisboa"], [-8.42876, 40.21095, "Afonso Henriques", "Mosteiro de Santa Cruz"], [-8.82611, 39.65917, "Infante D. Henrique", "Mosteiro da Batalha"], [-9.12778, 38.71472, "Pedro III de Portugal", "Igreja de São Vicente de Fora"], [-9.2056, 38.69785, "Manuel I de Portugal", "Mosteiro dos Jerónimos"], [-9.16999, 38.71402, "Mário Soares", "Cemitério dos Prazeres"], [-9.12778, 38.71472, "João IV de Portugal", "Igreja de São Vicente de Fora"], [-9.12778, 38.71472, "Carlos I de Portugal", "Igreja de São Vicente de Fora"], [-8.82611, 39.65917, "João I de Portugal", "Mosteiro da Batalha"], [-8.82611, 39.65917, "João II de Portugal", "Mosteiro da Batalha"], [-9.12778, 38.71472, "Manuel II de Portugal", "Igreja de São Vicente de Fora"], [-9.2056, 38.69785, "João III de Portugal", "Mosteiro dos Jerónimos"], [-9.12778, 38.71472, "João VI de Portugal", "Igreja de São Vicente de Fora"], [-9.16056, 38.71333, "Maria I de Portugal", "Basílica da Estrela"], [-9.12778, 38.71472, "José I de Portugal", "Igreja de São Vicente de Fora"], [-8.42876, 40.21095, "Sancho I de Portugal", "Mosteiro de Santa Cruz"], [-8.97863, 39.54859, "Afonso II de Portugal", "Mosteiro de Alcobaça"], [-8.82611, 39.65917, "Afonso V de Portugal", "Mosteiro da Batalha"], [-9.125, 38.715, "Eça de Queirós", "Igreja de Santa Engrácia"], [-9.12178, 38.73024, "Jorge Sampaio", "Cemitério do Alto de São João"], [-9.12778, 38.71472, "Luís I de Portugal", "Igreja de São Vicente de Fora"], [-9.125, 38.715, "Amália Rodrigues", "Igreja de Santa Engrácia"], [-9.18282, 38.79129, "Diniz I de Portugal", "Mosteiro de Odivelas, compreendendo os túmulos de D. Dinis e de sua filha"], [-8.82611, 39.65917, "Duarte I de Portugal", "Mosteiro da Batalha"], [-8.97863, 39.54859, "Afonso III de Portugal", "Mosteiro de Alcobaça"], [-9.12694, 38.71478, "Catarina de Bragança", "Panteão dos Braganças"], [-9.12694, 38.71478, "Maria II de Portugal", "Panteão dos Braganças"], [-9.13298, 38.70985, "Afonso IV de Portugal", "Sé de Lisboa"], [-8.97863, 39.54859, "Pedro I de Portugal", "Mosteiro de Alcobaça"], [-8.63232, 41.15619, "Manoel de Oliveira", "Cemitério de Agramonte"]]</script>
 <script src="../../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../../maptheme.js"></script>
 <script src="../../country.js"></script>
 </body>
 </html>

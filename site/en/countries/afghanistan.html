@@ -9,10 +9,13 @@
   <meta property="og:description" content="Afghanistan: where are famous people buried? Map of 13 notable graves: Babur, Ahmed Shahe Durrani, Mohammed Zahir Shah…">
   <link rel="stylesheet" href="../../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" id="theme-css" href="../../themes/classique.css">
+  <script>(function () { var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) { var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\.css$/, t + ".css"); } })();</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../../en/">⚰️ Where Do They Rest?</a>
+  <a class="brand" href="../../en/"><span class="brand-mark" aria-hidden="true"></span>Where Do They Rest?</a>
   <nav class="site-nav">
     <a href="../../en/">Play</a>
     <a href="../../en/countries/" aria-current="page">Countries</a>
@@ -41,6 +44,7 @@
 <footer class="foot">Data: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Photos: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (license shown on each file) · Map: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></footer>
 <script id="pts" type="application/json">[[69.16, 34.503, "Babur", "Gardens of Babur"], [65.70842, 31.61969, "Ahmed Shahe Durrani", "Tomb of Ahmad Shah Durrani"], [69.16583, 34.53278, "Mohammed Zahir Shah", "Kabul"], [67.1, 32.1, "Mohammed Omar", "Zabul Province"], [69.16583, 34.53278, "Burhanuddin Rabbani", "Kabul"], [69.22, 34.56, "Jamal al-Din al-Afghani", "Kabul Province"], [69.16583, 34.53278, "Nur Muhammad Taraki", "Kabul"], [69.17639, 34.52139, "Abdur Rahman Khan", "mausoleum of Abdur Rahman Khan"], [69.11334, 34.45483, "Hafizullah Amin", "Tajbeg Palace"], [67.4169, 37.2169, "Babrak Karmal", "Hairatan"], [70.45278, 34.43028, "Abdul Ghaffar Khan", "Jalalabad"], [66.89889, 36.75806, "Nasir Khusraw", "Balkh"], [69.16583, 34.53278, "Aurel Stein", "Kabul"]]</script>
 <script src="../../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../../maptheme.js"></script>
 <script src="../../country.js"></script>
 </body>
 </html>

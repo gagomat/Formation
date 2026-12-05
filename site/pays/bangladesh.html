@@ -9,10 +9,13 @@
   <meta property="og:description" content="Bangladesh : où sont enterrées les personnalités ? Carte de 44 sépultures célèbres : Mujibur Rahman, Kazi Nazrul Islam, Ziaur Rahman…">
   <link rel="stylesheet" href="../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" id="theme-css" href="../themes/classique.css">
+  <script>(function () { var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) { var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\.css$/, t + ".css"); } })();</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../">⚰️ Où repose-t-il ?</a>
+  <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>Où repose-t-il ?</a>
   <nav class="site-nav">
     <a href="../">Jouer</a>
     <a href="../pays/" aria-current="page">Pays</a>
@@ -42,6 +45,7 @@
 <footer class="foot">Données : <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Photos : <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (licences indiquées sur chaque fichier) · Carte : <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">contributeurs OpenStreetMap</a></footer>
 <script id="pts" type="application/json">[[90.39444, 23.72889, "Mujibur Rahman", "Dacca"], [90.39478, 23.73506, "Kazi Nazrul Islam", "mausolée de Kazi Nazrul Islam"], [90.39444, 23.72889, "Ziaur Rahman", "Dacca"], [90.39972, 23.72889, "Khawaja Nazimuddin", "Mausoleum of Three Leaders"], [90.39444, 23.72889, "Huseyn Shaheed Suhrawardy", "Dacca"], [90.39972, 23.72889, "A. K. Fazlul Huq", "Mausoleum of Three Leaders"], [90.39478, 23.73506, "Osman Hadi", "mausolée de Kazi Nazrul Islam"], [90.3661, 24.1368, "Humayun Ahmed", "Pirujali Union"], [89.92, 24.3, "Abu Sayeed Chowdhury", "Tangail"], [90.39444, 23.72889, "Mohammad Mohammadullah", "Dacca"], [90.35715, 23.75085, "Ahmed Sofa", "শহীদ বুদ্ধিজীবী স্মৃতিসৌধ"], [90.35715, 23.75085, "Hasna Begum", "শহীদ বুদ্ধিজীবী স্মৃতিসৌধ"], [90.54, 23.46, "Humayun Azad", "Munshiganj"], [90.40397, 23.79957, "Shamsur Rahman", "Banani graveyard"], [90.39444, 23.72889, "Jahanara Imam", "Dacca"], [90.38224, 23.72714, "Anisuzzaman", "Azimpur graveyard"], [90.40397, 23.79957, "Sheikh Fazilatunnesa Mujib", "Banani graveyard"], [90.35715, 23.75085, "Mahbubey Alam", "শহীদ বুদ্ধিজীবী স্মৃতিসৌধ"], [90.61667, 23.65, "Ghiyasuddin Azam Shah", "Sonargaon"], [90.35715, 23.75085, "Sumita Devi", "শহীদ বুদ্ধিজীবী স্মৃতিসৌধ"], [90.4016, 23.7258, "Muhammad Shahidullah", "Shahidullah Hall"], [90.35715, 23.75085, "Dolly Anwar", "শহীদ বুদ্ধিজীবী স্মৃতিসৌধ"], [90.35715, 23.75085, "Shawkat Osman", "শহীদ বুদ্ধিজীবী স্মৃতিসৌধ"], [90.35715, 23.75085, "Shahid Qadri", "শহীদ বুদ্ধিজীবী স্মৃতিসৌধ"], [91.9333, 22.5333, "Salahuddin Quader Chowdhury", "Raozan"], [90.405, 23.736, "Theotonius Amal Ganguly", "Archbishop House"], [90.38806, 23.71903, "Pari Bibi", "fort de Lalbagh"], [90.35715, 23.75085, "Fazilatunnesa Bappy", "শহীদ বুদ্ধিজীবী স্মৃতিসৌধ"], [90.35715, 23.75085, "Syed Mainul Hossain", "শহীদ বুদ্ধিজীবী স্মৃতিসৌধ"], [90.38224, 23.72714, "Kazem Ali Qureshi", "Azimpur graveyard"], [90.35715, 23.75085, "Matiur Rahman", "শহীদ বুদ্ধিজীবী স্মৃতিসৌধ"], [89.50095, 23.15817, "SM Sultan", "Sultan Complex"], [90.35715, 23.75085, "Alauddin Ali", "শহীদ বুদ্ধিজীবী স্মৃতিসৌধ"], [90.2671, 23.8824, "Selim Al Deen", "Jahangirnagar University"], [90.35715, 23.75085, "Safiuddin Ahmed", "শহীদ বুদ্ধিজীবী স্মৃতিসৌধ"], [90.35715, 23.75085, "Halima Khatun", "শহীদ বুদ্ধিজীবী স্মৃতিসৌধ"], [90.35715, 23.75085, "Rafiq Azad", "শহীদ বুদ্ধিজীবী স্মৃতিসৌধ"], [90.35715, 23.75085, "Sultana Zaman", "শহীদ বুদ্ধিজীবী স্মৃতিসৌধ"], [90.35715, 23.75085, "Ali Anwar", "শহীদ বুদ্ধিজীবী স্মৃতিসৌধ"], [90.35715, 23.75085, "M. A. Jalil", "শহীদ বুদ্ধিজীবী স্মৃতিসৌধ"], [90.35715, 23.75085, "Kalim Sharafi", "শহীদ বুদ্ধিজীবী স্মৃতিসৌধ"], [90.35715, 23.75085, "Hamidur Rahman", "শহীদ বুদ্ধিজীবী স্মৃতিসৌধ"], [90.35715, 23.75085, "Khan Sarwar Murshid", "শহীদ বুদ্ধিজীবী স্মৃতিসৌধ"], [89.86667, 24.01667, "M. Hasan Ali Khan", "Bangladesh"]]</script>
 <script src="../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../maptheme.js"></script>
 <script src="../country.js"></script>
 </body>
 </html>

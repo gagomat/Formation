@@ -10,7 +10,6 @@ const MAX_POINTS = 5000;
 const HINT_FACTOR = 0.7;
 // Barème : 5000 pts à 0 km, ~1840 pts à 1500 km, ~0 au-delà de 8000 km.
 const SCALE_KM = 1500;
-const STYLE_URL = "https://tiles.openfreemap.org/styles/liberty";
 
 // Le défi quotidien puise dans les ~400 personnalités les plus connues
 // (mesure : nombre d'articles Wikipédia) pour rester accessible au grand public.
@@ -33,7 +32,7 @@ const COUNTRY = new URLSearchParams(location.search).get("c");
 // ---------- Carte ----------
 const map = new maplibregl.Map({
   container: "map",
-  style: STYLE_URL,
+  style: MapTheme.styleUrl(),
   center: [10, 30],
   zoom: 1,
   minZoom: 0,
@@ -45,11 +44,13 @@ map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-le
 map.touchZoomRotate.disableRotation();
 
 map.on("load", () => {
-  localizeLabels(map, LANG);
+  MapTheme.apply(map, LANG);
+  const r = MapTheme.route();
   map.addSource("lines", { type: "geojson", data: emptyFC() });
   map.addLayer({
     id: "lines", type: "line", source: "lines",
-    paint: { "line-color": "#c0392b", "line-width": 2, "line-dasharray": [2, 2] },
+    layout: { "line-cap": "round" },
+    paint: { "line-color": r.color, "line-width": r.width, "line-dasharray": r.dash },
   });
 });
 
@@ -63,23 +64,9 @@ function setLines(pairs) {
   });
 }
 
-// Libellés de la carte dans la langue du site (repli : nom latin puis nom local).
-function localizeLabels(m, lang) {
-  for (const layer of m.getStyle().layers) {
-    if (layer.type !== "symbol" || !m.getLayoutProperty(layer.id, "text-field")) continue;
-    m.setLayoutProperty(layer.id, "text-field",
-      ["coalesce", ["get", `name:${lang}`], ["get", "name_en"], ["get", "name:latin"], ["get", "name"]]);
-  }
-}
-
-function pin(color) {
-  const el = document.createElement("div");
-  el.innerHTML = `<svg width="26" height="38" viewBox="0 0 26 38" aria-hidden="true"><path d="M13 0C5.8 0 0 5.8 0 13c0 9.7 13 25 13 25s13-15.3 13-25C26 5.8 20.2 0 13 0z" fill="${color}" stroke="#fff" stroke-width="2"/><circle cx="13" cy="13" r="4.5" fill="#fff"/></svg>`;
-  el.style.cursor = "pointer";
-  return el;
-}
-const addMarker = (lngLat, color, popup) => {
-  const m = new maplibregl.Marker({ element: pin(color), anchor: "bottom" }).setLngLat(lngLat).addTo(map);
+const newMarker = (kind) => new maplibregl.Marker(MapTheme.pin(kind));
+const addMarker = (lngLat, popup) => {
+  const m = newMarker("truth").setLngLat(lngLat).addTo(map);
   if (popup) m.setPopup(new maplibregl.Popup({ offset: 30, closeButton: false }).setHTML(popup));
   markers.push(m);
   return m;
@@ -89,7 +76,7 @@ map.on("click", (e) => {
   if (!state || state.revealed || state.finished) return;
   guess = e.lngLat;
   if (guessMarker) guessMarker.setLngLat(guess);
-  else guessMarker = new maplibregl.Marker({ element: pin("#c0392b"), anchor: "bottom" }).setLngLat(guess).addTo(map);
+  else guessMarker = newMarker("guess").setLngLat(guess).addTo(map);
   $("guess").disabled = false;
   $("guess").textContent = T.validate;
 });
@@ -231,7 +218,7 @@ function reveal() {
   // Copie de la vraie position la plus proche du clic (passage de l'antiméridien).
   const tLng = truth.lng + Math.round((guess.lng - truth.lng) / 360) * 360;
   const placeName = L10(p.burial.name);
-  addMarker([tLng, truth.lat], "#2f5d50", esc(placeName));
+  addMarker([tLng, truth.lat], esc(placeName));
   setLines([[[guess.lng, guess.lat], [tLng, truth.lat]]]);
   const b = new maplibregl.LngLatBounds([guess.lng, guess.lat], [guess.lng, guess.lat]).extend([tLng, truth.lat]);
   map.fitBounds(b, { padding: 70, maxZoom: 12 });
@@ -268,7 +255,7 @@ function showSummary() {
     `${scoreEmoji(state.results[k].pts)} ${esc(L10(p.name))} — ${esc(L10(p.burial.name))} (${fmtKm(state.results[k].km)})`).join("<br>");
   const b = new maplibregl.LngLatBounds();
   state.people.forEach((p) => {
-    addMarker([p.burial.lon, p.burial.lat], "#2f5d50", `${esc(L10(p.name))}<br>${esc(L10(p.burial.name))}`);
+    addMarker([p.burial.lon, p.burial.lat], `${esc(L10(p.name))}<br>${esc(L10(p.burial.name))}`);
     b.extend([p.burial.lon, p.burial.lat]);
   });
   map.fitBounds(b, { padding: 50, maxZoom: 10 });

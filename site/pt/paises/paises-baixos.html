@@ -9,10 +9,13 @@
   <meta property="og:description" content="Países Baixos: onde estão enterradas as celebridades? Mapa de 38 túmulos famosos: Rembrandt, Baruch Espinoza, Guilherme II da Alemanha…">
   <link rel="stylesheet" href="../../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" id="theme-css" href="../../themes/classique.css">
+  <script>(function () { var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) { var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\.css$/, t + ".css"); } })();</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../../pt/">⚰️ Onde descansa?</a>
+  <a class="brand" href="../../pt/"><span class="brand-mark" aria-hidden="true"></span>Onde descansa?</a>
   <nav class="site-nav">
     <a href="../../pt/">Jogar</a>
     <a href="../../pt/paises/" aria-current="page">Países</a>
@@ -42,6 +45,7 @@
 <footer class="foot">Dados: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Fotos: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (licença indicada em cada arquivo) · Mapa: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores do OpenStreetMap</a></footer>
 <script id="pts" type="application/json">[[4.8839, 52.3745, "Rembrandt", "Westerkerk"], [4.31566, 52.07631, "Baruch Espinoza", "Nieuwe Kerk"], [5.33861, 52.03139, "Guilherme II da Alemanha", "Huis Doorn"], [4.30696, 52.07744, "Christiaan Huygens", "Grote of Sint-Jacobskerk"], [4.35528, 52.0125, "Johannes Vermeer", "Oude Kerk"], [4.63889, 52.395, "Hendrik Lorentz", "Algemene Begraafplaats Kleverlaan"], [4.43333, 52.23333, "Maria Montessori", "Noordwijk"], [4.35528, 52.0125, "Anton van Leeuwenhoek", "Oude Kerk"], [4.63889, 52.395, "Pieter Zeeman", "Algemene Begraafplaats Kleverlaan"], [4.93917, 52.34583, "Johannes Diderik van der Waals", "Amsterdam New Eastern Cemetery"], [5.16222, 52.29528, "Comenius", "Naarden"], [5.31667, 51.7, "Hieronymus Bosch", "'s-Hertogenbosch"], [4.36019, 52.01214, "Hugo Grócio", "Nieuwe Kerk Delft"], [4.44693, 52.12517, "Heike Kamerlingh Onnes", "Kerkhof Dorpskerk Voorschoten"], [5.2919, 52.20262, "Maurits Cornelis Escher", "New general cemetery Baarn"], [4.30944, 52.08167, "Gabriel Fahrenheit", "Kloosterkerk"], [4.36019, 52.01214, "Guilherme I, príncipe de Orange", "Nieuwe Kerk Delft"], [4.36019, 52.01214, "Guilhermina dos Países Baixos", "Nieuwe Kerk Delft"], [4.63086, 52.44784, "Max Euwe", "Driehuis Velsen Crematorium"], [4.46667, 52.16667, "Willem Einthoven", "Oegstgeest"], [4.90028, 52.33556, "Harry Mulisch", "Zorgvlied"], [4.88035, 52.36641, "Maria Sibylla Merian", "Heiligewegs- en Leidsche Kerkhof"], [4.26444, 52.06694, "Jan Tinbergen", "Oud Eik en Duinen"], [4.63167, 52.44556, "Karl Kautsky", "Westerveld"], [4.36019, 52.01214, "Juliana dos Países Baixos", "Nieuwe Kerk Delft"], [4.63639, 52.38083, "Frans Hals", "Sint-Bavokerk"], [4.63086, 52.44784, "Christiaan Eijkman", "Driehuis Velsen Crematorium"], [4.63167, 52.44556, "Multatuli", "Westerveld"], [4.36019, 52.01214, "Guilherme I dos Países Baixos", "Nieuwe Kerk Delft"], [4.36019, 52.01214, "Guilherme II dos Países Baixos", "Nieuwe Kerk Delft"], [4.26444, 52.06694, "Willem Drees", "Oud Eik en Duinen"], [5.12167, 52.09083, "Sylvia Kristel", "Utreque"], [4.26444, 52.06694, "Tobias Michael Carel Asser", "Oud Eik en Duinen"], [4.36019, 52.01214, "Guilherme III dos Países Baixos", "Nieuwe Kerk Delft"], [4.46667, 52.16667, "Johan Huizinga", "Oegstgeest"], [4.48778, 52.1575, "Jan Steen", "Pieterskerk"], [4.495, 51.93444, "Ruud Lubbers", "Rooms-katholieke begraafplaats St. Laurentius"], [4.77417, 52.36, "Norbert Elias", "Westgaarde"]]</script>
 <script src="../../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../../maptheme.js"></script>
 <script src="../../country.js"></script>
 </body>
 </html>

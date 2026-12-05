@@ -9,10 +9,13 @@
   <meta property="og:description" content="Belgique : où sont enterrées les personnalités ? Carte de 29 sépultures célèbres : Pierre Paul Rubens, Léopold II de Belgique, René Magritte…">
   <link rel="stylesheet" href="../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" id="theme-css" href="../themes/classique.css">
+  <script>(function () { var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) { var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\.css$/, t + ".css"); } })();</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../">⚰️ Où repose-t-il ?</a>
+  <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>Où repose-t-il ?</a>
   <nav class="site-nav">
     <a href="../">Jouer</a>
     <a href="../pays/" aria-current="page">Pays</a>
@@ -42,6 +45,7 @@
 <footer class="foot">Données : <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Photos : <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (licences indiquées sur chaque fichier) · Carte : <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">contributeurs OpenStreetMap</a></footer>
 <script id="pts" type="application/json">[[4.41056, 51.22021, "Pierre Paul Rubens", "église Saint-Jacques d'Anvers"], [4.35538, 50.87922, "Léopold II de Belgique", "crypte royale"], [4.42156, 50.87095, "René Magritte", "tombeau de Georgette Berger et René Magritte"], [4.35111, 50.84153, "Pieter Brueghel l'Ancien", "église Notre-Dame de la Chapelle"], [3.22722, 51.20917, "Jan van Eyck", "ancienne cathédrale Saint-Donatien de Bruges"], [4.44411, 50.37822, "Georges Lemaître", "cimetière de Marcinelle"], [4.35538, 50.87922, "Léopold Ier de Belgique", "crypte royale"], [4.35538, 50.87922, "Léopold III de Belgique", "crypte royale"], [4.35538, 50.87922, "Albert Ier de Belgique", "crypte royale"], [4.35538, 50.87922, "Baudouin Ier de Belgique", "crypte royale"], [4.2009, 51.0571, "Emile Verhaeren", "tomb of Emile Verhaeren and Marthe Verhaeren"], [4.39278, 50.81556, "Jules Bordet", "cimetière d'Ixelles"], [3.22447, 51.20465, "Charles le Téméraire", "église Notre-Dame de Bruges"], [4.34722, 50.79472, "Hergé", "cimetière du Dieweg"], [4.36028, 50.84778, "Rogier van der Weyden", "cathédrale Saints-Michel-et-Gudule"], [4.41778, 50.79806, "Auguste Beernaert", "Watermael-Boitsfort"], [4.42286, 50.86973, "Henri La Fontaine", "cimetière de Bruxelles"], [4.3717, 50.6806, "Paul-Henri Spaak", "Braine-l'Alleud"], [5.45972, 49.85667, "Albert Claude", "Longlier"], [4.39278, 50.81556, "Élisée Reclus", "cimetière d'Ixelles"], [3.22447, 51.20465, "Marie de Bourgogne", "église Notre-Dame de Bruges"], [5.25461, 50.5152, "Dominique Pire", "Cimetière de la Sarte"], [3.38806, 50.60556, "Childéric Ier", "Tournai"], [3.74917, 51.06389, "Corneille Jean François Heymans", "Campo Santo"], [4.39278, 50.81556, "Victor Horta", "cimetière d'Ixelles"], [4.35538, 50.87922, "Astrid de Suède", "crypte royale"], [3.22695, 51.2148, "Hans Memling", "église Saint-Gilles de Bruges"], [4.42286, 50.86973, "Adolphe Quetelet", "cimetière de Bruxelles"], [3.22722, 51.20917, "Jean Louis Vivès", "ancienne cathédrale Saint-Donatien de Bruges"]]</script>
 <script src="../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../maptheme.js"></script>
 <script src="../country.js"></script>
 </body>
 </html>

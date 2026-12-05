@@ -9,10 +9,13 @@
   <meta property="og:description" content="Bielorrusia: ¿dónde están enterradas las celebridades? Mapa de 5 tumbas famosas: Yanka Kupala, Yakub Kolas, Konstantín Símonov…">
   <link rel="stylesheet" href="../../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" id="theme-css" href="../../themes/classique.css">
+  <script>(function () { var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) { var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\.css$/, t + ".css"); } })();</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../../es/">⚰️ ¿Dónde descansa?</a>
+  <a class="brand" href="../../es/"><span class="brand-mark" aria-hidden="true"></span>¿Dónde descansa?</a>
   <nav class="site-nav">
     <a href="../../es/">Jugar</a>
     <a href="../../es/paises/" aria-current="page">Países</a>
@@ -41,6 +44,7 @@
 <footer class="foot">Datos: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Fotos: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (licencia indicada en cada archivo) · Mapa: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores de OpenStreetMap</a></footer>
 <script id="pts" type="application/json">[[27.58639, 53.90861, "Yanka Kupala", "Cementerio militar de Minsk"], [27.58639, 53.90861, "Yakub Kolas", "Cementerio militar de Minsk"], [30.25417, 53.86167, "Konstantín Símonov", "Bujničy Field Memorial Complex"], [27.55393, 53.98488, "Stanislav Shushkévich", "cementerio del norte"], [23.84383, 53.66863, "Eliza Orzeszkowa", "Parroquia del cementerio de Grodno"]]</script>
 <script src="../../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../../maptheme.js"></script>
 <script src="../../country.js"></script>
 </body>
 </html>

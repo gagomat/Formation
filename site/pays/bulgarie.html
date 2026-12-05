@@ -9,10 +9,13 @@
   <meta property="og:description" content="Bulgarie : où sont enterrées les personnalités ? Carte de 7 sépultures célèbres : Georgi Dimitrov, Todor Jivkov, Baba Vanga…">
   <link rel="stylesheet" href="../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" id="theme-css" href="../themes/classique.css">
+  <script>(function () { var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) { var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\.css$/, t + ".css"); } })();</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../">⚰️ Où repose-t-il ?</a>
+  <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>Où repose-t-il ?</a>
   <nav class="site-nav">
     <a href="../">Jouer</a>
     <a href="../pays/" aria-current="page">Pays</a>
@@ -42,6 +45,7 @@
 <footer class="foot">Données : <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Photos : <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (licences indiquées sur chaque fichier) · Carte : <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">contributeurs OpenStreetMap</a></footer>
 <script id="pts" type="application/json">[[23.33301, 42.71637, "Georgi Dimitrov", "cimetière central de Sofia"], [23.33301, 42.71637, "Todor Jivkov", "cimetière central de Sofia"], [25.5, 42.75, "Baba Vanga", "Bulgarie"], [23.33194, 42.69639, "Ivan Vazov", "basilique Sainte-Sophie de Sofia"], [23.32173, 42.69789, "Galère", "Sofia"], [23.4328, 42.6403, "Ferdinand Ier de Bulgarie", "palais Wrana"], [23.33301, 42.71637, "Boris Christoff", "cimetière central de Sofia"]]</script>
 <script src="../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../maptheme.js"></script>
 <script src="../country.js"></script>
 </body>
 </html>

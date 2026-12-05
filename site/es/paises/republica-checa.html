@@ -9,10 +9,13 @@
   <meta property="og:description" content="República Checa: ¿dónde están enterradas las celebridades? Mapa de 33 tumbas famosas: Franz Kafka, Antonín Dvořák, Václav Havel…">
   <link rel="stylesheet" href="../../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" id="theme-css" href="../../themes/classique.css">
+  <script>(function () { var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) { var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\.css$/, t + ".css"); } })();</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../../es/">⚰️ ¿Dónde descansa?</a>
+  <a class="brand" href="../../es/"><span class="brand-mark" aria-hidden="true"></span>¿Dónde descansa?</a>
   <nav class="site-nav">
     <a href="../../es/">Jugar</a>
     <a href="../../es/paises/" aria-current="page">Países</a>
@@ -42,6 +45,7 @@
 <footer class="foot">Datos: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Fotos: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (licencia indicada en cada archivo) · Mapa: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores de OpenStreetMap</a></footer>
 <script id="pts" type="application/json">[[14.47755, 50.07972, "Franz Kafka", "Nuevo cementerio judío de Praga"], [14.41778, 50.065, "Antonín Dvořák", "cementerio de Vyšehrad"], [14.4811, 50.0763, "Václav Havel", "Cementerio Vinoharady"], [16.59635, 49.17242, "Gregor Mendel", "Tomb of the Augustinian order at the Central Cemetery in Brno"], [14.4227, 50.08771, "Tycho Brahe", "iglesia de Nuestra Señora en frente del Týn"], [16.5941, 49.1707, "Milan Kundera", "Cementerio Central de Brno"], [14.41778, 50.065, "Karel Čapek", "cementerio de Vyšehrad"], [13.74631, 50.60385, "Giacomo Casanova", "Duchcov"], [15.41273, 49.61205, "Jaroslav Hašek", "Starý hřbitov"], [13.39333, 49.93477, "Clemente de Metternich", "Metternich tomb"], [13.95217, 50.12963, "Tomáš Masaryk", "Grave of Masaryk family"], [14.29981, 50.22631, "Jaroslav Seifert", "cimetière de Kralupy nad Vltavou"], [14.41778, 50.065, "Bedřich Smetana", "cementerio de Vyšehrad"], [14.40056, 50.09083, "Carlos IV de Luxemburgo", "Catedral de San Vito"], [14.40056, 50.09083, "Fernando I de Habsburgo", "Catedral de San Vito"], [14.68215, 49.38332, "Edvard Beneš", "hrobka prezidenta Edvarda Beneše a jeho manželky Hany"], [14.40056, 50.09083, "Rodolfo II del Sacro Imperio Romano Germánico", "Catedral de San Vito"], [17.2614, 49.2244, "Marie von Ebner-Eschenbach", "Zdislavice"], [14.41878, 50.06461, "Alfons Mucha", "cementerio de Vyšehrad"], [14.40056, 50.09083, "Maximiliano II de Habsburgo", "Catedral de San Vito"], [14.41778, 50.065, "Jan Neruda", "cementerio de Vyšehrad"], [16.5941, 49.1707, "Leoš Janáček", "Cementerio Central de Brno"], [14.41778, 50.065, "Jaroslav Heyrovský", "cementerio de Vyšehrad"], [18.14305, 49.45852, "Emil Zátopek", "Rožnov pod radhoštěm"], [14.47056, 50.08056, "Bernard Bolzano", "Cementerio de Olšany"], [14.47056, 50.08056, "Klement Gottwald", "Cementerio de Olšany"], [14.41778, 50.065, "Božena Němcová", "cementerio de Vyšehrad"], [14.94256, 50.15972, "Bohumil Hrabal", "Hradištko"], [17.38741, 49.28633, "Ludvík Svoboda", "Municipal cemetery in Kroměříž"], [14.41778, 50.065, "Josef Čapek", "cementerio de Vyšehrad"], [16.62585, 49.02963, "Jana Novotná", "Cemetery in Židlochovice"], [14.40056, 50.09083, "Wenceslao de Luxemburgo", "Catedral de San Vito"], [14.41778, 50.065, "Jan Evangelista Purkyně", "cementerio de Vyšehrad"]]</script>
 <script src="../../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../../maptheme.js"></script>
 <script src="../../country.js"></script>
 </body>
 </html>

@@ -9,10 +9,13 @@
   <meta property="og:description" content="Danemark : où sont enterrées les personnalités ? Carte de 41 sépultures célèbres : Hans Christian Andersen, Niels Bohr, Søren Kierkegaard…">
   <link rel="stylesheet" href="../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" id="theme-css" href="../themes/classique.css">
+  <script>(function () { var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) { var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\.css$/, t + ".css"); } })();</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../">⚰️ Où repose-t-il ?</a>
+  <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>Où repose-t-il ?</a>
   <nav class="site-nav">
     <a href="../">Jouer</a>
     <a href="../pays/" aria-current="page">Pays</a>
@@ -42,6 +45,7 @@
 <footer class="foot">Données : <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Photos : <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (licences indiquées sur chaque fichier) · Carte : <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">contributeurs OpenStreetMap</a></footer>
 <script id="pts" type="application/json">[[12.54889, 55.69111, "Hans Christian Andersen", "cimetière Assistens"], [12.54889, 55.69111, "Niels Bohr", "cimetière Assistens"], [12.54889, 55.69111, "Søren Kierkegaard", "cimetière Assistens"], [12.5433, 55.8833, "Karen Blixen", "Rungstedlund"], [12.52657, 55.7145, "Johannes V. Jensen", "cimetière de Bispebjerg"], [12.5097, 55.7603, "Aage Bohr", "Mariebjerg Kirkegård"], [12.54889, 55.69111, "Ben Roy Mottelson", "cimetière Assistens"], [12.52943, 55.65874, "Niels Ryberg Finsen", "cimetière de l'Ouest"], [12.52943, 55.65874, "Asta Nielsen", "cimetière de l'Ouest"], [12.08031, 55.64267, "Christian IV", "cathédrale de Roskilde"], [12.08031, 55.64267, "Christian X de Danemark", "cathédrale de Roskilde"], [12.08031, 55.64267, "Frédéric IX de Danemark", "cathédrale de Roskilde"], [12.08031, 55.64267, "Christian IX de Danemark", "cathédrale de Roskilde"], [12.52657, 55.7145, "Fredrik Bajer", "cimetière de Bispebjerg"], [12.08031, 55.64267, "Marguerite Ire de Danemark", "cathédrale de Roskilde"], [12.08031, 55.64267, "Christian Ier de Danemark", "cathédrale de Roskilde"], [12.52657, 55.7145, "Henrik Dam", "cimetière de Bispebjerg"], [12.5344, 55.6733, "Carl Theodor Dreyer", "Frederiksberg Ældre Kirkegård"], [11.5568, 55.4302, "Ludvig Holberg", "église conventuelle de Sorø"], [12.58389, 55.695, "Johannes Andreas Grib Fibiger", "cimetière des Garnisons"], [12.08031, 55.64267, "Frédéric VIII de Danemark", "cathédrale de Roskilde"], [10.38899, 55.3954, "Christian II de Danemark", "cathédrale Saint-Knud d'Odense"], [10.23589, 56.18835, "Jens Christian Skou", "Risskov Kirkegård"], [12.50677, 55.86994, "Inge Lehmann", "cimetière de Hørsholm"], [12.08031, 55.64267, "Frédéric V", "cathédrale de Roskilde"], [12.08031, 55.64267, "Christian VII de Danemark", "cathédrale de Roskilde"], [12.08031, 55.64267, "Frédéric III", "cathédrale de Roskilde"], [12.08031, 55.64267, "Christian VIII de Danemark", "cathédrale de Roskilde"], [12.08031, 55.64267, "Frédéric VII de Danemark", "cathédrale de Roskilde"], [12.08031, 55.64267, "Frédéric VI de Danemark", "cathédrale de Roskilde"], [12.08031, 55.64267, "Frédéric II", "cathédrale de Roskilde"], [12.60512, 56.03629, "Otto Jespersen", "Helsingør Cemetery"], [12.08031, 55.64267, "Christian III de Danemark", "cathédrale de Roskilde"], [12.55578, 56.06218, "Jørn Utzon", "Hellebæk Cemetery"], [12.57827, 55.67669, "Bertel Thorvaldsen", "musée Thorvaldsen"], [12.08031, 55.64267, "Frédéric IV", "cathédrale de Roskilde"], [12.52657, 55.7145, "Aaron Nimzowitsch", "cimetière de Bispebjerg"], [12.3956, 55.9824, "Henri de Laborde de Monpezat", "palais de Fredensborg"], [12.52943, 55.65874, "Carl Nielsen", "cimetière de l'Ouest"], [12.54889, 55.69111, "Rasmus Rask", "cimetière Assistens"], [12.1592, 55.4629, "Nikolai Frederik Severin Grundtvig", ""]]</script>
 <script src="../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../maptheme.js"></script>
 <script src="../country.js"></script>
 </body>
 </html>

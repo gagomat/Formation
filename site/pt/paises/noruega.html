@@ -9,10 +9,13 @@
   <meta property="og:description" content="Noruega: onde estão enterradas as celebridades? Mapa de 19 túmulos famosos: Henrik Ibsen, Knut Hamsun, Bjørnstjerne Bjørnson…">
   <link rel="stylesheet" href="../../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" id="theme-css" href="../../themes/classique.css">
+  <script>(function () { var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) { var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\.css$/, t + ".css"); } })();</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../../pt/">⚰️ Onde descansa?</a>
+  <a class="brand" href="../../pt/"><span class="brand-mark" aria-hidden="true"></span>Onde descansa?</a>
   <nav class="site-nav">
     <a href="../../pt/">Jogar</a>
     <a href="../../pt/paises/" aria-current="page">Países</a>
@@ -42,6 +45,7 @@
 <footer class="foot">Dados: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Fotos: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (licença indicada em cada arquivo) · Mapa: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores do OpenStreetMap</a></footer>
 <script id="pts" type="application/json">[[10.74507, 59.92099, "Henrik Ibsen", "Cemitério Vår Frelsers"], [8.5125, 58.30361, "Knut Hamsun", "Nørholm"], [10.74507, 59.92099, "Bjørnstjerne Bjørnson", "Cemitério Vår Frelsers"], [10.74507, 59.92099, "Edvard Munch", "Cemitério Vår Frelsers"], [10.69291, 61.10278, "Sigrid Undset", "Mesnali Churchyard"], [10.63488, 59.90526, "Fridtjof Nansen", "Polhøgda Cemetery"], [5.32948, 60.3196, "Edvard Grieg", "Troldhaugen"], [8.6517, 58.52601, "Niels Henrik Abel", "Froland cemetery"], [10.88412, 59.9574, "Trygve Lie", "Grodud kirkegård"], [10.74507, 59.92099, "Ivar Aasen", "Cemitério Vår Frelsers"], [10.55333, 59.88778, "Sonja Henie", "Høvikodden"], [10.38806, 63.42306, "Haroldo III da Noruega", "Trondheim"], [10.74507, 59.92099, "Odd Hassel", "Cemitério Vår Frelsers"], [10.69722, 59.93167, "Christian Lous Lange", "Vestre gravlund"], [10.69722, 59.93167, "Casey Kasem", "Vestre gravlund"], [10.68333, 59.93333, "Haroldo I da Noruega", "Noruega"], [10.74507, 59.92099, "Sophus Lie", "Cemitério Vår Frelsers"], [10.74507, 59.92099, "Peter Christen Asbjørnsen", "Cemitério Vår Frelsers"], [5.33056, 60.39389, "Margarida I da Escócia", "Catedral de Bergen"]]</script>
 <script src="../../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../../maptheme.js"></script>
 <script src="../../country.js"></script>
 </body>
 </html>

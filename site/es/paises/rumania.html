@@ -9,10 +9,13 @@
   <meta property="og:description" content="Rumania: ¿dónde están enterradas las celebridades? Mapa de 18 tumbas famosas: Nicolae Ceaușescu, Vlad el Empalador, Mihai Eminescu…">
   <link rel="stylesheet" href="../../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" id="theme-css" href="../../themes/classique.css">
+  <script>(function () { var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) { var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\.css$/, t + ".css"); } })();</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../../es/">⚰️ ¿Dónde descansa?</a>
+  <a class="brand" href="../../es/"><span class="brand-mark" aria-hidden="true"></span>¿Dónde descansa?</a>
   <nav class="site-nav">
     <a href="../../es/">Jugar</a>
     <a href="../../es/paises/" aria-current="page">Países</a>
@@ -42,6 +45,7 @@
 <footer class="foot">Datos: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Fotos: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (licencia indicada en cada archivo) · Mapa: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores de OpenStreetMap</a></footer>
 <script id="pts" type="application/json">[[26.05333, 44.41833, "Nicolae Ceaușescu", "Cementerio de Ghencea"], [26.1756, 44.7294, "Vlad el Empalador", "Monasterio de Snagov"], [26.1, 44.40389, "Mihai Eminescu", "Cementerio de Bellu"], [27.20149, 45.69559, "Eduard Buchner", "Focsani German Soldiers Cemetery"], [21.92111, 47.07222, "Segismundo de Luxemburgo", "Oradea"], [26.05333, 44.41833, "Ion Iliescu", "Cementerio de Ghencea"], [28.05528, 45.43361, "Iván Mazepa", "Galați"], [24.6757, 45.15563, "Miguel I de Rumania", "Catedral de Curtea de Arges"], [24.57, 46.544, "János Bolyai", "Reformed Protestant cemetery"], [24.6754, 45.15691, "Fernando I de Rumanía", "Catedral de Curtea de Arges"], [24.6754, 45.15691, "Carlos I de Rumanía", "Catedral de Curtea de Arges"], [26.05333, 44.41833, "Elena Ceaușescu", "Cementerio de Ghencea"], [25.59653, 47.866, "Esteban III de Moldavia", "Monasterio de Putna"], [27.5847, 47.1597, "Alejandro Juan Cuza", "Monasterio de los Tres Santos Jerarcas"], [21.93201, 47.06892, "Ladislao I", "Catedral Basílica de Santa María"], [26.1, 44.40389, "Gheorghe Gheorghiu-Dej", "Cementerio de Bellu"], [26.1, 44.40389, "Mircea Lucescu", "Cementerio de Bellu"], [24.6754, 45.15691, "María de Sajonia-Coburgo y Gotha", "Catedral de Curtea de Arges"]]</script>
 <script src="../../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../../maptheme.js"></script>
 <script src="../../country.js"></script>
 </body>
 </html>

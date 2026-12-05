@@ -9,10 +9,13 @@
   <meta property="og:description" content="Ethiopia: where are famous people buried? Map of 28 notable graves: Haile Selassie I, Abebe Bikila, Menilek II…">
   <link rel="stylesheet" href="../../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" id="theme-css" href="../../themes/classique.css">
+  <script>(function () { var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) { var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\.css$/, t + ".css"); } })();</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../../en/">⚰️ Where Do They Rest?</a>
+  <a class="brand" href="../../en/"><span class="brand-mark" aria-hidden="true"></span>Where Do They Rest?</a>
   <nav class="site-nav">
     <a href="../../en/">Play</a>
     <a href="../../en/countries/" aria-current="page">Countries</a>
@@ -42,6 +45,7 @@
 <footer class="foot">Data: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Photos: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (license shown on each file) · Map: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></footer>
 <script id="pts" type="application/json">[[38.76656, 9.0308, "Haile Selassie I", "Holy Trinity Cathedral"], [40.0, 9.0, "Abebe Bikila", "Ethiopia"], [38.7525, 9.03583, "Menilek II", "Addis Ababa"], [38.76656, 9.0308, "Girma Wolde-Giorgis", "Holy Trinity Cathedral"], [38.764, 9.02497, "Zewditu I of Ethiopia", "Imperial Palace, Addis Ababa"], [38.76656, 9.0308, "Sylvia Pankhurst", "Holy Trinity Cathedral"], [35.75, 12.5, "Tewodros II", "Qwara"], [39.29028, 14.37389, "Lebna Dengel", "Debre Damo"], [38.76656, 9.0308, "Amha Selassie", "Holy Trinity Cathedral"], [38.76656, 9.0308, "Menen Asfaw", "Holy Trinity Cathedral"], [38.7525, 9.03583, "Carl Gustaf von Rosen", "Addis Ababa"], [37.3, 11.8833, "Dawit I", "Daga Island"], [37.46667, 12.6, "Sahle Dengel", "Gondar"], [40.0, 9.0, "Afewerk Tekle", "Ethiopia"], [38.71944, 14.13028, "Tekle Giyorgis I", "Church of Our Lady Mary of Zion"], [38.8475, 9.71194, "Abebe Aregai", "Debre Libanos"], [37.46667, 12.6, "Iyoas I", "Gondar"], [38.76656, 9.0308, "Richard Pankhurst", "Holy Trinity Cathedral"], [40.0, 9.0, "Abune Paulos", "Ethiopia"], [38.76656, 9.0308, "Desta Damtew", "Holy Trinity Cathedral"], [38.76656, 9.0308, "Mikael Imru", "Holy Trinity Cathedral"], [38.76656, 9.0308, "Imru Haile Selassie", "Holy Trinity Cathedral"], [38.8475, 9.71194, "Kassa Haile Darge", "Debre Libanos"], [38.76656, 9.0308, "Princess Tenagnework of Ethiopia", "Holy Trinity Cathedral"], [38.76656, 9.0308, "Prince Makonnen, Duke of Harar", "Holy Trinity Cathedral"], [38.76656, 9.0308, "Princess Aida Desta", "Holy Trinity Cathedral"], [38.76656, 9.0308, "Princess Zenebework", "Holy Trinity Cathedral"], [38.76656, 9.0308, "Prince Sahle Selassie of Ethiopia", "Holy Trinity Cathedral"]]</script>
 <script src="../../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../../maptheme.js"></script>
 <script src="../../country.js"></script>
 </body>
 </html>

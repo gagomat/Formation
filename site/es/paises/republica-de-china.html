@@ -9,10 +9,13 @@
   <meta property="og:description" content="República de China: ¿dónde están enterradas las celebridades? Mapa de 4 tumbas famosas: Chiang Kai-shek, Teresa Teng, Chiang Ching-kuo…">
   <link rel="stylesheet" href="../../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" id="theme-css" href="../../themes/classique.css">
+  <script>(function () { var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) { var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\.css$/, t + ".css"); } })();</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../../es/">⚰️ ¿Dónde descansa?</a>
+  <a class="brand" href="../../es/"><span class="brand-mark" aria-hidden="true"></span>¿Dónde descansa?</a>
   <nav class="site-nav">
     <a href="../../es/">Jugar</a>
     <a href="../../es/paises/" aria-current="page">Países</a>
@@ -40,6 +43,7 @@
 <footer class="foot">Datos: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Fotos: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (licencia indicada en cada archivo) · Mapa: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores de OpenStreetMap</a></footer>
 <script id="pts" type="application/json">[[121.2993, 24.8422, "Chiang Kai-shek", "Cihu Mausoleum"], [121.604, 25.251, "Teresa Teng", "Chin Pao San"], [121.286, 24.8483, "Chiang Ching-kuo", "Touliao Mausoleum"], [121.5625, 25.0375, "Lin Yutang", "Taipéi"]]</script>
 <script src="../../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../../maptheme.js"></script>
 <script src="../../country.js"></script>
 </body>
 </html>

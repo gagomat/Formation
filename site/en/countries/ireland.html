@@ -9,10 +9,13 @@
   <meta property="og:description" content="Ireland: where are famous people buried? Map of 14 notable graves: Jonathan Swift, William Butler Yeats, George Boole…">
   <link rel="stylesheet" href="../../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" id="theme-css" href="../../themes/classique.css">
+  <script>(function () { var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) { var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\.css$/, t + ".css"); } })();</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../../en/">⚰️ Where Do They Rest?</a>
+  <a class="brand" href="../../en/"><span class="brand-mark" aria-hidden="true"></span>Where Do They Rest?</a>
   <nav class="site-nav">
     <a href="../../en/">Play</a>
     <a href="../../en/countries/" aria-current="page">Countries</a>
@@ -42,6 +45,7 @@
 <footer class="foot">Data: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Photos: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (license shown on each file) · Map: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></footer>
 <script id="pts" type="application/json">[[-6.27139, 53.33944, "Jonathan Swift", "St Patrick's Cathedral"], [-8.5, 54.3333, "William Butler Yeats", "Drumcliff"], [-8.41955, 51.89531, "George Boole", "St Michael's Church"], [-6.16667, 53.28333, "Sinéad O'Connor", "Deans Grange Cemetery"], [-6.28417, 53.32469, "William Rowan Hamilton", "Mount Jerome Cemetery"], [-6.16667, 53.28333, "Ernest Walton", "Deans Grange Cemetery"], [-6.27778, 53.37222, "Éamon de Valera", "Glasnevin Cemetery"], [-8.5, 52.55, "Dolores O'Riordan", "Caherelly"], [-6.27778, 53.37222, "Michael Collins", "Glasnevin Cemetery"], [-6.28417, 53.32469, "John Millington Synge", "Mount Jerome Cemetery"], [-7.99417, 52.06751, "Richard Wright", "Tallow"], [-8.25, 53.75, "Douglas Hyde", "County Roscommon"], [-6.27778, 53.37222, "Seán MacBride", "Glasnevin Cemetery"], [-6.16667, 53.28333, "John Boyd Dunlop", "Deans Grange Cemetery"]]</script>
 <script src="../../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../../maptheme.js"></script>
 <script src="../../country.js"></script>
 </body>
 </html>

@@ -9,10 +9,13 @@
   <meta property="og:description" content="Hungria: onde estão enterradas as celebridades? Mapa de 26 túmulos famosos: Imre Kertész, Ferenc Puskás, Paul Erdős…">
   <link rel="stylesheet" href="../../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" id="theme-css" href="../../themes/classique.css">
+  <script>(function () { var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) { var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\.css$/, t + ".css"); } })();</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../../pt/">⚰️ Onde descansa?</a>
+  <a class="brand" href="../../pt/"><span class="brand-mark" aria-hidden="true"></span>Onde descansa?</a>
   <nav class="site-nav">
     <a href="../../pt/">Jogar</a>
     <a href="../../pt/paises/" aria-current="page">Países</a>
@@ -42,6 +45,7 @@
 <footer class="foot">Dados: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Fotos: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (licença indicada em cada arquivo) · Mapa: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores do OpenStreetMap</a></footer>
 <script id="pts" type="application/json">[[19.09059, 47.49577, "Imre Kertész", "Cemitério de Kerepesi"], [19.05389, 47.50083, "Ferenc Puskás", "Basílica de Santo Estêvão"], [19.17946, 47.47285, "Paul Erdős", "Cemitério judaico da Rua Kozma"], [19.18917, 47.47194, "Imre Nagy", "New Public Cemetery, Budapest"], [18.4107, 47.1917, "Estêvão I da Hungria", "Székesfehérvár"], [18.4107, 47.1917, "Matias I da Hungria", "Basílica de Székesfehérvár"], [19.09059, 47.49577, "György Lukács", "Cemitério de Kerepesi"], [20.68333, 47.25, "Miklós Horthy", "Kenderes"], [19.09059, 47.49577, "Leó Szilard", "Cemitério de Kerepesi"], [19.09059, 47.49577, "George de Hevesy", "Cemitério de Kerepesi"], [19.09059, 47.49577, "Lajos Kossuth", "Cemitério de Kerepesi"], [19.09059, 47.49577, "László Sólyom", "Cemitério de Kerepesi"], [19.09059, 47.49577, "George Andrew Olah", "Cemitério de Kerepesi"], [19.00486, 47.48385, "Mátyás Rákosi", "Cemitério de Farkasréti"], [18.4107, 47.1917, "Luís I da Hungria", "Basílica de Székesfehérvár"], [19.0225, 47.5697, "Flórián Albert", "Óbuda Cemetery"], [19.09059, 47.49577, "Endre Ady", "Cemitério de Kerepesi"], [16.54073, 47.38879, "Ágota Kristóf", "Kőszeg"], [18.41081, 47.19102, "Bela IV da Hungria", "Székesfehérvár"], [18.4107, 47.1917, "Alberto II da Germânia", "Basílica de Székesfehérvár"], [18.4107, 47.1917, "Luís II da Hungria", "Basílica de Székesfehérvár"], [19.00486, 47.48385, "Zoltán Kodály", "Cemitério de Farkasréti"], [19.09059, 47.49577, "János Arany", "Cemitério de Kerepesi"], [19.09059, 47.49577, "Gyula Horn", "Cemitério de Kerepesi"], [19.09059, 47.49577, "Mór Jókai", "Cemitério de Kerepesi"], [19.09059, 47.49577, "Béla Tarr", "Cemitério de Kerepesi"]]</script>
 <script src="../../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../../maptheme.js"></script>
 <script src="../../country.js"></script>
 </body>
 </html>

@@ -9,10 +9,13 @@
   <meta property="og:description" content="Arábia Saudita: onde estão enterradas as celebridades? Mapa de 30 túmulos famosos: Omar, Abacar, Idi Amin…">
   <link rel="stylesheet" href="../../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" id="theme-css" href="../../themes/classique.css">
+  <script>(function () { var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) { var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\.css$/, t + ".css"); } })();</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../../pt/">⚰️ Onde descansa?</a>
+  <a class="brand" href="../../pt/"><span class="brand-mark" aria-hidden="true"></span>Onde descansa?</a>
   <nav class="site-nav">
     <a href="../../pt/">Jogar</a>
     <a href="../../pt/paises/" aria-current="page">Países</a>
@@ -42,6 +45,7 @@
 <footer class="foot">Dados: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Fotos: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (licença indicada em cada arquivo) · Mapa: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores do OpenStreetMap</a></footer>
 <script id="pts" type="application/json">[[39.61083, 24.46833, "Omar", "Al-Masjid an-Nabawi"], [39.61083, 24.46833, "Abacar", "Al-Masjid an-Nabawi"], [39.16111, 21.52917, "Idi Amin", "Jidá"], [46.72778, 24.62306, "Abdallah da Arábia Saudita", "Al Oud cemetery"], [39.61639, 24.46694, "Otman", "Medina"], [39.61639, 24.46694, "Aicha", "Cemitério de Albaqui"], [46.72778, 24.62306, "Ibn Saud", "Al Oud cemetery"], [39.82921, 21.43699, "Cadija", "Cemitério de Almuala"], [39.61639, 24.46694, "Zine El Abidine Ben Ali", "Cemitério de Albaqui"], [46.72778, 24.62306, "Faisal da Arábia Saudita", "Al Oud cemetery"], [39.61639, 24.46694, "Hasan ibn Ali", "Cemitério de Albaqui"], [46.72778, 24.62306, "Fahd da Arábia Saudita", "Al Oud cemetery"], [39.61639, 24.46694, "Jafar Alçadique", "Cemitério de Albaqui"], [39.61639, 24.46694, "Malik ibn Anas", "Cemitério de Albaqui"], [39.61639, 24.46694, "Shamil", "Cemitério de Albaqui"], [46.72778, 24.62306, "Saud da Arábia Saudita", "Al Oud cemetery"], [46.72778, 24.62306, "Jaled da Arábia Saudita", "Al Oud cemetery"], [46.72778, 24.62306, "Abd Rabbuh Mansur Al-Hadi", "Al Oud cemetery"], [46.57556, 24.73333, "Muhammad ibn Abd al-Wahhab", "Al-Diriyah"], [39.5, 25.0, "Abdalá ibn Abd al-Mutalib", "Al Madinah"], [39.61639, 24.46694, "Abdul Mejide II", "Cemitério de Albaqui"], [39.61639, 24.46694, "Abbas", "Cemitério de Albaqui"], [39.61639, 24.46694, "Idris I da Líbia", "Cemitério de Albaqui"], [39.61639, 24.46694, "Háfeça binte Omar", "Cemitério de Albaqui"], [39.61639, 24.46694, "Ali ibne Huceine Zaine Alabidin علی بن الحسین", "Cemitério de Albaqui"], [39.82921, 21.43699, "Al-Mansur", "Cemitério de Almuala"], [39.61639, 24.46694, "Abu Sufyan ibn Harb", "Cemitério de Albaqui"], [39.61639, 24.46694, "Abu Huraira", "Cemitério de Albaqui"], [39.82921, 21.43699, "Abd al-Mutalib", "Cemitério de Almuala"], [39.61639, 24.46694, "Zainabe binte Jaxe", "Cemitério de Albaqui"]]</script>
 <script src="../../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../../maptheme.js"></script>
 <script src="../../country.js"></script>
 </body>
 </html>

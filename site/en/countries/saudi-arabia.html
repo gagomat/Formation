@@ -9,10 +9,13 @@
   <meta property="og:description" content="Saudi Arabia: where are famous people buried? Map of 30 notable graves: Umar ibn Al-Khattāb, Abu Bakr, Idi Amin…">
   <link rel="stylesheet" href="../../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" id="theme-css" href="../../themes/classique.css">
+  <script>(function () { var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) { var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\.css$/, t + ".css"); } })();</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../../en/">⚰️ Where Do They Rest?</a>
+  <a class="brand" href="../../en/"><span class="brand-mark" aria-hidden="true"></span>Where Do They Rest?</a>
   <nav class="site-nav">
     <a href="../../en/">Play</a>
     <a href="../../en/countries/" aria-current="page">Countries</a>
@@ -42,6 +45,7 @@
 <footer class="foot">Data: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Photos: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (license shown on each file) · Map: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></footer>
 <script id="pts" type="application/json">[[39.61083, 24.46833, "Umar ibn Al-Khattāb", "Prophet's Mosque"], [39.61083, 24.46833, "Abu Bakr", "Prophet's Mosque"], [39.16111, 21.52917, "Idi Amin", "Jeddah"], [46.72778, 24.62306, "Abdullah of Saudi Arabia", "Al Oud cemetery"], [39.61639, 24.46694, "Uthman ibn Affan", "Medina"], [39.61639, 24.46694, "Aisha", "Al-Baqi'"], [46.72778, 24.62306, "Ibn Saud", "Al Oud cemetery"], [39.82921, 21.43699, "Khadija bint Khuwaylid", "Jannat al-Mu'alla"], [39.61639, 24.46694, "Zine El Abidine Ben Ali", "Al-Baqi'"], [46.72778, 24.62306, "King Faisal bin Abdulaziz Al Saud", "Al Oud cemetery"], [39.61639, 24.46694, "Hasan ibn Ali", "Al-Baqi'"], [46.72778, 24.62306, "Fahd bin Abdulaziz Al Saud", "Al Oud cemetery"], [39.61639, 24.46694, "Jaafar Al-Sadiq", "Al-Baqi'"], [39.61639, 24.46694, "Malik ibn Anas", "Al-Baqi'"], [39.61639, 24.46694, "Shamil", "Al-Baqi'"], [46.72778, 24.62306, "Saud of Saudi Arabia", "Al Oud cemetery"], [46.72778, 24.62306, "Khalid of Saudi Arabia", "Al Oud cemetery"], [46.72778, 24.62306, "Abdrabbuh Mansour Hadi", "Al Oud cemetery"], [46.57556, 24.73333, "Muhammad ibn Abd al-Wahhab", "Diriyah"], [39.5, 25.0, "Abd Allah ibn Abd al-Muttalib", "Medina Province"], [39.61639, 24.46694, "Abdülmecid II", "Al-Baqi'"], [39.61639, 24.46694, "Abbas ibn Abd al-Muttalib", "Al-Baqi'"], [39.61639, 24.46694, "Idris I of Libya", "Al-Baqi'"], [39.61639, 24.46694, "Hafsa bint Umar ibn Al-Khattab", "Al-Baqi'"], [39.61639, 24.46694, "Ali ibn al-Husayn Zayn al-'Abidin", "Al-Baqi'"], [39.82921, 21.43699, "Al-Mansur", "Jannat al-Mu'alla"], [39.61639, 24.46694, "Abu Sufyan ibn Harb", "Al-Baqi'"], [39.61639, 24.46694, "Abu Hurairah", "Al-Baqi'"], [39.82921, 21.43699, "Abd al-Muttalib", "Jannat al-Mu'alla"], [39.61639, 24.46694, "Zaynab bint Jahsh", "Al-Baqi'"]]</script>
 <script src="../../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../../maptheme.js"></script>
 <script src="../../country.js"></script>
 </body>
 </html>

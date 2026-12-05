@@ -9,10 +9,13 @@
   <meta property="og:description" content="Ukraine : où sont enterrées les personnalités ? Carte de 27 sépultures célèbres : Taras Chevtchenko, Lessia Oukraïnka, Leonid Kravtchouk…">
   <link rel="stylesheet" href="../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" id="theme-css" href="../themes/classique.css">
+  <script>(function () { var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) { var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\.css$/, t + ".css"); } })();</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../">⚰️ Où repose-t-il ?</a>
+  <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>Où repose-t-il ?</a>
   <nav class="site-nav">
     <a href="../">Jouer</a>
     <a href="../pays/" aria-current="page">Pays</a>
@@ -42,6 +45,7 @@
 <footer class="foot">Données : <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Photos : <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (licences indiquées sur chaque fichier) · Carte : <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">contributeurs OpenStreetMap</a></footer>
 <script id="pts" type="application/json">[[31.51472, 49.73306, "Taras Chevtchenko", "montagne des moines"], [30.50583, 50.41667, "Lessia Oukraïnka", "cimetière Baïkov"], [30.50583, 50.41667, "Leonid Kravtchouk", "cimetière Baïkov"], [24.05611, 49.8325, "Ivan Franko", "cimetière de Lytchakiv"], [30.5175, 50.45778, "Vladimir Ier", "église de la Dîme"], [24.05611, 49.8325, "Stefan Banach", "cimetière de Lytchakiv"], [33.4933, 44.61163, "Martin Ier", "Chersonèse"], [32.555, 49.09436, "Bohdan Khmelnytsky", "St. Elijah Church, Subotiv"], [30.55832, 50.43415, "Piotr Stolypine", "Laure des Grottes de Kiev"], [30.51444, 50.45278, "Iaroslav le Sage", "cathédrale Sainte-Sophie de Kiev"], [34.55139, 49.58944, "Vladimir Korolenko", "Poltava"], [30.5175, 50.45778, "Olga de Kiev", "église de la Dîme"], [24.05611, 49.8325, "Maria Konopnicka", "cimetière de Lytchakiv"], [32.62528, 46.63889, "Grigori Potemkine", "cathédrale Sainte-Catherine de Kherson"], [28.72093, 50.99654, "Igor de Kiev", "Kurgan No 2728, Nemyrivka"], [35.77417, 50.1575, "Hryhoriy Skovoroda", "Skovorodynivka"], [24.05611, 49.8325, "Victoria Amelina", "cimetière de Lytchakiv"], [30.50583, 50.41667, "Mykhaïlo Hrouchevsky", "cimetière Baïkov"], [30.51444, 50.45278, "Vladimir II Monomaque", "cathédrale Sainte-Sophie de Kiev"], [30.69603, 46.38958, "Kira Mouratova", "Tairovske cemetery"], [28.46722, 49.23722, "Nikolaï Pirogov", "Vinnytsia"], [30.55832, 50.43415, "Nestor", "Laure des Grottes de Kiev"], [33.52356, 44.61042, "Pavel Nakhimov", "cathédrale Saint-Vladimir de Sébastopol"], [30.555, 50.43733, "Iouri Dolgorouki", "église Saint-Sauveur de Berestove"], [37.795, 47.94028, "Alexandre Zakhartchenko", "cimetière Mer de Donetsk"], [35.08861, 45.02917, "Alexandre Grine", "Staryï Krym"], [29.8775, 50.96361, "Maria Primatchenko", "Bolotnia"]]</script>
 <script src="../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../maptheme.js"></script>
 <script src="../country.js"></script>
 </body>
 </html>

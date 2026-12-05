@@ -9,10 +9,13 @@
   <meta property="og:description" content="Coreia do Sul: onde estão enterradas as celebridades? Mapa de 7 túmulos famosos: Park Chung-hee, Kim Dae-jung, Syngman Rhee…">
   <link rel="stylesheet" href="../../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" id="theme-css" href="../../themes/classique.css">
+  <script>(function () { var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) { var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\.css$/, t + ".css"); } })();</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../../pt/">⚰️ Onde descansa?</a>
+  <a class="brand" href="../../pt/"><span class="brand-mark" aria-hidden="true"></span>Onde descansa?</a>
   <nav class="site-nav">
     <a href="../../pt/">Jogar</a>
     <a href="../../pt/paises/" aria-current="page">Países</a>
@@ -42,6 +45,7 @@
 <footer class="foot">Dados: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Fotos: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (licença indicada em cada arquivo) · Mapa: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores do OpenStreetMap</a></footer>
 <script id="pts" type="application/json">[[126.972, 37.499, "Park Chung-hee", "Cemitério Nacional de Seul"], [126.972, 37.499, "Kim Dae-jung", "Cemitério Nacional de Seul"], [126.972, 37.499, "Syngman Rhee", "Cemitério Nacional de Seul"], [128.77083, 35.31444, "Roh Moo-hyun", "Bongha Village"], [127.60972, 37.30639, "Rei Sejong", "Yeongneung (Sejong)"], [126.972, 37.499, "Kim Young-sam", "Cemitério Nacional de Seul"], [126.91667, 36.35, "Yi Sun-sin", "아산"]]</script>
 <script src="../../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../../maptheme.js"></script>
 <script src="../../country.js"></script>
 </body>
 </html>

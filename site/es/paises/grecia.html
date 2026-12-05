@@ -9,10 +9,13 @@
   <meta property="og:description" content="Grecia: ¿dónde están enterradas las celebridades? Mapa de 32 tumbas famosas: Aristóteles, Epicuro, Hesíodo…">
   <link rel="stylesheet" href="../../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" id="theme-css" href="../../themes/classique.css">
+  <script>(function () { var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) { var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\.css$/, t + ".css"); } })();</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../../es/">⚰️ ¿Dónde descansa?</a>
+  <a class="brand" href="../../es/"><span class="brand-mark" aria-hidden="true"></span>¿Dónde descansa?</a>
   <nav class="site-nav">
     <a href="../../es/">Jugar</a>
     <a href="../../es/paises/" aria-current="page">Países</a>
@@ -42,6 +45,7 @@
 <footer class="foot">Datos: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Fotos: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (licencia indicada en cada archivo) · Mapa: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores de OpenStreetMap</a></footer>
 <script id="pts" type="application/json">[[23.79417, 40.59083, "Aristóteles", "Estagira"], [23.72806, 37.98417, "Epicuro", "Atenas"], [22.97495, 38.49327, "Hesíodo", "Orcómeno"], [23.0, 38.5, "Lucas el Evangelista", "Grecia"], [23.73787, 37.96316, "Giórgos Seféris", "Primer cementerio de Atenas"], [22.3192, 40.4875, "Filipo II de Macedonia", "Tumba de Filipo II de Macedonia"], [25.13066, 35.33271, "Nikos Kazantzakis", "Fortificaciones de Heraclión"], [23.73787, 37.96316, "Odysséas Elýtis", "Primer cementerio de Atenas"], [20.743, 38.692, "Aristóteles Onásis", "Skorpios"], [22.42544, 37.07667, "Leónidas I", "Esparta"], [23.79472, 38.15472, "Constantino II de Grecia", "Cementerio Real de Tatoi"], [23.73787, 37.96316, "Heinrich Schliemann", "Primer cementerio de Atenas"], [24.4316, 37.4124, "Basilio II", "iglesia de San Juan el Teólogo"], [20.875, 39.6775, "Károlos Papulias", "Ioannina Island"], [23.79472, 38.15472, "Jorge I de Grecia", "Cementerio Real de Tatoi"], [24.05612, 35.52484, "Elefthérios Venizélos", "Tumbas de Venizelos"], [23.73787, 37.96316, "Demis Roussos", "Primer cementerio de Atenas"], [23.9668, 35.49262, "Mikis Theodorakis", "Galatas Chanion Cemetery"], [23.73787, 37.96316, "Melína Merkoúri", "Primer cementerio de Atenas"], [23.79472, 38.15472, "Jorge II de Grecia", "Cementerio Real de Tatoi"], [23.79472, 38.15472, "Pablo I de Grecia", "Cementerio Real de Tatoi"], [19.91041, 39.62201, "Ioannis Kapodistrias", "Platytera Monastery"], [22.3673, 37.074, "Juan VI Cantacuceno", "Mistrá"], [22.87302, 37.80999, "Irene Papas", "Cemetery Chiliomodi Corinthia"], [23.84656, 40.8236, "Alejandro IV de Macedonia", "Anfípolis"], [23.73787, 37.96316, "Andréas Papandréou", "Primer cementerio de Atenas"], [23.79472, 38.15472, "Alejandro I de Grecia", "Cementerio Real de Tatoi"], [23.73787, 37.96316, "Theo Angelopoulos", "Primer cementerio de Atenas"], [22.8333, 39.4167, "Juan III Ducas Vatatzés", "unidad periférica de Magnesia"], [23.9783, 38.1179, "Milcíades el Joven", "Miltiades tomb monument at Marathon"], [23.73787, 37.96316, "Katina Paxinou", "Primer cementerio de Atenas"], [27.92, 36.17, "Alejo V Ducas", "Rodas"]]</script>
 <script src="../../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../../maptheme.js"></script>
 <script src="../../country.js"></script>
 </body>
 </html>

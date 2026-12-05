@@ -23,6 +23,9 @@ from collections import Counter, defaultdict
 
 SITE = pathlib.Path(__file__).resolve().parent.parent / "site"
 SITE_URL = os.environ.get("SITE_URL", "").rstrip("/")
+# Thème visuel par défaut (fichier site/themes/<THEME>.css, voir build_themes.py).
+# Pour prévisualiser un autre thème sans regénérer : ajouter ?theme=<nom> à l'URL.
+THEME = os.environ.get("THEME", "classique")
 MIN_PEOPLE = 3        # en dessous, pas de fiche pays (contenu trop mince)
 MIN_PLAYABLE = 5      # minimum de personnalités avec photo pour proposer le jeu du pays
 
@@ -277,6 +280,9 @@ def head(lang, title, desc, root, alternates, extra=""):
   <meta property="og:description" content="{e(desc)}">
 {canon}{alt}  <link rel="stylesheet" href="{root}vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="{root}style.css">
+  <link rel="stylesheet" id="theme-css" href="{root}themes/{THEME}.css">
+  <script>(function () {{ var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) {{ var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\\.css$/, t + ".css"); }} }})();</script>
 {extra}</head>
 """
 
@@ -293,7 +299,7 @@ def header(lang, root, alternates, current):
         else f'<span aria-current="true" title="{LANG_NAMES[lg]}">{lg.upper()}</span>'
         for lg in L)
     return f"""<header class="top">
-  <a class="brand" href="{home}">⚰️ {e(t['site'])}</a>
+  <a class="brand" href="{home}"><span class="brand-mark" aria-hidden="true"></span>{e(t['site'])}</a>
   <nav class="site-nav">
     <a href="{home}"{' aria-current="page"' if current == 'play' else ''}>{t['play']}</a>
     <a href="{cdir}"{' aria-current="page"' if current == 'countries' else ''}>{t['countries']}</a>
@@ -357,6 +363,7 @@ def game_page(lang):
   </section>
 </main>
 {footer(lang)}<script src="{root}vendor/maplibre/maplibre-gl.js"></script>
+<script src="{root}maptheme.js"></script>
 <script src="{root}i18n.js"></script>
 <script src="{root}app.js"></script>
 </body>
@@ -453,6 +460,7 @@ def country_page(lang, qid, c, slugs):
 </main>
 {footer(lang)}<script id="pts" type="application/json">{pts_json}</script>
 <script src="{root}vendor/maplibre/maplibre-gl.js"></script>
+<script src="{root}maptheme.js"></script>
 <script src="{root}country.js"></script>
 </body>
 </html>

@@ -9,10 +9,13 @@
   <meta property="og:description" content="Finland: where are famous people buried? Map of 20 notable graves: Martti Ahtisaari, Alvar Aalto, Carl Gustaf Emil Mannerheim…">
   <link rel="stylesheet" href="../../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" id="theme-css" href="../../themes/classique.css">
+  <script>(function () { var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) { var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\.css$/, t + ".css"); } })();</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../../en/">⚰️ Where Do They Rest?</a>
+  <a class="brand" href="../../en/"><span class="brand-mark" aria-hidden="true"></span>Where Do They Rest?</a>
   <nav class="site-nav">
     <a href="../../en/">Play</a>
     <a href="../../en/countries/" aria-current="page">Countries</a>
@@ -42,6 +45,7 @@
 <footer class="foot">Data: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Photos: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (license shown on each file) · Map: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></footer>
 <script id="pts" type="application/json">[[24.91778, 60.16944, "Martti Ahtisaari", "Hietaniemi cemetery"], [24.91778, 60.16944, "Alvar Aalto", "Hietaniemi cemetery"], [24.91778, 60.16944, "Carl Gustaf Emil Mannerheim", "Hietaniemi cemetery"], [24.91778, 60.16944, "Tove Jansson", "Hietaniemi cemetery"], [23.19372, 61.6323, "Frans Eemil Sillanpää", "Hämeenkyrö old cemetery"], [24.91778, 60.16944, "Urho Kekkonen", "Hietaniemi cemetery"], [22.30833, 60.43333, "Paavo Nurmi", "Turku Cemetery"], [24.91778, 60.16944, "Mauno Koivisto", "Hietaniemi cemetery"], [24.91778, 60.16944, "Artturi Ilmari Virtanen", "Hietaniemi cemetery"], [24.91778, 60.16944, "Juho Kusti Paasikivi", "Hietaniemi cemetery"], [24.91778, 60.16944, "Mika Waltari", "Hietaniemi cemetery"], [25.66389, 60.39306, "Johan Ludvig Runeberg", "Porvoo"], [28.82996, 61.28434, "Simo Häyhä", "Ruokolahti Church"], [22.30833, 60.43333, "Ragnar Granit", "Turku Cemetery"], [24.91778, 60.16944, "Eino Leino", "Hietaniemi cemetery"], [24.91778, 60.16944, "Kaarlo Juho Ståhlberg", "Hietaniemi cemetery"], [24.91778, 60.16944, "Risto Ryti", "Hietaniemi cemetery"], [27.56667, 60.91667, "Pehr Evind Svinhufvud", "Luumäki"], [25.75308, 62.25083, "Matti Nykänen", "Jyväskylä old cemetery"], [24.91778, 60.16944, "Akseli Gallen-Kallela", "Hietaniemi cemetery"]]</script>
 <script src="../../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../../maptheme.js"></script>
 <script src="../../country.js"></script>
 </body>
 </html>

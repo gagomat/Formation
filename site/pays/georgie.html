@@ -9,10 +9,13 @@
   <meta property="og:description" content="Géorgie : où sont enterrées les personnalités ? Carte de 10 sépultures célèbres : Edouard Chevardnadze, Zviad Gamsakhourdia, Ilia Tchavtchavadzé…">
   <link rel="stylesheet" href="../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" id="theme-css" href="../themes/classique.css">
+  <script>(function () { var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) { var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\.css$/, t + ".css"); } })();</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../">⚰️ Où repose-t-il ?</a>
+  <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>Où repose-t-il ?</a>
   <nav class="site-nav">
     <a href="../">Jouer</a>
     <a href="../pays/" aria-current="page">Pays</a>
@@ -42,6 +45,7 @@
 <footer class="foot">Données : <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Photos : <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (licences indiquées sur chaque fichier) · Carte : <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">contributeurs OpenStreetMap</a></footer>
 <script id="pts" type="application/json">[[44.82, 41.675, "Edouard Chevardnadze", "Krtsanissi"], [44.78868, 41.69602, "Zviad Gamsakhourdia", "Panthéon de Mtatsminda"], [44.78868, 41.69602, "Ilia Tchavtchavadzé", "Panthéon de Mtatsminda"], [44.78556, 41.72917, "Guia Kantcheli", "panthéon de Didube"], [44.78868, 41.69602, "Alexandre Griboïedov", "Panthéon de Mtatsminda"], [42.76806, 42.29472, "Tamar Ire", "monastère de Ghélati"], [44.80749, 41.69134, "Élie II de Géorgie", "cathédrale Sioni"], [41.3625, 42.91194, "Sergueï Bagapch", "Jgerda"], [42.76806, 42.29472, "David IV de Géorgie", "monastère de Ghélati"], [44.81863, 41.69842, "Hovhannès Toumanian", "cimetière arménien de Tbilissi"]]</script>
 <script src="../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../maptheme.js"></script>
 <script src="../country.js"></script>
 </body>
 </html>

@@ -9,10 +9,13 @@
   <meta property="og:description" content="Ucrania: ¿dónde están enterradas las celebridades? Mapa de 27 tumbas famosas: Tarás Shevchenko, Lesya Ukrainka, Leonid Kravchuk…">
   <link rel="stylesheet" href="../../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" id="theme-css" href="../../themes/classique.css">
+  <script>(function () { var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) { var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\.css$/, t + ".css"); } })();</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../../es/">⚰️ ¿Dónde descansa?</a>
+  <a class="brand" href="../../es/"><span class="brand-mark" aria-hidden="true"></span>¿Dónde descansa?</a>
   <nav class="site-nav">
     <a href="../../es/">Jugar</a>
     <a href="../../es/paises/" aria-current="page">Países</a>
@@ -42,6 +45,7 @@
 <footer class="foot">Datos: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Fotos: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (licencia indicada en cada archivo) · Mapa: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores de OpenStreetMap</a></footer>
 <script id="pts" type="application/json">[[31.51472, 49.73306, "Tarás Shevchenko", "Taras Hill"], [30.50583, 50.41667, "Lesya Ukrainka", "cementerio de Báikove"], [30.50583, 50.41667, "Leonid Kravchuk", "cementerio de Báikove"], [24.05611, 49.8325, "Iván Frankó", "Cementerio de Lichákiv"], [30.5175, 50.45778, "Vladimiro I de Kiev", "iglesia de los Diezmos"], [24.05611, 49.8325, "Stefan Banach", "Cementerio de Lichákiv"], [33.4933, 44.61163, "Martín I", "Quersoneso"], [32.555, 49.09436, "Bogdán Jmelnitski", "St. Elijah Church, Subotiv"], [30.55832, 50.43415, "Piotr Stolypin", "Monasterio de las Cuevas de Kiev"], [30.51444, 50.45278, "Yaroslav I el Sabio", "Catedral de Santa Sofía"], [34.55139, 49.58944, "Vladímir Korolenko", "Poltava"], [30.5175, 50.45778, "Olga de Kiev", "iglesia de los Diezmos"], [24.05611, 49.8325, "Maria Konopnicka", "Cementerio de Lichákiv"], [32.62528, 46.63889, "Grigori Potiomkin", "Catedral de Santa Catalina"], [28.72093, 50.99654, "Ígor de Kiev", "Montículo Igoreva Mohyla"], [35.77417, 50.1575, "Grigoriy Skovorodá", "Skovorodínivka"], [24.05611, 49.8325, "Victoria Amelina", "Cementerio de Lichákiv"], [30.50583, 50.41667, "Myjailo Hrushevsky", "cementerio de Báikove"], [30.51444, 50.45278, "Vladímir II Monómaco", "Catedral de Santa Sofía"], [30.69603, 46.38958, "Kira Murátova", "cementerio Tairovske"], [28.46722, 49.23722, "Nikolái Pirogov", "Vínnitsa"], [30.55832, 50.43415, "Néstor el Cronista", "Monasterio de las Cuevas de Kiev"], [33.52356, 44.61042, "Pável Najímov", "Catedral de Vladímir"], [30.555, 50.43733, "Yuri Dolgoruki", "Iglesia del Salvador en Berestove"], [37.795, 47.94028, "Aleksandr Zajárchenko", "Donetskoe More Cemetery"], [35.08861, 45.02917, "Aleksandr Grin", "Staryi Krym"], [29.8775, 50.96361, "Maria Prymachenko", "Bolotnia"]]</script>
 <script src="../../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../../maptheme.js"></script>
 <script src="../../country.js"></script>
 </body>
 </html>

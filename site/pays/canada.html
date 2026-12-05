@@ -9,10 +9,13 @@
   <meta property="og:description" content="Canada : où sont enterrées les personnalités ? Carte de 18 sépultures célèbres : Alexander Graham Bell, Leonard Cohen, Marshall McLuhan…">
   <link rel="stylesheet" href="../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" id="theme-css" href="../themes/classique.css">
+  <script>(function () { var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) { var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\.css$/, t + ".css"); } })();</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../">⚰️ Où repose-t-il ?</a>
+  <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>Où repose-t-il ?</a>
   <nav class="site-nav">
     <a href="../">Jouer</a>
     <a href="../pays/" aria-current="page">Pays</a>
@@ -42,6 +45,7 @@
 <footer class="foot">Données : <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Photos : <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (licences indiquées sur chaque fichier) · Carte : <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">contributeurs OpenStreetMap</a></footer>
 <script id="pts" type="application/json">[[-60.71778, 46.10444, "Alexander Graham Bell", "Beinn Bhreagh"], [-73.59983, 45.51135, "Leonard Cohen", "cimetière Shaar Hashomayim"], [-79.41806, 43.83278, "Marshall McLuhan", "cimetière Holy Cross"], [-73.60919, 45.255, "Pierre Elliott Trudeau", "cimetière de St-Rémi-de-Napierville"], [-75.9383, 45.6371, "Lester B. Pearson", "cimetière MacLaren"], [-79.3847, 43.6958, "Frederick Banting", "cimetière Mount Pleasant"], [-71.22417, 46.81611, "Samuel de Champlain", "Québec"], [-63.37861, 46.49139, "Lucy Maud Montgomery", "Cavendish"], [-63.4524, 45.8062, "Willard Boyle", "Wallace Cemetery"], [-76.54111, 44.26444, "John A. Macdonald", "cimetière Cataraqui"], [-73.60652, 45.50182, "Brian Mulroney", "cimetière Notre-Dame-des-Neiges"], [-79.3603, 43.6683, "George Andrew Romero", "Nécropole de Toronto"], [-79.6514, 43.5444, "Oscar Peterson", "Erindale"], [-79.3847, 43.6958, "Glenn Gould", "cimetière Mount Pleasant"], [-79.7498, 43.455, "Gregory Hines", "St. Volodymyr Ukrainian Cemetery"], [-106.64, 52.134, "John Diefenbaker", "The Right Honourable John G. Diefenbaker Centre for the Study of Canada"], [-79.3847, 43.6958, "William Lyon Mackenzie King", "cimetière Mount Pleasant"], [-97.12315, 49.88956, "Louis Riel", "cathédrale Saint-Boniface"]]</script>
 <script src="../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../maptheme.js"></script>
 <script src="../country.js"></script>
 </body>
 </html>

@@ -9,10 +9,13 @@
   <meta property="og:description" content="Irak : où sont enterrées les personnalités ? Carte de 15 sépultures célèbres : Ali ibn Abi Talib, Al-Hussein ibn Ali, Abou Hanîfa…">
   <link rel="stylesheet" href="../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" id="theme-css" href="../themes/classique.css">
+  <script>(function () { var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) { var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\.css$/, t + ".css"); } })();</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../">⚰️ Où repose-t-il ?</a>
+  <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>Où repose-t-il ?</a>
   <nav class="site-nav">
     <a href="../">Jouer</a>
     <a href="../pays/" aria-current="page">Pays</a>
@@ -40,6 +43,7 @@
 <footer class="foot">Données : <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Photos : <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (licences indiquées sur chaque fichier) · Carte : <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">contributeurs OpenStreetMap</a></footer>
 <script id="pts" type="application/json">[[44.31417, 31.99611, "Ali ibn Abi Talib", "mosquée de l'imam Ali"], [44.0325, 32.61639, "Al-Hussein ibn Ali", "mosquée de l'imam Hussein"], [44.35841, 33.37198, "Abou Hanîfa", "mosquée Abu Hanifa"], [44.03333, 32.61667, "Fuzouli", "Kerbala"], [44.38806, 33.34444, "Ahmad Ibn Hanbal", "Rusafa"], [44.33796, 33.37997, "Nasir al-Din al-Tusi", "mausolée d' Al-Kadhimiya"], [44.3578, 33.3655, "Fayçal Ier d'Irak", "Mausolée royal d'Irak"], [44.36312, 33.37464, "Tabari", "Al Rahbi Park"], [47.69734, 30.3856, "Rabia al Adawiyya", "al-Hasan al-Basri cemetery"], [44.36611, 33.31528, "Gertrude Bell", "Bagdad"], [44.58111, 33.09833, "Salman le Perse", "Salman Al-Farsi Mosque"], [44.36611, 33.31528, "Ahmad Hassan al-Bakr", "Bagdad"], [44.3578, 33.3655, "Fayçal II d'Irak", "Mausolée royal d'Irak"], [44.03333, 32.61667, "Ahmad Shah Qajar", "Kerbala"], [44.0325, 32.61639, "Mohammad Ali Chah", "mosquée de l'imam Hussein"]]</script>
 <script src="../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../maptheme.js"></script>
 <script src="../country.js"></script>
 </body>
 </html>

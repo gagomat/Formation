@@ -9,10 +9,13 @@
   <meta property="og:description" content="Norvège : où sont enterrées les personnalités ? Carte de 19 sépultures célèbres : Henrik Ibsen, Knut Hamsun, Bjørnstjerne Bjørnson…">
   <link rel="stylesheet" href="../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" id="theme-css" href="../themes/classique.css">
+  <script>(function () { var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) { var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\.css$/, t + ".css"); } })();</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../">⚰️ Où repose-t-il ?</a>
+  <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>Où repose-t-il ?</a>
   <nav class="site-nav">
     <a href="../">Jouer</a>
     <a href="../pays/" aria-current="page">Pays</a>
@@ -42,6 +45,7 @@
 <footer class="foot">Données : <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Photos : <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (licences indiquées sur chaque fichier) · Carte : <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">contributeurs OpenStreetMap</a></footer>
 <script id="pts" type="application/json">[[10.74507, 59.92099, "Henrik Ibsen", "cimetière de Notre-Sauveur"], [8.5125, 58.30361, "Knut Hamsun", "Nørholm"], [10.74507, 59.92099, "Bjørnstjerne Bjørnson", "cimetière de Notre-Sauveur"], [10.74507, 59.92099, "Edvard Munch", "cimetière de Notre-Sauveur"], [10.69291, 61.10278, "Sigrid Undset", "Mesnali Churchyard"], [10.63488, 59.90526, "Fridtjof Nansen", "cimetière de Polhøgda"], [5.32948, 60.3196, "Edvard Grieg", "Troldhaugen"], [8.6517, 58.52601, "Niels Henrik Abel", "cimetière de Froland"], [10.88412, 59.9574, "Trygve Lie", "Grodud kirkegård"], [10.74507, 59.92099, "Ivar Aasen", "cimetière de Notre-Sauveur"], [10.55333, 59.88778, "Sonja Henie", "Høvikodden"], [10.38806, 63.42306, "Harald III", "Trondheim"], [10.74507, 59.92099, "Odd Hassel", "cimetière de Notre-Sauveur"], [10.69722, 59.93167, "Christian Lous Lange", "cimetière de l'Ouest"], [10.69722, 59.93167, "Casey Kasem", "cimetière de l'Ouest"], [10.68333, 59.93333, "Harald à la Belle Chevelure", "Norvège"], [10.74507, 59.92099, "Sophus Lie", "cimetière de Notre-Sauveur"], [10.74507, 59.92099, "Peter Christen Asbjørnsen", "cimetière de Notre-Sauveur"], [5.33056, 60.39389, "Marguerite de Norvège", "cathédrale de Bergen"]]</script>
 <script src="../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../maptheme.js"></script>
 <script src="../country.js"></script>
 </body>
 </html>

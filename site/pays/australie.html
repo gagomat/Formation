@@ -9,10 +9,13 @@
   <meta property="og:description" content="Australie : où sont enterrées les personnalités ? Carte de 11 sépultures célèbres : Heath Ledger, Steve Irwin, Ronald Aylmer Fisher…">
   <link rel="stylesheet" href="../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" id="theme-css" href="../themes/classique.css">
+  <script>(function () { var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) { var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\.css$/, t + ".css"); } })();</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../">⚰️ Où repose-t-il ?</a>
+  <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>Où repose-t-il ?</a>
   <nav class="site-nav">
     <a href="../">Jouer</a>
     <a href="../pays/" aria-current="page">Pays</a>
@@ -42,6 +45,7 @@
 <footer class="foot">Données : <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Photos : <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (licences indiquées sur chaque fichier) · Carte : <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">contributeurs OpenStreetMap</a></footer>
 <script id="pts" type="application/json">[[115.801, -31.968, "Heath Ledger", "Karrakatta"], [152.9595, -26.8366, "Steve Irwin", "Australia Zoo"], [138.59812, -34.91278, "Ronald Aylmer Fisher", "cathédrale Saint-Pierre d'Adélaïde"], [151.2817, -33.8584, "Edmund Barton", "South Head Cemetery"], [151.13953, -33.79043, "Bob Hawke", "Macquarie Park Cemetery and Crematorium"], [138.5881, -34.9973, "Donald Bradman", "Centennial Park Cemetery"], [145.002, -37.8611, "Alfred Deakin", "St Kilda Cemetery"], [115.77981, -32.05188, "Bon Scott", "Fremantle Cemetery"], [144.96528, -37.78889, "Malcolm Fraser", "cimetière général de Melbourne"], [151.13953, -33.79043, "Billy Hughes", "Macquarie Park Cemetery and Crematorium"], [144.96528, -37.78889, "Harold Holt", "cimetière général de Melbourne"]]</script>
 <script src="../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../maptheme.js"></script>
 <script src="../country.js"></script>
 </body>
 </html>

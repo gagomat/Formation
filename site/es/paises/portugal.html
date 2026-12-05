@@ -9,10 +9,13 @@
   <meta property="og:description" content="Portugal: ¿dónde están enterradas las celebridades? Mapa de 38 tumbas famosas: Vasco da Gama, Luís de Camões, Fernando Pessoa…">
   <link rel="stylesheet" href="../../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" id="theme-css" href="../../themes/classique.css">
+  <script>(function () { var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) { var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\.css$/, t + ".css"); } })();</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../../es/">⚰️ ¿Dónde descansa?</a>
+  <a class="brand" href="../../es/"><span class="brand-mark" aria-hidden="true"></span>¿Dónde descansa?</a>
   <nav class="site-nav">
     <a href="../../es/">Jugar</a>
     <a href="../../es/paises/" aria-current="page">Países</a>
@@ -42,6 +45,7 @@
 <footer class="foot">Datos: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Fotos: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (licencia indicada en cada archivo) · Mapa: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores de OpenStreetMap</a></footer>
 <script id="pts" type="application/json">[[-9.2056, 38.69785, "Vasco da Gama", "Monasterio de los Jerónimos de Belém"], [-9.2056, 38.69785, "Luís de Camões", "Monasterio de los Jerónimos de Belém"], [-9.2056, 38.69785, "Fernando Pessoa", "Monasterio de los Jerónimos de Belém"], [-9.125, 38.715, "Eusébio da Silva Ferreira", "Igreja de Santa Engrácia"], [-8.13333, 40.4, "António de Oliveira Salazar", "Santa Comba Dão"], [-8.68028, 39.23472, "Pedro Álvares Cabral", "Igreja da Graça (Santarém)"], [-9.16062, 38.71661, "Henry Fielding", "British Cemetery"], [-16.90253, 32.67597, "Carlos I de Austria", "Santuario de Nuestra Señora del Monte (Funchal)"], [-9.13902, 38.70804, "Afonso de Albuquerque", "Lisboa"], [-8.42876, 40.21095, "Alfonso I de Portugal", "Monasterio de Santa Cruz"], [-8.82611, 39.65917, "Enrique el Navegante", "Monasterio de Batalha"], [-9.12778, 38.71472, "Pedro III de Portugal", "iglesia de San Vicente de Fora"], [-9.2056, 38.69785, "Manuel I de Portugal", "Monasterio de los Jerónimos de Belém"], [-9.16999, 38.71402, "Mário Soares", "Cemitério dos Prazeres"], [-9.12778, 38.71472, "Juan IV de Portugal", "iglesia de San Vicente de Fora"], [-9.12778, 38.71472, "Carlos I de Portugal", "iglesia de San Vicente de Fora"], [-8.82611, 39.65917, "Juan I de Portugal", "Monasterio de Batalha"], [-8.82611, 39.65917, "Juan II de Portugal", "Monasterio de Batalha"], [-9.12778, 38.71472, "Manuel II de Portugal", "iglesia de San Vicente de Fora"], [-9.2056, 38.69785, "Juan III de Portugal", "Monasterio de los Jerónimos de Belém"], [-9.12778, 38.71472, "Juan VI de Portugal", "iglesia de San Vicente de Fora"], [-9.16056, 38.71333, "María I de Portugal", "basílica da Estrela"], [-9.12778, 38.71472, "José I de Portugal", "iglesia de San Vicente de Fora"], [-8.42876, 40.21095, "Sancho I de Portugal", "Monasterio de Santa Cruz"], [-8.97863, 39.54859, "Alfonso II de Portugal", "monasterio de Alcobaza"], [-8.82611, 39.65917, "Alfonso V de Portugal", "Monasterio de Batalha"], [-9.125, 38.715, "José Maria Eça de Queirós", "Igreja de Santa Engrácia"], [-9.12178, 38.73024, "Jorge Sampaio", "Cementerio del Alto de São João"], [-9.12778, 38.71472, "Luis I de Portugal", "iglesia de San Vicente de Fora"], [-9.125, 38.715, "Amália Rodrigues", "Igreja de Santa Engrácia"], [-9.18282, 38.79129, "Dionisio I de Portugal", "Monasterio de San Dionisio"], [-8.82611, 39.65917, "Eduardo I de Portugal", "Monasterio de Batalha"], [-8.97863, 39.54859, "Alfonso III de Portugal", "monasterio de Alcobaza"], [-9.12694, 38.71478, "Catalina Enriqueta de Braganza", "Panteón de los Braganza"], [-9.12694, 38.71478, "María II de Portugal", "Panteón de los Braganza"], [-9.13298, 38.70985, "Alfonso IV de Portugal", "Catedral de Lisboa"], [-8.97863, 39.54859, "Pedro I de Portugal", "monasterio de Alcobaza"], [-8.63232, 41.15619, "Manoel de Oliveira", "Cementerio de Agramonte"]]</script>
 <script src="../../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../../maptheme.js"></script>
 <script src="../../country.js"></script>
 </body>
 </html>

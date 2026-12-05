@@ -9,10 +9,13 @@
   <meta property="og:description" content="Israel: ¿dónde están enterradas las celebridades? Mapa de 34 tumbas famosas: Golda Meir, David Ben-Gurión, Shimon Peres…">
   <link rel="stylesheet" href="../../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" id="theme-css" href="../../themes/classique.css">
+  <script>(function () { var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) { var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\.css$/, t + ".css"); } })();</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../../es/">⚰️ ¿Dónde descansa?</a>
+  <a class="brand" href="../../es/"><span class="brand-mark" aria-hidden="true"></span>¿Dónde descansa?</a>
   <nav class="site-nav">
     <a href="../../es/">Jugar</a>
     <a href="../../es/paises/" aria-current="page">Países</a>
@@ -42,6 +45,7 @@
 <footer class="foot">Datos: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Fotos: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (licencia indicada en cada archivo) · Mapa: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores de OpenStreetMap</a></footer>
 <script id="pts" type="application/json">[[35.18057, 31.77412, "Golda Meir", "Monte Herzl"], [34.7834, 30.8523, "David Ben-Gurión", "Midreshet Ben-Gurión"], [35.17947, 31.77445, "Shimon Peres", "Nation's Great Leaders Graves"], [34.62847, 31.50889, "Ariel Sharón", "Giv'at ha-Kalaniyot"], [35.18057, 31.77412, "Isaac Rabin", "Monte Herzl"], [35.54201, 32.77546, "Maimónides", "Tiberíades"], [35.09188, 32.94347, "Bahá'u'lláh", "Santuario de Bahá'u'lláh"], [35.18057, 31.77412, "Theodor Herzl", "Monte Herzl"], [35.24307, 31.77384, "Menájem Beguín", "Cementerio judío del Monte de los Olivos"], [35.24307, 31.77384, "Shmuel Yosef Agnón", "Cementerio judío del Monte de los Olivos"], [34.89169, 31.9656, "San Jorge", "Lod"], [35.208, 31.7721, "Shota Rustaveli", "Monasterio de la Cruz"], [35.22861, 31.77167, "Oskar Schindler", "Monte Sion"], [34.98722, 32.81444, "Báb", "Santuario del Báb"], [35.21479, 32.70288, "Moshé Dayán", "cemeterio de Nahalal"], [35.17773, 31.79813, "Martin Buber", "Monte del Descanso"], [35.24307, 31.77384, "Eliezer Ben Yehuda", "Cementerio judío del Monte de los Olivos"], [35.17947, 31.77445, "Isaac Shamir", "Monte Herzl"], [35.22975, 31.77844, "Godofredo de Bouillón", "Basílica del Santo Sepulcro"], [35.13486, 31.74908, "Arthur Rubinstein", "Arthur Rubinstein lookout"], [34.80778, 31.89139, "Jaim Weizmann", "Rejovot"], [34.83081, 32.16882, "Simon Wiesenthal", "cementerio antiguo de Herzliya"], [34.88523, 31.82811, "Amos Oz", "Kibbutz Hulda Cemetery"], [35.18057, 31.77412, "Levi Eshkol", "Monte Herzl"], [34.77003, 32.07563, "Moshé Sharet", "cementerio Trumpeldor"], [34.77003, 32.07563, "Max Brod", "cementerio Trumpeldor"], [35.18057, 31.77412, "Jaim Herzog", "Monte Herzl"], [34.87, 32.1156, "Ofra Haza", "cementerio Yarkon"], [34.99917, 32.81917, "`Abdu'l-Bahá", "Haifa"], [35.24307, 31.77384, "Else Lasker-Schüler", "Cementerio judío del Monte de los Olivos"], [35.21479, 32.70288, "Ilan Ramon", "cemeterio de Nahalal"], [35.21139, 32.86833, "Abraham ben Meir ibn Ezra", "Kabul"], [35.54201, 32.77546, "Akiva ben Iosef", "Tiberíades"], [35.22811, 31.77042, "Shireen Abu Akleh", "Cementerio de Monte Sión"]]</script>
 <script src="../../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../../maptheme.js"></script>
 <script src="../../country.js"></script>
 </body>
 </html>

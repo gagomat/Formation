@@ -9,10 +9,13 @@
   <meta property="og:description" content="Siria: ¿dónde están enterradas las celebridades? Mapa de 12 tumbas famosas: Al-Farabi, Háfez al-Ásad, Muawiya ibn Abi Sufyan…">
   <link rel="stylesheet" href="../../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" id="theme-css" href="../../themes/classique.css">
+  <script>(function () { var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) { var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\.css$/, t + ".css"); } })();</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../../es/">⚰️ ¿Dónde descansa?</a>
+  <a class="brand" href="../../es/"><span class="brand-mark" aria-hidden="true"></span>¿Dónde descansa?</a>
   <nav class="site-nav">
     <a href="../../es/">Jugar</a>
     <a href="../../es/paises/" aria-current="page">Países</a>
@@ -41,6 +44,7 @@
 <footer class="foot">Datos: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Fotos: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (licencia indicada en cada archivo) · Mapa: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores de OpenStreetMap</a></footer>
 <script id="pts" type="application/json">[[36.30365, 33.50431, "Al-Farabi", "Cementerio de Bab al-Saghir"], [36.06753, 35.45981, "Háfez al-Ásad", "Mausoleo de Ásad"], [36.30365, 33.50431, "Muawiya ibn Abi Sufyan", "Cementerio de Bab al-Saghir"], [36.28966, 33.5109, "Ibn Taymiyya", "Sufism cemetery"], [36.71559, 34.73678, "Jálid ibn al-Walid", "Khalid ibn al-Walid Mosque"], [36.30365, 33.50431, "Abd al-Malik", "Cementerio de Bab al-Saghir"], [36.7105, 35.6059, "Umar II", "Omar Ibn abdel-Aziz tomb"], [36.30365, 33.50431, "Bilal ibn Rabah al-Habashi", "Cementerio de Bab al-Saghir"], [36.30365, 33.50431, "Walid I", "Cementerio de Bab al-Saghir"], [36.34083, 33.44444, "Alí Shariatí", "Mezquita de la Sayyidah Záynab"], [36.30365, 33.50431, "Nizar Qabbani", "Cementerio de Bab al-Saghir"], [36.28966, 33.5109, "Ibn Kathir", "Sufism cemetery"]]</script>
 <script src="../../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../../maptheme.js"></script>
 <script src="../../country.js"></script>
 </body>
 </html>

@@ -9,10 +9,13 @@
   <meta property="og:description" content="Ukraine: where are famous people buried? Map of 27 notable graves: Taras Shevchenko, Lesya Ukrainka, Leonid Kravchuk…">
   <link rel="stylesheet" href="../../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" id="theme-css" href="../../themes/classique.css">
+  <script>(function () { var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) { var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\.css$/, t + ".css"); } })();</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../../en/">⚰️ Where Do They Rest?</a>
+  <a class="brand" href="../../en/"><span class="brand-mark" aria-hidden="true"></span>Where Do They Rest?</a>
   <nav class="site-nav">
     <a href="../../en/">Play</a>
     <a href="../../en/countries/" aria-current="page">Countries</a>
@@ -42,6 +45,7 @@
 <footer class="foot">Data: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Photos: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (license shown on each file) · Map: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></footer>
 <script id="pts" type="application/json">[[31.51472, 49.73306, "Taras Shevchenko", "Taras Hill"], [30.50583, 50.41667, "Lesya Ukrainka", "Baikove Cemetery"], [30.50583, 50.41667, "Leonid Kravchuk", "Baikove Cemetery"], [24.05611, 49.8325, "Ivan Franko", "Lychakiv Cemetery"], [30.5175, 50.45778, "Vladimir the Great", "Church of the Tithes"], [24.05611, 49.8325, "Stefan Banach", "Lychakiv Cemetery"], [33.4933, 44.61163, "Martin I", "Chersonesus"], [32.555, 49.09436, "Bohdan Khmelnytsky", "St. Elijah Church, Subotiv"], [30.55832, 50.43415, "Pyotr Stolypin", "Kyiv Pechersk Lavra"], [30.51444, 50.45278, "Yaroslav the Wise", "Saint Sophia Cathedral"], [34.55139, 49.58944, "Vladimir Korolenko", "Poltava"], [30.5175, 50.45778, "Olga of Kiev", "Church of the Tithes"], [24.05611, 49.8325, "Maria Konopnicka", "Lychakiv Cemetery"], [32.62528, 46.63889, "Gregory Potyomkin", "St. Catherine's Cathedral, Kherson"], [28.72093, 50.99654, "Igor of Kiev", "Kurgan No 2728, Nemyrivka"], [35.77417, 50.1575, "Hryhorii Skovoroda", "Skovorodynivka"], [24.05611, 49.8325, "Victoria Amelina", "Lychakiv Cemetery"], [30.50583, 50.41667, "Mykhailo Hrushevskyi", "Baikove Cemetery"], [30.51444, 50.45278, "Vladimir II Monomakh", "Saint Sophia Cathedral"], [30.69603, 46.38958, "Kira Muratova", "Tairovske cemetery"], [28.46722, 49.23722, "Nikolai Pirogov", "Vinnytsia"], [30.55832, 50.43415, "Nestor the Chronicler", "Kyiv Pechersk Lavra"], [33.52356, 44.61042, "Pavel Nakhimov", "St. Vladimir's Cathedral"], [30.555, 50.43733, "Yuri Dolgorukiy", "Church of the Saviour at Berestove"], [37.795, 47.94028, "Aleksandr Zakharchenko", "Donetskoe More Cemetery"], [35.08861, 45.02917, "Alexander Grin", "Staryi Krym"], [29.8775, 50.96361, "Maria Prymachenko", "Bolotnia"]]</script>
 <script src="../../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../../maptheme.js"></script>
 <script src="../../country.js"></script>
 </body>
 </html>

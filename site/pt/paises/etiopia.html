@@ -9,10 +9,13 @@
   <meta property="og:description" content="Etiópia: onde estão enterradas as celebridades? Mapa de 28 túmulos famosos: Haile Selassie, Abebe Bikila, Menelik II da Etiópia…">
   <link rel="stylesheet" href="../../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" id="theme-css" href="../../themes/classique.css">
+  <script>(function () { var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) { var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\.css$/, t + ".css"); } })();</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../../pt/">⚰️ Onde descansa?</a>
+  <a class="brand" href="../../pt/"><span class="brand-mark" aria-hidden="true"></span>Onde descansa?</a>
   <nav class="site-nav">
     <a href="../../pt/">Jogar</a>
     <a href="../../pt/paises/" aria-current="page">Países</a>
@@ -42,6 +45,7 @@
 <footer class="foot">Dados: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Fotos: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (licença indicada em cada arquivo) · Mapa: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores do OpenStreetMap</a></footer>
 <script id="pts" type="application/json">[[38.76656, 9.0308, "Haile Selassie", "Catedral da Santíssima Trindade"], [40.0, 9.0, "Abebe Bikila", "Etiópia"], [38.7525, 9.03583, "Menelik II da Etiópia", "Adis Abeba"], [38.76656, 9.0308, "Girma Wolde-Giorgis", "Catedral da Santíssima Trindade"], [38.764, 9.02497, "Zewditu I da Etiópia", "Imperial Palace, Addis Ababa"], [38.76656, 9.0308, "Sylvia Pankhurst", "Catedral da Santíssima Trindade"], [35.75, 12.5, "Teodoro II da Etiópia", "Qwara"], [39.29028, 14.37389, "Dawit II da Etiópia", "Debre Damo"], [38.76656, 9.0308, "Amha Selassie", "Catedral da Santíssima Trindade"], [38.76656, 9.0308, "Menen Asfaw", "Catedral da Santíssima Trindade"], [38.7525, 9.03583, "Carl Gustaf von Rosen", "Adis Abeba"], [37.3, 11.8833, "Davi I da Etiópia", "Daga Island"], [37.46667, 12.6, "Sahle Dengel", "Gondar"], [40.0, 9.0, "Afa Warq Taklé", "Etiópia"], [38.71944, 14.13028, "Tekle Giyorgis I", "Igreja de Santa Maria de Sião"], [38.8475, 9.71194, "Abebe Aregai", "Debre Libanos"], [37.46667, 12.6, "Iyoas I", "Gondar"], [38.76656, 9.0308, "Richard Pankhurst", "Catedral da Santíssima Trindade"], [40.0, 9.0, "Abune Paulos", "Etiópia"], [38.76656, 9.0308, "Desta Damtew", "Catedral da Santíssima Trindade"], [38.76656, 9.0308, "Mikael Imru", "Catedral da Santíssima Trindade"], [38.76656, 9.0308, "Imru Haile Selassie", "Catedral da Santíssima Trindade"], [38.8475, 9.71194, "Kassa Haile Darge", "Debre Libanos"], [38.76656, 9.0308, "Princess Tenagnework of Ethiopia", "Catedral da Santíssima Trindade"], [38.76656, 9.0308, "Prince Makonnen, Duke of Harar", "Catedral da Santíssima Trindade"], [38.76656, 9.0308, "Princess Aida Desta", "Catedral da Santíssima Trindade"], [38.76656, 9.0308, "Princess Zenebework", "Catedral da Santíssima Trindade"], [38.76656, 9.0308, "Prince Sahle Selassie of Ethiopia", "Catedral da Santíssima Trindade"]]</script>
 <script src="../../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../../maptheme.js"></script>
 <script src="../../country.js"></script>
 </body>
 </html>

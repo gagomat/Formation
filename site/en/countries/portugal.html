@@ -9,10 +9,13 @@
   <meta property="og:description" content="Portugal: where are famous people buried? Map of 38 notable graves: Vasco da Gama, Luís de Camões, Fernando Pessoa…">
   <link rel="stylesheet" href="../../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" id="theme-css" href="../../themes/classique.css">
+  <script>(function () { var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) { var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\.css$/, t + ".css"); } })();</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../../en/">⚰️ Where Do They Rest?</a>
+  <a class="brand" href="../../en/"><span class="brand-mark" aria-hidden="true"></span>Where Do They Rest?</a>
   <nav class="site-nav">
     <a href="../../en/">Play</a>
     <a href="../../en/countries/" aria-current="page">Countries</a>
@@ -42,6 +45,7 @@
 <footer class="foot">Data: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Photos: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (license shown on each file) · Map: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></footer>
 <script id="pts" type="application/json">[[-9.2056, 38.69785, "Vasco da Gama", "Jerónimos Monastery"], [-9.2056, 38.69785, "Luís de Camões", "Jerónimos Monastery"], [-9.2056, 38.69785, "Fernando Pessoa", "Jerónimos Monastery"], [-9.125, 38.715, "Eusébio", "Church of Santa Engrácia"], [-8.13333, 40.4, "António de Oliveira Salazar", "Santa Comba Dão"], [-8.68028, 39.23472, "Pedro Álvares Cabral", "Igreja da Graça (Santarém)"], [-9.16062, 38.71661, "Henry Fielding", "British Cemetery"], [-16.90253, 32.67597, "Charles I of Austria", "Igreja de Nossa Senhora do Monte"], [-9.13902, 38.70804, "Afonso de Albuquerque", "Lisbon"], [-8.42876, 40.21095, "Afonso I of Portugal", "Monastery of Santa Cruz"], [-8.82611, 39.65917, "Prince Henry the Navigator", "Batalha Monastery"], [-9.12778, 38.71472, "Pedro III of Portugal", "Monastery of São Vicente de Fora"], [-9.2056, 38.69785, "Manuel I of Portugal", "Jerónimos Monastery"], [-9.16999, 38.71402, "Mário Soares", "Prazeres Cemetery"], [-9.12778, 38.71472, "John IV of Portugal", "Monastery of São Vicente de Fora"], [-9.12778, 38.71472, "Carlos I of Portugal", "Monastery of São Vicente de Fora"], [-8.82611, 39.65917, "John I of Portugal", "Batalha Monastery"], [-8.82611, 39.65917, "John II of Portugal", "Batalha Monastery"], [-9.12778, 38.71472, "Manuel II of Portugal", "Monastery of São Vicente de Fora"], [-9.2056, 38.69785, "John III of Portugal", "Jerónimos Monastery"], [-9.12778, 38.71472, "John VI of Portugal", "Monastery of São Vicente de Fora"], [-9.16056, 38.71333, "Maria I of Portugal", "Estrela Basilica"], [-9.12778, 38.71472, "José I of Portugal", "Monastery of São Vicente de Fora"], [-8.42876, 40.21095, "Sancho I of Portugal", "Monastery of Santa Cruz"], [-8.97863, 39.54859, "Afonso II of Portugal", "Alcobaça Monastery"], [-8.82611, 39.65917, "Afonso V of Portugal", "Batalha Monastery"], [-9.125, 38.715, "José Maria de Eça de Queirós", "Church of Santa Engrácia"], [-9.12178, 38.73024, "Jorge Sampaio", "Alto de São João Cemetery"], [-9.12778, 38.71472, "Luís I of Portugal", "Monastery of São Vicente de Fora"], [-9.125, 38.715, "Amália Rodrigues", "Church of Santa Engrácia"], [-9.18282, 38.79129, "Denis I of Portugal", "Monastery of São Dinis de Odivelas"], [-8.82611, 39.65917, "Edward I of Portugal", "Batalha Monastery"], [-8.97863, 39.54859, "Afonso III of Portugal", "Alcobaça Monastery"], [-9.12694, 38.71478, "Catherine of Braganza", "Pantheon of the House of Braganza"], [-9.12694, 38.71478, "Maria II of Portugal", "Pantheon of the House of Braganza"], [-9.13298, 38.70985, "Afonso IV of Portugal", "Lisbon Cathedral"], [-8.97863, 39.54859, "Peter I of Portugal", "Alcobaça Monastery"], [-8.63232, 41.15619, "Manoel de Oliveira", "Cemetery of Agramonte"]]</script>
 <script src="../../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../../maptheme.js"></script>
 <script src="../../country.js"></script>
 </body>
 </html>

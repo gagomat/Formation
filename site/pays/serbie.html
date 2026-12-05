@@ -9,10 +9,13 @@
   <meta property="og:description" content="Serbie : où sont enterrées les personnalités ? Carte de 15 sépultures célèbres : Nikola Tesla, Josip Broz Tito, Ivo Andrić…">
   <link rel="stylesheet" href="../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" id="theme-css" href="../themes/classique.css">
+  <script>(function () { var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) { var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\.css$/, t + ".css"); } })();</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../">⚰️ Où repose-t-il ?</a>
+  <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>Où repose-t-il ?</a>
   <nav class="site-nav">
     <a href="../">Jouer</a>
     <a href="../pays/" aria-current="page">Pays</a>
@@ -42,6 +45,7 @@
 <footer class="foot">Données : <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Photos : <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (licences indiquées sur chaque fichier) · Carte : <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">contributeurs OpenStreetMap</a></footer>
 <script id="pts" type="application/json">[[20.4707, 44.8051, "Nikola Tesla", "musée Nikola-Tesla"], [20.45167, 44.78667, "Josip Broz Tito", "Kuća cveća"], [20.48722, 44.80944, "Ivo Andrić", "nouveau cimetière de Belgrade"], [21.18972, 44.62, "Slobodan Milošević", "Požarevac"], [20.48722, 44.80944, "Radoje Domanović", "nouveau cimetière de Belgrade"], [20.45214, 44.81806, "Vuk Stefanović Karadžić", "cathédrale Saint-Michel de Belgrade"], [20.48722, 44.80944, "Zoran Đinđić", "nouveau cimetière de Belgrade"], [20.66667, 44.25, "Alexandre Ier de Yougoslavie", "Oplenac"], [20.48722, 44.80944, "Milena Dravić", "nouveau cimetière de Belgrade"], [20.48722, 44.80944, "Milorad Pavić", "nouveau cimetière de Belgrade"], [20.66667, 44.25, "Pierre Ier de Serbie", "Oplenac"], [20.4872, 44.80836, "Danilo Kiš", "Alley of Distinguished Citizens"], [20.45694, 44.81778, "Ratko Janev", "Belgrade"], [20.46889, 44.81028, "Alexandre Ier de Serbie", "église Saint-Marc de Belgrade"], [20.48722, 44.80944, "Branislav Nušić", "nouveau cimetière de Belgrade"]]</script>
 <script src="../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../maptheme.js"></script>
 <script src="../country.js"></script>
 </body>
 </html>

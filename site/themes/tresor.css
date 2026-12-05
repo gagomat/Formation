@@ -1,0 +1,59 @@
+/* Généré par scripts/build_themes.py — ne pas modifier à la main. */
+@font-face { font-family: 'IM Fell English'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('../fonts/im-fell-english/im-fell-english-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Alegreya Sans'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('../fonts/alegreya-sans/alegreya-sans-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Alegreya Sans'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('../fonts/alegreya-sans/alegreya-sans-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Alegreya Sans'; font-style: normal; font-weight: 700; font-display: swap;
+  src: url('../fonts/alegreya-sans/alegreya-sans-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Alegreya Sans'; font-style: normal; font-weight: 700; font-display: swap;
+  src: url('../fonts/alegreya-sans/alegreya-sans-latin-ext-700-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+/* Carnet d'explorateur : chasse au trésor. Papier kraft, encre sépia, reliure cuir,
+   carte d'atlas ancien ; la bonne réponse est marquée d'une croix rouge. */
+:root {
+  --bg: #CDB68A; --panel: #EBDDBA; --ink: #2E2117; --muted: #6B5537; --line: #A88B5C;
+  --accent: #8F2D22; --accent-ink: #F6EAD0; --score: #8F2D22; --link: #7A2A1E; --focus: #2E2117;
+  --font-display: 'IM Fell English', Georgia, serif; --font-body: 'Alegreya Sans', system-ui, sans-serif;
+  --person-weight: 400; --person-size: 1.75rem; --brand-weight: 400; --brand-size: 1.55rem; --brand-ink: #D8B66A;
+  --header-bg: #2E2117; --header-ink: #EBDDBA; --header-muted: #C7B08A;
+  --mode-active: #2E2117; --mode-active-ink: #E6C77F;
+  --radius: 3px; --radius-lg: 4px;
+  --photo-frame: 0 1px 0 #fff8, 0 6px 14px rgba(46,33,23,.35);
+  --photo-bg: #B9A27A;
+  --map-style: liberty; --map-filter: sepia(.62) saturate(.78) contrast(1.04) brightness(.95);
+  --map-border: 2px; --map-shadow: inset 0 0 0 1px #2E2117;
+  --route: #2E2117; --route-dash: 1.2 1.4; --route-width: 2.5; --truth-dot: #8F2D22;
+  --pin-guess-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 38'%3E%3Cpath d='M12 20v17' stroke='%235B4A33' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='12' r='10' fill='%23B08D3C' stroke='%232E2117' stroke-width='1.6'/%3E%3Ccircle cx='8.5' cy='8.5' r='3.2' fill='%23F2DFA6' opacity='.85'/%3E%3C/svg%3E"); --pin-guess-w: 22px; --pin-guess-h: 35px;
+  --pin-truth-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath d='M6 6c6 5 15 15 22 22M28 6C22 12 12 21 6 28' stroke='%23F3E6C8' stroke-width='9' stroke-linecap='round' fill='none'/%3E%3Cpath d='M6 6c6 5 15 15 22 22M28 6C22 12 12 21 6 28' stroke='%238F2D22' stroke-width='5.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E"); --pin-truth-w: 34px; --pin-truth-h: 34px; --pin-truth-anchor: center;
+  --brand-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='17' fill='none' stroke='%23C9A45C' stroke-width='1.4'/%3E%3Ccircle cx='20' cy='20' r='13.5' fill='none' stroke='%23C9A45C' stroke-width='.8' stroke-dasharray='1 2'/%3E%3Cpath d='M20 2l3 15-3 3-3-3z' fill='%23C9A45C'/%3E%3Cpath d='M20 38l-3-15 3-3 3 3z' fill='%238A6D35'/%3E%3Cpath d='M2 20l15-3 3 3-3 3z' fill='%238A6D35'/%3E%3Cpath d='M38 20l-15 3-3-3 3-3z' fill='%238A6D35'/%3E%3Cpath d='M8 8l10 9-1 1zM32 32l-10-9 1-1zM32 8l-9 10-1-1zM8 32l9-10 1 1z' fill='%23C9A45C' opacity='.7'/%3E%3Ccircle cx='20' cy='20' r='2' fill='%232E2117' stroke='%23C9A45C'/%3E%3C/svg%3E"); --brand-mark-size: 32px;
+}
+body { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .18  0 0 0 0 .13  0 0 0 0 .09  0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.card { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .18  0 0 0 0 .13  0 0 0 0 .09  0 0 0 0.12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); box-shadow: inset -10px 0 18px -14px rgba(46,33,23,.6); }
+.portrait img { filter: sepia(.35) contrast(1.05); }
+.portrait::before, .portrait::after {
+  content: ""; position: absolute; width: 26px; height: 26px; z-index: 1; pointer-events: none;
+  background: linear-gradient(135deg, #2E2117 50%, transparent 50%);
+}
+.portrait::before { left: -4px; top: -4px; }
+.portrait::after { right: -4px; bottom: 22px; transform: rotate(180deg); }
+@media (max-width: 760px) { .portrait::after { bottom: 2px; } }
+.score {
+  display: inline-block; transform: rotate(-3deg); padding: 2px 12px; margin: 4px 0;
+  border: 3px double #8F2D22; border-radius: 4px; font-size: 1.5rem;
+}
+.total { font-size: 2.4rem; font-weight: 400; }
+.map-wrap::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 58%, rgba(70,45,20,.38) 100%);
+}
+.modes-bar { background: #BFA676; }
+.modes button { background: #EBDDBA; border-color: #8B7048; }
+button.secondary { border-color: #8B7048; }
+.page h1 { font-size: 2.4rem; }
+.famous li { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .18  0 0 0 0 .13  0 0 0 0 .09  0 0 0 0.12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }

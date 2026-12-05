@@ -9,10 +9,13 @@
   <meta property="og:description" content="Bélgica: onde estão enterradas as celebridades? Mapa de 29 túmulos famosos: Peter Paul Rubens, Leopoldo II da Bélgica, René Magritte…">
   <link rel="stylesheet" href="../../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" id="theme-css" href="../../themes/classique.css">
+  <script>(function () { var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) { var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\.css$/, t + ".css"); } })();</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../../pt/">⚰️ Onde descansa?</a>
+  <a class="brand" href="../../pt/"><span class="brand-mark" aria-hidden="true"></span>Onde descansa?</a>
   <nav class="site-nav">
     <a href="../../pt/">Jogar</a>
     <a href="../../pt/paises/" aria-current="page">Países</a>
@@ -42,6 +45,7 @@
 <footer class="foot">Dados: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Fotos: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (licença indicada em cada arquivo) · Mapa: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores do OpenStreetMap</a></footer>
 <script id="pts" type="application/json">[[4.41056, 51.22021, "Peter Paul Rubens", "St. James' Church, Antwerp"], [4.35538, 50.87922, "Leopoldo II da Bélgica", "Cripta Real (Bélgica)"], [4.42156, 50.87095, "René Magritte", "tomb of Georgette Berger and René Magritte"], [4.35111, 50.84153, "Pieter Bruegel, o Velho", "Church of Our Lady of the Chapel"], [3.22722, 51.20917, "Jan van Eyck", "Catedral de São Donatian"], [4.44411, 50.37822, "Georges Lemaître", "Marcinelle New Communal Cemetery"], [4.35538, 50.87922, "Leopoldo I da Bélgica", "Cripta Real (Bélgica)"], [4.35538, 50.87922, "Leopoldo III da Bélgica", "Cripta Real (Bélgica)"], [4.35538, 50.87922, "Alberto I da Bélgica", "Cripta Real (Bélgica)"], [4.35538, 50.87922, "Balduíno I da Bélgica", "Cripta Real (Bélgica)"], [4.2009, 51.0571, "Émile Verhaeren", "tomb of Emile Verhaeren and Marthe Verhaeren"], [4.39278, 50.81556, "Jules Bordet", "Ixelles Cemetery"], [3.22447, 51.20465, "Carlos, Duque da Borgonha", "Igreja de Nossa Senhora"], [4.34722, 50.79472, "Hergé", "Dieweg Cemetery"], [4.36028, 50.84778, "Rogier van der Weyden", "Catedral de St. Michael e St. Gudula"], [4.41778, 50.79806, "Auguste Marie François Beernaert", "Watermael-Boitsfort"], [4.42286, 50.86973, "Henri La Fontaine", "Brussels Cemetery"], [4.3717, 50.6806, "Paul-Henri Spaak", "Braine-l'Alleud"], [5.45972, 49.85667, "Albert Claude", "Longlier"], [4.39278, 50.81556, "Élisée Reclus", "Ixelles Cemetery"], [3.22447, 51.20465, "Maria, Duquesa da Borgonha", "Igreja de Nossa Senhora"], [5.25461, 50.5152, "Dominique Pire", "Cimetière de la Sarte"], [3.38806, 50.60556, "Childerico I", "Tournai"], [3.74917, 51.06389, "Corneille Heymans", "Campo Santo"], [4.39278, 50.81556, "Victor Horta", "Ixelles Cemetery"], [4.35538, 50.87922, "Astrid da Suécia", "Cripta Real (Bélgica)"], [3.22695, 51.2148, "Hans Memling", "Sint-Gilliskerk Brugge"], [4.42286, 50.86973, "Adolphe Quételet", "Brussels Cemetery"], [3.22722, 51.20917, "Juan Luis Vives", "Catedral de São Donatian"]]</script>
 <script src="../../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../../maptheme.js"></script>
 <script src="../../country.js"></script>
 </body>
 </html>

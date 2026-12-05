@@ -9,10 +9,13 @@
   <meta property="og:description" content="Bulgaria: where are famous people buried? Map of 7 notable graves: Georgi Dimitrov, Todor Zhivkov, Baba Vanga…">
   <link rel="stylesheet" href="../../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" id="theme-css" href="../../themes/classique.css">
+  <script>(function () { var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) { var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\.css$/, t + ".css"); } })();</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../../en/">⚰️ Where Do They Rest?</a>
+  <a class="brand" href="../../en/"><span class="brand-mark" aria-hidden="true"></span>Where Do They Rest?</a>
   <nav class="site-nav">
     <a href="../../en/">Play</a>
     <a href="../../en/countries/" aria-current="page">Countries</a>
@@ -42,6 +45,7 @@
 <footer class="foot">Data: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Photos: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (license shown on each file) · Map: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></footer>
 <script id="pts" type="application/json">[[23.33301, 42.71637, "Georgi Dimitrov", "Central Sofia Cemetery"], [23.33301, 42.71637, "Todor Zhivkov", "Central Sofia Cemetery"], [25.5, 42.75, "Baba Vanga", "Bulgaria"], [23.33194, 42.69639, "Ivan Vazov", "Saint Sophia Church"], [23.32173, 42.69789, "Galerius", "Sofia"], [23.4328, 42.6403, "Ferdinand I of Bulgaria", "Vrana Palace"], [23.33301, 42.71637, "Boris Christoff", "Central Sofia Cemetery"]]</script>
 <script src="../../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../../maptheme.js"></script>
 <script src="../../country.js"></script>
 </body>
 </html>

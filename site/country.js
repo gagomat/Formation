@@ -7,7 +7,7 @@
 
   const map = new maplibregl.Map({
     container: "cmap",
-    style: "https://tiles.openfreemap.org/styles/liberty",
+    style: MapTheme.styleUrl(),
     center: [pts[0][0], pts[0][1]],
     zoom: 4,
     dragRotate: false,
@@ -21,12 +21,7 @@
   map.fitBounds(bounds, { padding: 40, maxZoom: 12, animate: false });
 
   map.on("load", () => {
-    for (const layer of map.getStyle().layers) {
-      if (layer.type === "symbol" && map.getLayoutProperty(layer.id, "text-field")) {
-        map.setLayoutProperty(layer.id, "text-field",
-          ["coalesce", ["get", `name:${lang}`], ["get", "name_en"], ["get", "name:latin"], ["get", "name"]]);
-      }
-    }
+    MapTheme.apply(map, lang);
     map.addSource("graves", {
       type: "geojson",
       data: {
@@ -38,7 +33,7 @@
     });
     map.addLayer({
       id: "graves", type: "circle", source: "graves",
-      paint: { "circle-radius": 6, "circle-color": "#2f5d50", "circle-stroke-color": "#fff", "circle-stroke-width": 2 },
+      paint: { "circle-radius": 6, "circle-color": MapTheme.css("--truth-dot") || "#2f5d50", "circle-stroke-color": "#fff", "circle-stroke-width": 2 },
     });
     map.on("click", "graves", (ev) => {
       // Plusieurs personnes peuvent reposer au même endroit : on les liste toutes.

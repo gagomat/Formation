@@ -9,10 +9,13 @@
   <meta property="og:description" content="Éthiopie : où sont enterrées les personnalités ? Carte de 28 sépultures célèbres : Haïlé Sélassié Ier, Abebe Bikila, Menelik II d&#x27;Éthiopie…">
   <link rel="stylesheet" href="../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" id="theme-css" href="../themes/classique.css">
+  <script>(function () { var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) { var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\.css$/, t + ".css"); } })();</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../">⚰️ Où repose-t-il ?</a>
+  <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>Où repose-t-il ?</a>
   <nav class="site-nav">
     <a href="../">Jouer</a>
     <a href="../pays/" aria-current="page">Pays</a>
@@ -42,6 +45,7 @@
 <footer class="foot">Données : <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Photos : <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (licences indiquées sur chaque fichier) · Carte : <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">contributeurs OpenStreetMap</a></footer>
 <script id="pts" type="application/json">[[38.76656, 9.0308, "Haïlé Sélassié Ier", "cathédrale de la Sainte-Trinité d'Addis-Abeba"], [40.0, 9.0, "Abebe Bikila", "Éthiopie"], [38.7525, 9.03583, "Menelik II d'Éthiopie", "Addis-Abeba"], [38.76656, 9.0308, "Girma Wolde-Giorgis", "cathédrale de la Sainte-Trinité d'Addis-Abeba"], [38.764, 9.02497, "Zewditou Ire d'Éthiopie", "palais Ménélik"], [38.76656, 9.0308, "Sylvia Pankhurst", "cathédrale de la Sainte-Trinité d'Addis-Abeba"], [35.75, 12.5, "Téwodros II d'Éthiopie", "Qwara"], [39.29028, 14.37389, "David II d'Éthiopie", "Monastère de Debre Damo"], [38.76656, 9.0308, "Amha Selassie", "cathédrale de la Sainte-Trinité d'Addis-Abeba"], [38.76656, 9.0308, "Menen Asfaw", "cathédrale de la Sainte-Trinité d'Addis-Abeba"], [38.7525, 9.03583, "Carl Gustav von Rosen", "Addis-Abeba"], [37.3, 11.8833, "David Ier d'Éthiopie", "Daga Island"], [37.46667, 12.6, "Sahle Dengel d'Éthiopie", "Gondar"], [40.0, 9.0, "Afewerk Tekle", "Éthiopie"], [38.71944, 14.13028, "Tekle Giyorgis I d'Éthiopie", "église Sainte-Marie-de-Sion"], [38.8475, 9.71194, "Abebe Aregai", "monastère de Debré Libanos"], [37.46667, 12.6, "Yoas Ier d'Éthiopie", "Gondar"], [38.76656, 9.0308, "Richard Pankhurst", "cathédrale de la Sainte-Trinité d'Addis-Abeba"], [40.0, 9.0, "Paulos Gebre Yohannes", "Éthiopie"], [38.76656, 9.0308, "Desta Damtew", "cathédrale de la Sainte-Trinité d'Addis-Abeba"], [38.76656, 9.0308, "Mikael Imru", "cathédrale de la Sainte-Trinité d'Addis-Abeba"], [38.76656, 9.0308, "Emrou Haile Selassie", "cathédrale de la Sainte-Trinité d'Addis-Abeba"], [38.8475, 9.71194, "Kassa Haile Darge", "monastère de Debré Libanos"], [38.76656, 9.0308, "Tenagnework", "cathédrale de la Sainte-Trinité d'Addis-Abeba"], [38.76656, 9.0308, "Prince Makonnen, Duc de Harar", "cathédrale de la Sainte-Trinité d'Addis-Abeba"], [38.76656, 9.0308, "Aida Desta", "cathédrale de la Sainte-Trinité d'Addis-Abeba"], [38.76656, 9.0308, "princesse Zenebework", "cathédrale de la Sainte-Trinité d'Addis-Abeba"], [38.76656, 9.0308, "Prince Sahle Selassie", "cathédrale de la Sainte-Trinité d'Addis-Abeba"]]</script>
 <script src="../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../maptheme.js"></script>
 <script src="../country.js"></script>
 </body>
 </html>

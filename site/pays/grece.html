@@ -9,10 +9,13 @@
   <meta property="og:description" content="Grèce : où sont enterrées les personnalités ? Carte de 32 sépultures célèbres : Aristote, Épicure, Hésiode…">
   <link rel="stylesheet" href="../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" id="theme-css" href="../themes/classique.css">
+  <script>(function () { var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) { var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\.css$/, t + ".css"); } })();</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../">⚰️ Où repose-t-il ?</a>
+  <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>Où repose-t-il ?</a>
   <nav class="site-nav">
     <a href="../">Jouer</a>
     <a href="../pays/" aria-current="page">Pays</a>
@@ -42,6 +45,7 @@
 <footer class="foot">Données : <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Photos : <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (licences indiquées sur chaque fichier) · Carte : <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">contributeurs OpenStreetMap</a></footer>
 <script id="pts" type="application/json">[[23.79417, 40.59083, "Aristote", "Stagire"], [23.72806, 37.98417, "Épicure", "Athènes"], [22.97495, 38.49327, "Hésiode", "Orchomène"], [23.0, 38.5, "Luc", "Grèce"], [23.73787, 37.96316, "Georges Séféris", "premier cimetière d'Athènes"], [22.3192, 40.4875, "Philippe II de Macédoine", "tombe de Philippe II de Macedoine"], [25.13066, 35.33271, "Níkos Kazantzákis", "Fortifications of Heraklion"], [23.73787, 37.96316, "Odysséas Elýtis", "premier cimetière d'Athènes"], [20.743, 38.692, "Aristote Onassis", "Skorpios"], [22.42544, 37.07667, "Léonidas Ier de Sparte", "Sparte"], [23.79472, 38.15472, "Constantin II de Grèce", "cimetière Royal de Tatoi"], [23.73787, 37.96316, "Heinrich Schliemann", "premier cimetière d'Athènes"], [24.4316, 37.4124, "Basile II", "église Saint-Jean-le-Théologien de Kythnos"], [20.875, 39.6775, "Károlos Papoúlias", "île de Ioannina"], [23.79472, 38.15472, "Georges Ier de Grèce", "cimetière Royal de Tatoi"], [24.05612, 35.52484, "Elefthérios Venizélos", "Venizelos graves"], [23.73787, 37.96316, "Demis Roussos", "premier cimetière d'Athènes"], [23.9668, 35.49262, "Míkis Theodorákis", "Galatas Chanion Cemetery"], [23.73787, 37.96316, "Melina Mercouri", "premier cimetière d'Athènes"], [23.79472, 38.15472, "Georges II", "cimetière Royal de Tatoi"], [23.79472, 38.15472, "Paul Ier de Grèce", "cimetière Royal de Tatoi"], [19.91041, 39.62201, "Ioánnis Kapodístrias", "Platytera Monastery"], [22.3673, 37.074, "Jean VI Cantacuzène", "Mistra"], [22.87302, 37.80999, "Irène Papas", "Cemetery Chiliomodi Corinthia"], [23.84656, 40.8236, "Alexandre IV Aigos", "Amphipolis"], [23.73787, 37.96316, "Andréas Papandréou", "premier cimetière d'Athènes"], [23.79472, 38.15472, "Alexandre Ier de Grèce", "cimetière Royal de Tatoi"], [23.73787, 37.96316, "Theo Angelopoulos", "premier cimetière d'Athènes"], [22.8333, 39.4167, "Jean III Doukas Vatatzès", "district régional de Magnésie"], [23.9783, 38.1179, "Miltiade le Jeune", "Monument du tombeau de Miltiade à Marathon"], [23.73787, 37.96316, "Katína Paxinoú", "premier cimetière d'Athènes"], [27.92, 36.17, "Alexis V Doukas Murzuphle", "Rhodes"]]</script>
 <script src="../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../maptheme.js"></script>
 <script src="../country.js"></script>
 </body>
 </html>

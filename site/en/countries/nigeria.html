@@ -9,10 +9,13 @@
   <meta property="og:description" content="Nigeria: where are famous people buried? Map of 40 notable graves: Chinua Achebe, Muhammadu Buhari, Umaru Musa Yar&#x27;Adua…">
   <link rel="stylesheet" href="../../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" id="theme-css" href="../../themes/classique.css">
+  <script>(function () { var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) { var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\.css$/, t + ".css"); } })();</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../../en/">⚰️ Where Do They Rest?</a>
+  <a class="brand" href="../../en/"><span class="brand-mark" aria-hidden="true"></span>Where Do They Rest?</a>
   <nav class="site-nav">
     <a href="../../en/">Play</a>
     <a href="../../en/countries/" aria-current="page">Countries</a>
@@ -40,6 +43,7 @@
 <footer class="foot">Data: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Photos: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (license shown on each file) · Map: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></footer>
 <script id="pts" type="application/json">[[6.86667, 6.15, "Chinua Achebe", "Ogidi"], [8.31778, 13.03639, "Muhammadu Buhari", "Daura"], [7.5, 12.25, "Umaru Musa Yar'Adua", "Katsina State"], [8.51667, 12.0, "Sani Abacha", "Kano"], [7.0275, 4.76361, "Ken Saro-Wiwa", "Port Harcourt Cemetery"], [9.84417, 10.31583, "Abubakar Tafawa Balewa", "Bauchi"], [8.0, 9.0, "Chukwuemeka Odumegwu Ojukwu", "Nigeria"], [3.75, 6.58333, "Ajayi Crowther", "Lagos State"], [3.41167, 6.45139, "Herbert Macaulay", "Ikoyi Cemetery"], [4.75, 7.63333, "T. M. Aluko", "Ilesa"], [4.72424, 7.16644, "Daniel O. Fagunwa", "Ile Oluji/Okeigbo"], [7.06778, 6.11588, "Dora Akunyili", "Agulu"], [7.01632, 4.76547, "Elechi Amadi", "Port Harcourt"], [3.41493, 6.4527, "Abibatu Mogaji", "Vaults and Gardens Cemetry"], [3.3725, 7.12, "Buruji Kashamu", "Ogun State"], [13.56611, 12.92472, "Muhammad al-Kanemi", "Kukawa"], [3.91914, 6.82488, "Aderonke Kale", "Ijebu Ode"], [7.54, 4.51139, "Jaja of Opobo", "Opobo Town"], [4.66493, 12.51695, "Abdullahi dan Fodio", "Gwandu"], [3.75, 6.58333, "Fatai Rolling Dollar", "Lagos State"], [3.75, 6.58333, "Adeniji Adele", "Lagos State"], [5.6, 6.31667, "Osinlokun", "Benin Empire"], [3.75, 6.58333, "Akintoye", "Lagos State"], [3.75, 6.58333, "Wahab Iyanda Folawiyo", "Lagos State"], [3.75, 6.58333, "Ayodele Awojobi", "Lagos State"], [3.75, 6.58333, "Thomas Babington Macaulay", "Lagos State"], [5.6, 6.31667, "Ashipa", "Benin Empire"], [3.75, 6.58333, "Kosoko", "Lagos State"], [3.39002, 6.46543, "Adeyinka Oyekan", "Rio de la plata"], [3.75, 6.58333, "Dusé Mohamed Ali", "Lagos State"], [3.75, 6.58333, "Orlando Owoh", "Lagos State"], [6.83333, 4.75, "Geraldo Pino", "Rivers State"], [3.39002, 6.46543, "Oyekan I", "Rio de la plata"], [5.6, 6.31667, "Ologun Kutere", "Benin Empire"], [5.6, 6.31667, "Adele Ajosun", "Benin Empire"], [5.6, 6.31667, "Oluwole", "Benin Empire"], [3.75, 6.58333, "Babs Fafunwa", "Lagos State"], [3.75, 6.58333, "James Pinson Labulo Davies", "Lagos State"], [3.75, 6.58333, "Oshodi Tapa", "Lagos State"], [3.75, 6.58333, "Michael Otedola", "Lagos State"]]</script>
 <script src="../../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../../maptheme.js"></script>
 <script src="../../country.js"></script>
 </body>
 </html>

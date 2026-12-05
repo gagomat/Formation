@@ -9,10 +9,13 @@
   <meta property="og:description" content="Estónia: onde estão enterradas as celebridades? Mapa de 11 túmulos famosos: Edgar von Wahl, Arnold Rüütel, Paul Keres…">
   <link rel="stylesheet" href="../../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" id="theme-css" href="../../themes/classique.css">
+  <script>(function () { var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) { var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\.css$/, t + ".css"); } })();</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../../pt/">⚰️ Onde descansa?</a>
+  <a class="brand" href="../../pt/"><span class="brand-mark" aria-hidden="true"></span>Onde descansa?</a>
   <nav class="site-nav">
     <a href="../../pt/">Jogar</a>
     <a href="../../pt/paises/" aria-current="page">Países</a>
@@ -42,6 +45,7 @@
 <footer class="foot">Dados: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Fotos: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (licença indicada em cada arquivo) · Mapa: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores do OpenStreetMap</a></footer>
 <script id="pts" type="application/json">[[24.7625, 59.42361, "Edgar von Wahl", "Cemitério de Alexander Nevsky"], [24.87056, 59.46972, "Arnold Rüütel", "Metsakalmistu"], [24.87056, 59.46972, "Paul Keres", "Metsakalmistu"], [24.87056, 59.46972, "Konstantin Päts", "Metsakalmistu"], [24.87056, 59.46972, "Lydia Koidula", "Metsakalmistu"], [26.72796, 58.39321, "Karl Ernst von Baer", "Old St. John's cemetery"], [24.87056, 59.46972, "Lennart Meri", "Metsakalmistu"], [26.4702, 59.23269, "Ferdinand von Wrangel", "Viru-Jaagupi Cemetery"], [26.03635, 57.99898, "Mikhail Bogdanovich Barclay de Tolly", "Mausoleum of Barclay de Tolly"], [26.72778, 58.39444, "Friedrich Reinhold Kreutzwald", "Cemitério Raadi"], [24.705, 59.39194, "Marie Under", "Rahumäe Cemetery"]]</script>
 <script src="../../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../../maptheme.js"></script>
 <script src="../../country.js"></script>
 </body>
 </html>

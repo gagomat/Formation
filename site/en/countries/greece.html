@@ -9,10 +9,13 @@
   <meta property="og:description" content="Greece: where are famous people buried? Map of 32 notable graves: Aristotle, Epicurus, Hesiod…">
   <link rel="stylesheet" href="../../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" id="theme-css" href="../../themes/classique.css">
+  <script>(function () { var t = new URLSearchParams(location.search).get("theme");
+    if (t && /^[a-z]+$/.test(t)) { var l = document.getElementById("theme-css"); l.href = l.href.replace(/[a-z]+\.css$/, t + ".css"); } })();</script>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../../en/">⚰️ Where Do They Rest?</a>
+  <a class="brand" href="../../en/"><span class="brand-mark" aria-hidden="true"></span>Where Do They Rest?</a>
   <nav class="site-nav">
     <a href="../../en/">Play</a>
     <a href="../../en/countries/" aria-current="page">Countries</a>
@@ -42,6 +45,7 @@
 <footer class="foot">Data: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0) · Photos: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (license shown on each file) · Map: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></footer>
 <script id="pts" type="application/json">[[23.79417, 40.59083, "Aristotle", "Stageira"], [23.72806, 37.98417, "Epicurus", "Athens"], [22.97495, 38.49327, "Hesiod", "Orchomenus"], [23.0, 38.5, "Luke the Evangelist", "Greece"], [23.73787, 37.96316, "Giorgos Seferis", "First Cemetery of Athens"], [22.3192, 40.4875, "Philip II of Macedon", "Tomb of Philip ΙΙ"], [25.13066, 35.33271, "Nikos Kazantzakis", "Fortifications of Heraklion"], [23.73787, 37.96316, "Odysseas Elytis", "First Cemetery of Athens"], [20.743, 38.692, "Aristotle Onassis", "Skorpios"], [22.42544, 37.07667, "Leonidas I", "Sparta"], [23.79472, 38.15472, "Constantine II of Greece", "Tatoi Royal Cemetery"], [23.73787, 37.96316, "Heinrich Schliemann", "First Cemetery of Athens"], [24.4316, 37.4124, "Basil II", "Agios Ioannis Theologos, Kythnos"], [20.875, 39.6775, "Karolos Papoulias", "Ioannina Island"], [23.79472, 38.15472, "George I of Greece", "Tatoi Royal Cemetery"], [24.05612, 35.52484, "Eleftherios Venizelos", "Venizelos graves"], [23.73787, 37.96316, "Demis Roussos", "First Cemetery of Athens"], [23.9668, 35.49262, "Mikis Theodorakis", "Galatas Chanion Cemetery"], [23.73787, 37.96316, "Melina Mercouri", "First Cemetery of Athens"], [23.79472, 38.15472, "George II of Greece", "Tatoi Royal Cemetery"], [23.79472, 38.15472, "Paul of Greece", "Tatoi Royal Cemetery"], [19.91041, 39.62201, "Ioannis Kapodistrias", "Platytera Monastery"], [22.3673, 37.074, "John VI Kantakouzenos", "Mystras"], [22.87302, 37.80999, "Irene Papas", "Cemetery Chiliomodi Corinthia"], [23.84656, 40.8236, "Alexandros IV of Macedon", "Amphipolis"], [23.73787, 37.96316, "Andreas Papandreou", "First Cemetery of Athens"], [23.79472, 38.15472, "Alexander of Greece", "Tatoi Royal Cemetery"], [23.73787, 37.96316, "Thodoros Angelopoulos", "First Cemetery of Athens"], [22.8333, 39.4167, "John III Doukas Vatatzes", "Magnesia Regional Unit"], [23.9783, 38.1179, "Miltiades", "Miltiades tomb monument at Marathon"], [23.73787, 37.96316, "Katina Paxinou", "First Cemetery of Athens"], [27.92, 36.17, "Alexios V Doukas", "Rhodes"]]</script>
 <script src="../../vendor/maplibre/maplibre-gl.js"></script>
+<script src="../../maptheme.js"></script>
 <script src="../../country.js"></script>
 </body>
 </html>
