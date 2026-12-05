@@ -13,6 +13,7 @@
   --pin-truth-w: 26px; --pin-truth-h: 38px;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }   /* les boutons stylés ne doivent pas réapparaître */
 html, body { margin: 0; }
 body {
   background: var(--bg);

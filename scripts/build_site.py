@@ -25,7 +25,7 @@ SITE = pathlib.Path(__file__).resolve().parent.parent / "site"
 SITE_URL = os.environ.get("SITE_URL", "").rstrip("/")
 # Thème visuel par défaut (fichier site/themes/<THEME>.css, voir build_themes.py).
 # Pour prévisualiser un autre thème sans regénérer : ajouter ?theme=<nom> à l'URL.
-THEME = os.environ.get("THEME", "classique")
+THEME = os.environ.get("THEME", "ofrenda")
 MIN_PEOPLE = 3        # en dessous, pas de fiche pays (contenu trop mince)
 MIN_PLAYABLE = 5      # minimum de personnalités avec photo pour proposer le jeu du pays
 
@@ -414,7 +414,7 @@ def country_page(lang, qid, c, slugs):
     top_block = f"<h2>{t['c_top_places']}</h2><ul>{top_places}</ul>" if top_places else ""
 
     cards = "".join(
-        f"""<li><img loading="lazy" referrerpolicy="no-referrer" src="{e(thumb(p['img'], 160))}" alt="">
+        f"""<li><img loading="lazy" referrerpolicy="no-referrer" src="{e(thumb(p['img'], 120))}" alt="">
         <span><strong>{e(l10(p['name'], lang))}</strong><br><span class="muted">{e(l10(p['burial']['name'], lang))}</span></span></li>"""
         if p.get("img") else
         f"<li><span><strong>{e(l10(p['name'], lang))}</strong><br><span class=\"muted\">{e(l10(p['burial']['name'], lang))}</span></span></li>"

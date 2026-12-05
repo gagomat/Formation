@@ -33,7 +33,7 @@
     });
     map.addLayer({
       id: "graves", type: "circle", source: "graves",
-      paint: { "circle-radius": 6, "circle-color": MapTheme.css("--truth-dot") || "#2f5d50", "circle-stroke-color": "#fff", "circle-stroke-width": 2 },
+      paint: { "circle-radius": 6, "circle-color": MapTheme.css("--truth-dot") || "#2f5d50", "circle-stroke-color": MapTheme.css("--truth-stroke") || "#fff", "circle-stroke-width": 2 },
     });
     map.on("click", "graves", (ev) => {
       // Plusieurs personnes peuvent reposer au même endroit : on les liste toutes.

@@ -48,6 +48,21 @@ cd site && python3 -m http.server 8000 # test local : http://localhost:8000
 `SITE_URL` est nécessaire une fois le nom de domaine choisi : Google exige des
 URL absolues pour le sitemap et les balises hreflang (liens entre les langues).
 
+## Design
+
+Thème par défaut : **ofrenda** (inspiré du Día de Muertos : papel picado, arche
+de cempasúchil autour du portrait, cierge pour la réponse du joueur, chemin de
+pétales sur la carte). Les thèmes sont générés par `scripts/build_themes.py`
+dans `site/themes/` ; `site/style.css` ne contient que la structure.
+
+```
+python3 scripts/build_themes.py               # régénère les thèmes
+THEME=tresor python3 scripts/build_site.py    # autre thème par défaut
+```
+
+Aperçu d'un autre thème sans rien régénérer : ajouter `?theme=classique`,
+`?theme=tresor` ou `?theme=plateau` à l'adresse d'une page.
+
 ## Langues
 
 Textes de l'interface : `site/i18n.js` (jeu) et le dictionnaire `L` de

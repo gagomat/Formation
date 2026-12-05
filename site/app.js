@@ -132,7 +132,7 @@ function fmtDate(iso) {
   if (T.dateOrder === "dmy-de") return `${day} de ${T.months[m - 1]} de ${year}`;
   return `${day} ${T.months[m - 1]} ${year}`;
 }
-const thumb = (url, w = 480) => url ? url.replace(/^http:/, "https:") + `?width=${w}` : "";
+const thumb = (url, w = 500) => url ? url.replace(/^http:/, "https:") + `?width=${w}` : "";
 const fmtKm = (km) => km < 1 ? `${Math.round(km * 1000)} m` : `${Math.round(km).toLocaleString(T.locale)} km`;
 const fmtN = (n) => n.toLocaleString(T.locale);
 function esc(s) { return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }

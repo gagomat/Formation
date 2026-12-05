@@ -10,6 +10,7 @@ La structure commune est dans site/style.css.
 Polices : fichiers WOFF2 auto-hébergés dans site/fonts/ (licence SIL OFL),
 copiés depuis les paquets npm @fontsource/* (voir FONTS ci-dessous).
 """
+import math
 import pathlib
 import urllib.parse
 
@@ -39,6 +40,13 @@ def font_face(family, file, weight=400, subsets=("latin", "latin-ext")):
     return "\n".join(rules)
 
 
+def fill(template, **values):
+    """Remplace les @nom@ d'un gabarit CSS (évite d'échapper les % et les accolades)."""
+    for k, v in values.items():
+        template = template.replace(f"@{k}@", v)
+    return template
+
+
 # Polices à copier depuis @fontsource/<paquet>@5.3.0 : (paquet, graisses, sous-ensembles)
 FONTS = {
     "sancreek": ([400], ["latin", "latin-ext"]),
@@ -62,50 +70,182 @@ def circle_path(cx, cy, r):
     return f"M{cx - r} {cy}a{r} {r} 0 1 0 {2 * r} 0a{r} {r} 0 1 0 {-2 * r} 0Z"
 
 
+# --- Ofrenda (Día de Muertos)
+
+PICADO = ["#E4007C", "#F29A0E", "#00A6A6", "#9B5DE5", "#FFD23F", "#5BBA47"]
+
+
+def ellipse_path(cx, cy, rx, ry, rot):
+    """Ellipse inclinée en chemin SVG (pour les découpes à motif de pétales)."""
+    a = math.radians(rot)
+    x1, y1 = cx - rx * math.cos(a), cy - rx * math.sin(a)
+    x2, y2 = cx + rx * math.cos(a), cy + rx * math.sin(a)
+    return (f"M{x1:.2f} {y1:.2f}A{rx} {ry} {rot} 1 0 {x2:.2f} {y2:.2f}"
+            f"A{rx} {ry} {rot} 1 0 {x1:.2f} {y1:.2f}Z")
+
+
+def picado_motif(kind, cx, cy):
+    """Découpes d'un fanion (règle pair-impair : trou, puis îlot de papier, puis trou…)."""
+    if kind == "calavera":
+        head = (f"M{cx - 8} {cy + 1}C{cx - 8} {cy - 6} {cx - 4.5} {cy - 9} {cx} {cy - 9}"
+                f"C{cx + 4.5} {cy - 9} {cx + 8} {cy - 6} {cx + 8} {cy + 1}C{cx + 8} {cy + 4} {cx + 5.5} {cy + 5} "
+                f"{cx + 4.5} {cy + 6}V{cy + 9}H{cx - 4.5}V{cy + 6}C{cx - 5.5} {cy + 5} {cx - 8} {cy + 4} {cx - 8} {cy + 1}Z")
+        return (circle_path(cx, cy, 13.5) + head
+                + circle_path(cx - 3.4, cy, 2.4) + circle_path(cx + 3.4, cy, 2.4)
+                + f"M{cx} {cy + 2.6}L{cx + 1.3} {cy + 4.8}H{cx - 1.3}Z")
+    if kind == "flor":
+        petals = "".join(ellipse_path(cx + 8 * math.cos(math.radians(a)), cy + 8 * math.sin(math.radians(a)), 5, 2.4, a)
+                         for a in range(0, 360, 45))
+        return petals + circle_path(cx, cy, 2.6)
+    if kind == "corazon":
+        return (f"M{cx} {cy + 10}C{cx - 14} {cy + 1} {cx - 11} {cy - 11} {cx} {cy - 4}"
+                f"C{cx + 11} {cy - 11} {cx + 14} {cy + 1} {cx} {cy + 10}Z" + circle_path(cx, cy - 1, 2.2))
+    # rejilla : treillis de losanges
+    out = ""
+    for dx in (-8, 0, 8):
+        for dy in (-8, 0, 8):
+            if abs(dx) + abs(dy) <= 8:
+                x, y = cx + dx, cy + dy
+                out += f"M{x} {y - 3.6}L{x + 3.6} {y}L{x} {y + 3.6}L{x - 3.6} {y}Z"
+    return out
+
+
+def picado_flag(color, kind, x, y, rot, scale, opacity=1.0):
+    w, h, teeth = 44, 50, 8
+    zig = "".join(f"L{w / 2 - k * w / teeth:.1f} {h if k % 2 else h - 6} " for k in range(1, teeth + 1))
+    outer = f"M{-w / 2} 0H{w / 2}V{h - 6}{zig}Z"
+    holes = "".join(circle_path(-w / 2 + 5 + 4.8 * k, 5, 1.1) for k in range(8))        # pliure
+    holes += "".join(f"M{-w / 2 + 4 + 4.5 * k} {h - 11}l2 3.4h-4z" for k in range(8))    # frise du bas
+    holes += picado_motif(kind, 0, 22)
+    return (f"<path transform='translate({x:.1f} {y:.1f}) rotate({rot:.1f}) scale({scale})' d='{outer}{holes}' "
+            f"fill='{color}' fill-rule='evenodd' opacity='{opacity}'/>")
+
+
 def papel_picado():
-    """Bande de papel picado : fanions découpés (losange, ronds) sur une ficelle."""
-    colors = ["#E4007C", "#F29A0E", "#00A6A6", "#9B5DE5", "#FFD23F"]
-    w, gap = 52, 8
-    parts = ["<line x1='0' y1='3' x2='300' y2='3' stroke='#F7EAD8' stroke-width='1.5' opacity='.7'/>"]
-    for i, c in enumerate(colors):
-        x = i * (w + gap) + gap / 2
-        zig = "".join(f"L{x + w - k * w / 8} {44 if k % 2 == 0 else 37} " for k in range(1, 8))
-        outer = f"M{x} 3H{x + w}V37 L{x + w - w / 16} 41 {zig}L{x} 37Z"
-        cx = x + w / 2
-        holes = (f"M{cx} 11L{cx + 7} 20L{cx} 29L{cx - 7} 20Z"
-                 + circle_path(x + 10, 11, 2.4) + circle_path(x + w - 10, 11, 2.4)
-                 + circle_path(x + 10, 29, 2.4) + circle_path(x + w - 10, 29, 2.4)
-                 + circle_path(cx, 20, 1.8))
-        parts.append(f"<path d='{outer}{holes}' fill='{c}' fill-rule='evenodd'/>")
-    return svg(f"<svg xmlns='http://www.w3.org/2000/svg' width='300' height='46' viewBox='0 0 300 46'>{''.join(parts)}</svg>")
+    """Deux guirlandes de papel picado qui pendent entre des crochets (motif répétable de 360 px)."""
+    kinds = ["calavera", "flor", "rejilla", "corazon", "flor", "calavera"]
+
+    def row(y0, yc, xs, scale, colors, opacity, dark):
+        parts = [f"<path d='M0 {y0}Q180 {yc} 360 {y0}' fill='none' stroke='{dark}' stroke-width='1.3'/>"]
+        for i, x in enumerate(xs):
+            t = x / 360
+            y = y0 * (1 - t) ** 2 + 2 * yc * t * (1 - t) + y0 * t ** 2
+            slope = 2 * (yc - y0) * (1 - 2 * t) / 360
+            parts.append(picado_flag(colors[i % len(colors)], kinds[i % len(kinds)], x, y,
+                                     math.degrees(math.atan(slope)) * .6, scale, opacity))
+        return "".join(parts)
+
+    back = row(2, 20, [0, 60, 120, 180, 240, 300, 360], .72, PICADO[3:] + PICADO[:3], .5, "#8E79A8")
+    front = row(5, 30, [30, 90, 150, 210, 270, 330], 1, PICADO, 1, "#F7EAD8")
+    return svg("<svg xmlns='http://www.w3.org/2000/svg' width='360' height='76' viewBox='0 0 360 76'>"
+               + back + front + "</svg>")
 
 
 def marigold(cx, cy, scale=1.0):
-    """Fleur de cempasúchil (rose d'Inde) : deux couronnes de pétales."""
-    import math
+    """Fleur de cempasúchil (rose d'Inde) : trois couronnes de pétales."""
     out = []
-    for k in range(11):
-        a = 2 * math.pi * k / 11
-        out.append(f"<circle cx='{cx + 8.5 * scale * math.cos(a):.2f}' cy='{cy + 8.5 * scale * math.sin(a):.2f}' "
-                   f"r='{5 * scale:.2f}' fill='#E07A00'/>")
-    for k in range(8):
-        a = 2 * math.pi * k / 8 + .3
-        out.append(f"<circle cx='{cx + 4.6 * scale * math.cos(a):.2f}' cy='{cy + 4.6 * scale * math.sin(a):.2f}' "
-                   f"r='{4 * scale:.2f}' fill='#FFB627'/>")
-    out.append(f"<circle cx='{cx}' cy='{cy}' r='{2.6 * scale:.2f}' fill='#B8460B'/>")
+    for n, r, size, color, off in ((13, 9.5, 4.4, "#D35F0A", 0), (11, 6.8, 4.2, "#F29A0E", .2), (7, 3.6, 3.4, "#FFC23D", .5)):
+        for k in range(n):
+            a = 2 * math.pi * k / n + off
+            out.append(f"<circle cx='{cx + r * scale * math.cos(a):.2f}' cy='{cy + r * scale * math.sin(a):.2f}' "
+                       f"r='{size * scale:.2f}' fill='{color}'/>")
+    out.append(f"<circle cx='{cx}' cy='{cy}' r='{1.8 * scale:.2f}' fill='#8A3A08'/>")
     return "".join(out)
 
 
+def leaf(cx, cy, rot, scale=1.0):
+    return f"<path transform='translate({cx:.1f} {cy:.1f}) rotate({rot:.0f}) scale({scale})' d='M0 0C4-5 12-5 16 0C12 5 4 5 0 0Z' fill='#2F7D32'/>"
+
+
+def candle(x, y, h, band="#E4007C"):
+    """Cierge : (x, y) = milieu de la base."""
+    top = y - h
+    return (f"<circle cx='{x}' cy='{top - 9}' r='11' fill='#FFB627' opacity='.25'/>"
+            f"<path d='M{x} {top - 20}C{x + 4} {top - 13} {x + 5.5} {top - 9} {x + 5.5} {top - 7}A5.5 5.5 0 0 1 {x - 5.5} {top - 7}"
+            f"C{x - 5.5} {top - 9} {x - 4} {top - 13} {x} {top - 20}Z' fill='#FFB627'/>"
+            f"<path d='M{x} {top - 13}C{x + 2} {top - 10} {x + 2.6} {top - 8} {x + 2.6} {top - 6.5}A2.6 2.6 0 0 1 {x - 2.6} {top - 6.5}"
+            f"C{x - 2.6} {top - 8} {x - 2} {top - 10} {x} {top - 13}Z' fill='#FFF3C4'/>"
+            f"<path d='M{x} {top - 3}V{top}' stroke='#2A1742' stroke-width='1.4'/>"
+            f"<path d='M{x - 9} {top + 2}Q{x - 9} {top} {x - 7} {top}H{x + 7}Q{x + 9} {top} {x + 9} {top + 2}V{y}H{x - 9}Z' fill='#F7EAD8'/>"
+            f"<path d='M{x - 9} {top + 2}h5v7a2 2 0 0 1-4 0z' fill='#FFFFFF' opacity='.8'/>"
+            f"<rect x='{x - 9}' y='{top + h * .45:.1f}' width='18' height='6' fill='{band}'/>"
+            f"<rect x='{x - 9}' y='{top + h * .45 + 8:.1f}' width='18' height='2' fill='#00A6A6'/>")
+
+
+def ofrenda_arch():
+    """Arche de cempasúchil et cierges autour du portrait (même proportion 4:5 que la photo, marge comprise)."""
+    out = []
+    for i, deg in enumerate(range(180, 361, 15)):
+        a = math.radians(deg)
+        x, y = 200 + 200 * math.cos(a), 200 + 200 * math.sin(a)
+        if i % 2 == 0:
+            out.append(leaf(x, y, deg + 60, 1.1))
+        out.append(marigold(round(x, 1), round(y, 1), 1.35 if i % 2 == 0 else 1.05))
+    for side in (0, 400):
+        for j, (y, s) in enumerate(((262, 1.05), (322, .85), (376, .7))):
+            out.append(leaf(side, y + 10, 90 + (40 if side == 0 else -40), .9))
+            out.append(marigold(side, y, s))
+    out.append(candle(22, 512, 64))
+    out.append(candle(378, 512, 52, "#9B5DE5"))
+    return svg("<svg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 440 540'>" + "".join(out) + "</svg>")
+
+
 def ofrenda_truth():
-    return svg("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 48'>"
-               "<path d='M18 47V30' stroke='#3C8D2F' stroke-width='3' stroke-linecap='round'/>"
-               "<path d='M18 40c-5-1-8-4-9-8 5 0 8 3 9 8z' fill='#3C8D2F'/>"
-               + marigold(18, 16) + "</svg>")
+    return svg("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 54'>"
+               "<path d='M20 53V32' stroke='#3C8D2F' stroke-width='3' stroke-linecap='round'/>"
+               "<path d='M20 45c-6-1-9-5-10-9 6 0 9 4 10 9z' fill='#3C8D2F'/>"
+               "<path d='M20 41c5-1 8-4 9-8-5 0-8 3-9 8z' fill='#2F7D32'/>"
+               + marigold(20, 17, 1.2) + "</svg>")
 
 
 def ofrenda_guess():
-    return svg(f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 38'><path d='{TEARDROP}' fill='#00A6A6' "
-               "stroke='#F7EAD8' stroke-width='2'/><path d='M13 7l1.8 3.9 4.2.5-3.1 2.9.8 4.2-3.7-2.1-3.7 2.1.8-4.2-3.1-2.9 4.2-.5z' fill='#F7EAD8'/></svg>")
+    """Votre réponse : un cierge posé sur la carte."""
+    return svg("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 56'>"
+               "<ellipse cx='15' cy='52.5' rx='12' ry='3.2' fill='#00A6A6'/>"
+               + candle(15, 52, 28) + "</svg>")
+
+
+def petal_rain():
+    """Pétales qui tombent quand la réponse s'affiche (motif répétable)."""
+    import random
+    rnd = random.Random(11)
+    colors = ["#F29A0E", "#FFB627", "#D35F0A", "#F29A0E", "#E4007C"]
+    out = []
+    for k in range(18):
+        x, y = rnd.uniform(8, 312), rnd.uniform(8, 352)
+        out.append(f"<ellipse cx='{x:.0f}' cy='{y:.0f}' rx='{rnd.uniform(3.5, 6):.1f}' ry='{rnd.uniform(2, 3.2):.1f}' "
+                   f"transform='rotate({rnd.randint(0, 180)} {x:.0f} {y:.0f})' fill='{colors[k % len(colors)]}' "
+                   f"opacity='{rnd.uniform(.7, 1):.2f}'/>")
+    return svg("<svg xmlns='http://www.w3.org/2000/svg' width='320' height='360'>" + "".join(out) + "</svg>")
+
+
+def night_sky():
+    import random
+    rnd = random.Random(3)
+    out = []
+    for _ in range(34):
+        out.append(f"<circle cx='{rnd.uniform(0, 260):.0f}' cy='{rnd.uniform(0, 260):.0f}' r='{rnd.uniform(.5, 1.3):.1f}' "
+                   f"fill='#F7EAD8' opacity='{rnd.uniform(.12, .4):.2f}'/>")
+    for x, y in ((48, 70), (190, 200)):
+        out.append(f"<path d='M{x} {y - 5}L{x + 1.2} {y - 1.2}L{x + 5} {y}L{x + 1.2} {y + 1.2}L{x} {y + 5}L{x - 1.2} {y + 1.2}"
+                   f"L{x - 5} {y}L{x - 1.2} {y - 1.2}Z' fill='#FFD23F' opacity='.35'/>")
+    return svg("<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'>" + "".join(out) + "</svg>")
+
+
+def divider_flower():
+    return svg("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 22'>"
+               "<path d='M4 11l4-3 4 3-4 3zM58 11l4-3 4 3-4 3z' fill='#E4007C'/>"
+               "<circle cx='20' cy='11' r='1.6' fill='#00A6A6'/><circle cx='50' cy='11' r='1.6' fill='#00A6A6'/>"
+               + marigold(35, 11, .72) + "</svg>")
+
+
+def talavera():
+    """Frise de carreaux (pied de page)."""
+    return svg("<svg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'>"
+               "<rect width='28' height='14' fill='#1F2A6B'/>"
+               "<path d='M14 1.5L20 7 14 12.5 8 7z' fill='#F7EAD8'/><path d='M14 4.2L17 7 14 9.8 11 7z' fill='#00A6A6'/>"
+               "<circle cx='0' cy='7' r='3' fill='#F29A0E'/><circle cx='28' cy='7' r='3' fill='#F29A0E'/>"
+               "<circle cx='14' cy='7' r='1' fill='#E4007C'/></svg>")
 
 
 def calavera():
@@ -183,39 +323,158 @@ THEMES["classique"] = """
 """ % {"pin_guess": classic_pin("#c0392b"), "pin_truth": classic_pin("#2f5d50")}
 
 THEMES["ofrenda"] = font_face("Sancreek", "sancreek/sancreek") + "\n" + \
-    font_face("Karla", "karla/karla", 400) + "\n" + font_face("Karla", "karla/karla", 700) + """
-/* Ofrenda : inspiré du Día de Muertos. Nuit violette, cempasúchil (rose d'Inde),
-   rose mexicain et turquoise ; papel picado en tête, chemin de pétales sur la carte. */
+    font_face("Karla", "karla/karla", 400) + "\n" + font_face("Karla", "karla/karla", 700) + fill("""
+/* Ofrenda : inspiré du Día de Muertos. La fiche du personnage est un petit autel
+   (arche de cempasúchil, cierges), la carte un chemin de pétales ; papel picado en tête.
+   Un seul moment animé : la pluie de pétales quand la réponse s'affiche. */
 :root {
-  --bg: #1D0F2E; --panel: #2A1742; --ink: #F7EAD8; --muted: #CDB8DE; --line: #4B3068;
+  --bg: #1A0C2A; --panel: #2A1742; --ink: #F7EAD8; --muted: #CDB8DE; --line: #4B3068;
   --accent: #F29A0E; --accent-ink: #2A1742; --score: #FFB627; --link: #FF7AC0; --focus: #00C2C2;
   --font-display: 'Sancreek', Georgia, serif; --font-body: 'Karla', system-ui, sans-serif;
-  --person-weight: 400; --person-size: 1.6rem; --brand-weight: 400; --brand-size: 1.6rem; --brand-ink: #FFB627;
-  --header-bg: #1D0F2E; --header-muted: #CDB8DE;
-  --mode-active: #E4007C; --mode-active-ink: #FFFFFF;
+  --person-weight: 400; --person-size: 1.75rem; --brand-weight: 400; --brand-size: 1.7rem; --brand-ink: #FFB627;
+  --header-bg: transparent; --header-muted: #CDB8DE;
   --radius: 6px;
-  --photo-frame: 0 0 0 4px #E4007C, 0 0 0 9px #F29A0E, 0 10px 30px rgba(242,154,14,.25);
+  --photo-frame: 0 0 0 3px #2A1742, 0 0 0 6px #E4007C, 0 16px 40px rgba(0,0,0,.55);
   --photo-bg: #3A2259;
-  --map-style: dark; --map-land: #2B1846; --map-water: #130822; --map-label: #E9D8F4; --map-halo: #1D0F2E; --map-boundary: #8A64B0; --map-road: #3A2259;
-  --route: #F29A0E; --route-dash: 0.2 1.6; --route-width: 5; --truth-dot: #F29A0E; --attrib-bg: rgba(29,15,46,.85); --attrib-ink: #CDB8DE;
-  --pin-guess-img: %(guess)s;
-  --pin-truth-img: %(truth)s; --pin-truth-w: 34px; --pin-truth-h: 46px;
-  --brand-mark: %(mark)s; --brand-mark-size: 34px;
+  --map-style: dark; --map-land: #2B1846; --map-water: #120824; --map-label: #B9A3CF; --map-halo: #1A0C2A; --map-boundary: #7E5BA6; --map-road: #34204F;
+  --route: #F29A0E; --route-dash: 0.1 1.7; --route-width: 6; --truth-dot: #F29A0E; --truth-stroke: #FFE7B0;
+  --attrib-bg: rgba(26,12,42,.85); --attrib-ink: #CDB8DE;
+  --pin-guess-img: @guess@; --pin-guess-w: 26px; --pin-guess-h: 48px;
+  --pin-truth-img: @truth@; --pin-truth-w: 40px; --pin-truth-h: 54px;
+  --brand-mark: @mark@; --brand-mark-size: 40px;
 }
-.top { padding-top: 52px; }
+body {
+  background: radial-gradient(ellipse 90% 60% at 50% -10%, #3B1E5C 0%, transparent 70%) no-repeat,
+              @sky@ 0 0 / 260px 260px, var(--bg);
+}
+
+/* En-tête : guirlandes de papel picado */
+.top { padding-top: 78px; border-bottom: 0; }
 .top::before {
-  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 46px;
-  background: %(picado)s repeat-x 0 0 / 300px 46px; pointer-events: none;
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 76px;
+  background: @picado@ repeat-x 0 0 / 360px 76px; pointer-events: none;
+  animation: picado-in .9s cubic-bezier(.2,.9,.3,1.2) both;
 }
-.modes-bar { background: #241238; }
-.modes button { background: transparent; color: var(--ink); border-color: #5A3A7C; }
-.score, .total { text-shadow: 0 0 18px rgba(255,182,39,.45); font-weight: 400; }
-.person { color: #FFE9C7; }
-.card { background: linear-gradient(180deg, #2A1742 0%%, #241238 100%%); }
-button.secondary { border-color: #E4007C; color: #FFD6EC; }
-.page h1 { font-size: 2.3rem; color: #FFB627; }
-.famous li { background: #2A1742; }
-""" % {"guess": ofrenda_guess(), "truth": ofrenda_truth(), "mark": calavera(), "picado": papel_picado()}
+@keyframes picado-in { from { transform: translateY(-40px); opacity: 0; } }
+.brand { text-shadow: 0 2px 0 #7A1E52; }
+.site-nav a:hover, .site-nav a[aria-current] { color: #FFB627; text-decoration-color: #E4007C; }
+
+/* Modes : petits fanions découpés */
+.modes-bar { background: transparent; border-bottom: 0; padding-top: 4px; }
+.modes button {
+  border: 0; border-radius: 0; padding: 6px 14px 11px; background: #3A2259; color: var(--ink);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 5px), 87.5% 100%, 75% calc(100% - 5px), 62.5% 100%, 50% calc(100% - 5px),
+                     37.5% 100%, 25% calc(100% - 5px), 12.5% 100%, 0 calc(100% - 5px));
+}
+.modes button:hover { background: #4B2E6E; }
+.modes button.active { background: #E4007C; color: #fff; }
+.modes button:focus-visible { clip-path: none; }
+
+/* La fiche : un autel */
+.card {
+  position: relative; border-right: 0;
+  background: radial-gradient(ellipse 120% 50% at 50% 100%, rgba(242,154,14,.14), transparent 70%), linear-gradient(180deg, #2A1742, #221136);
+  box-shadow: inset -1px 0 0 #4B3068;
+}
+.round { color: #FF7AC0; letter-spacing: .02em; }
+.portrait { margin: 26px auto 28px; max-width: 250px; isolation: isolate; }
+.portrait img { border-radius: 50% 50% 6px 6px / 40% 40% 6px 6px; }
+.portrait::before {
+  content: ""; position: absolute; left: -5%; top: 0; width: 110%; aspect-ratio: 440 / 540;
+  transform: translateY(-3.7%); background: @arch@ center / 100% 100% no-repeat; pointer-events: none; z-index: 1;
+}
+.portrait::after {     /* lueur des cierges */
+  content: ""; position: absolute; left: -5%; top: 0; width: 110%; aspect-ratio: 440 / 540; transform: translateY(-3.7%);
+  background: radial-gradient(circle at 9% 79%, rgba(255,182,39,.45), transparent 14%),
+              radial-gradient(circle at 91% 81%, rgba(255,182,39,.4), transparent 13%);
+  pointer-events: none; z-index: 2; mix-blend-mode: screen; animation: flicker 3.2s infinite;
+}
+@keyframes flicker { 0%, 100% { opacity: 1; } 18% { opacity: .75; } 22% { opacity: .95; } 55% { opacity: .82; } 60% { opacity: 1; } 80% { opacity: .88; } }
+.portrait figcaption { position: relative; z-index: 3; text-align: center; margin-top: 10px; }
+.person { color: #FFE9C7; text-align: center; text-shadow: 0 2px 0 #4A1A3F; }
+.dates { text-align: center; color: #FFB627; }
+.desc { text-align: center; }
+
+button.primary, a.button.primary {
+  position: relative; background: linear-gradient(180deg, #FFB627, #F29A0E); border-radius: 4px;
+  box-shadow: 0 3px 0 #A3560A, 0 8px 18px rgba(0,0,0,.35);
+}
+button.primary::after, a.button.primary::after {
+  content: ""; position: absolute; inset: 4px; border: 1.5px dashed rgba(42,23,66,.45); border-radius: 2px; pointer-events: none;
+}
+button.primary:not(:disabled):active, a.button.primary:active { transform: translateY(3px); box-shadow: none; }
+button.secondary { border: 1.5px solid #E4007C; color: #FFD6EC; border-radius: 4px; }
+button.secondary:hover { background: rgba(228,0,124,.12); }
+
+.result, .summary {
+  border-top: 0; padding-top: 30px;
+  background: @divider@ center 0 / 70px 22px no-repeat,
+              linear-gradient(#5A3A7C, #5A3A7C) 0 10px / calc(50% - 44px) 1.5px no-repeat,
+              linear-gradient(#5A3A7C, #5A3A7C) 100% 10px / calc(50% - 44px) 1.5px no-repeat;
+}
+.score, .total { text-align: center; font-weight: 400; text-shadow: 0 0 18px rgba(255,182,39,.5), 0 2px 0 #7A1E52; }
+.score { font-size: 1.9rem; }
+.result #answer { text-align: center; }
+.links { text-align: center; }
+.result .primary { display: block; width: 100%; }
+.summary h2 { text-align: center; color: #FF7AC0; }
+.summary pre { background: #1A0C2A; border: 1px dashed #5A3A7C; }
+.total-running { text-align: center; }
+/* Pétales qui tombent quand la réponse ou le bilan s'affiche */
+.result::before, .summary::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 4;
+  background: @petals@ 0 0 / 320px 360px repeat;
+  animation: petals 2.6s ease-in both;
+}
+@keyframes petals {
+  0% { background-position: 0 -360px; opacity: 0; }
+  15% { opacity: 1; }
+  100% { background-position: 40px 240px; opacity: 0; }
+}
+
+/* Carte */
+.map-wrap::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  box-shadow: inset 0 0 70px 10px rgba(14,5,24,.85);
+}
+.pin-truth { animation: truth-glow 1.6s ease-in-out infinite alternate; }
+@keyframes truth-glow {
+  from { filter: drop-shadow(0 0 3px rgba(255,182,39,.6)); }
+  to { filter: drop-shadow(0 0 12px rgba(255,182,39,.95)); }
+}
+.pin-guess { filter: drop-shadow(0 0 6px rgba(255,182,39,.5)); }
+
+/* Pages de contenu */
+.page h1 { font-size: 2.4rem; color: #FFB627; text-shadow: 0 3px 0 #7A1E52; }
+.page h2 { color: #FFE9C7; }
+.page h2::after {
+  content: ""; display: block; width: 70px; height: 22px; margin-top: 4px;
+  background: @divider@ left center / contain no-repeat;
+}
+.country-map { border: 0; box-shadow: 0 0 0 3px #2A1742, 0 0 0 6px #E4007C, 0 20px 50px rgba(0,0,0,.5); }
+.famous li { background: linear-gradient(180deg, #2E1A49, #261340); border: 0; border-top: 4px solid #E4007C; border-radius: 4px; }
+.famous li:nth-child(6n+2) { border-top-color: #F29A0E; }
+.famous li:nth-child(6n+3) { border-top-color: #00A6A6; }
+.famous li:nth-child(6n+4) { border-top-color: #9B5DE5; }
+.famous li:nth-child(6n+5) { border-top-color: #FFD23F; }
+.famous li:nth-child(6n) { border-top-color: #5BBA47; }
+.famous img { border-radius: 50% 50% 3px 3px / 32% 32% 3px 3px; box-shadow: 0 0 0 2px #F29A0E; }
+.country-list li::before, .place li::marker { color: #F29A0E; }
+.country-list li::before { content: "✿ "; }
+
+.foot {
+  border-top: 0; padding-top: 20px; background: @tiles@ 0 0 / 28px 14px repeat-x, #140A22;
+}
+
+@media (max-width: 760px) {
+  .top { padding-top: 60px; }
+  .top::before { height: 57px; background-size: 270px 57px; }
+  .portrait { width: 104px; margin: 14px 16px 10px 4px; }
+  .portrait::after { display: none; }
+  .person, .dates, .desc { text-align: left; }
+}
+""", guess=ofrenda_guess(), truth=ofrenda_truth(), mark=calavera(), picado=papel_picado(), arch=ofrenda_arch(),
+    petals=petal_rain(), sky=night_sky(), divider=divider_flower(), tiles=talavera())
 
 THEMES["tresor"] = font_face("IM Fell English", "im-fell-english/im-fell-english", 400, ("latin",)) + "\n" + \
     font_face("Alegreya Sans", "alegreya-sans/alegreya-sans", 400) + "\n" + \
