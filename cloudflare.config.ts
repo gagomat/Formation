@@ -5,7 +5,7 @@ import { defineConfig } from "cf/config";
 
 export default defineConfig({
   worker: {
-    name: "ou-repose-t-il",
+    name: "tombtrotter",
     compatibilityDate: "2026-12-05",
     assets: {
       // page.html est servie sans « / » final, dossier/index.html avec.

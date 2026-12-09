@@ -30,7 +30,7 @@ MIN_PLAYABLE = 5      # minimum de personnalités avec photo pour proposer le je
 
 L = {
     "fr": {
-        "site": "Où repose-t-il ?",
+        "site": "Tombtrotter",
         "tagline": "Le jeu des tombes célèbres",
         "game_desc": "Une personnalité, une carte du monde : devinez où elle est enterrée. "
                      "Défi quotidien de 5 manches, données ouvertes Wikidata.",
@@ -78,7 +78,7 @@ L = {
                    "septembre", "octobre", "novembre", "décembre"],
     },
     "en": {
-        "site": "Where Do They Rest?",
+        "site": "Tombtrotter",
         "tagline": "The famous graves game",
         "game_desc": "One famous person, one world map: guess where they are buried. "
                      "A 5-round daily challenge built on Wikidata open data.",
@@ -125,7 +125,7 @@ L = {
                    "September", "October", "November", "December"],
     },
     "es": {
-        "site": "¿Dónde descansa?",
+        "site": "Tombtrotter",
         "tagline": "El juego de las tumbas famosas",
         "game_desc": "Una celebridad, un mapa del mundo: adivina dónde está enterrada. "
                      "Reto diario de 5 rondas con datos abiertos de Wikidata.",
@@ -174,7 +174,7 @@ L = {
                    "septiembre", "octubre", "noviembre", "diciembre"],
     },
     "pt": {
-        "site": "Onde descansa?",
+        "site": "Tombtrotter",
         "tagline": "O jogo dos túmulos famosos",
         "game_desc": "Uma celebridade, um mapa-múndi: adivinhe onde ela está enterrada. "
                      "Desafio diário de 5 rodadas com dados abertos do Wikidata.",

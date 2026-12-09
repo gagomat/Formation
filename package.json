@@ -1,5 +1,5 @@
 {
-  "name": "ou-repose-t-il",
+  "name": "tombtrotter",
   "private": true,
   "type": "module",
   "description": "Jeu : deviner où reposent les personnalités. Site statique servi par Cloudflare Workers.",

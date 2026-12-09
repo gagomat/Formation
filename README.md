@@ -1,4 +1,7 @@
-# Où repose-t-il ? / Where Do They Rest? / ¿Dónde descansa? / Onde descansa?
+# Tombtrotter
+
+Le jeu des tombes célèbres : deviner sur la carte où reposent les personnalités.
+Nom de domaine envisagé : `tombtrotter.com`.
 
 Jeu de géolocalisation des tombes célèbres, en français, anglais, espagnol et portugais.
 Une personnalité décédée s'affiche (photo, dates, description) : le joueur clique
@@ -82,7 +85,7 @@ Outil : la CLI officielle `cf` (version figée dans `package.json`).
 npm ci
 npx cf auth login        # ouvre le navigateur pour se connecter à Cloudflare
 npm run deploy:check     # vérification sans rien envoyer
-npm run deploy           # mise en ligne → https://ou-repose-t-il.<sous-domaine>.workers.dev
+npm run deploy           # mise en ligne → https://tombtrotter.<sous-domaine>.workers.dev
 ```
 
 ### Mise en ligne automatique depuis GitHub
@@ -105,7 +108,7 @@ npm run deploy           # mise en ligne → https://ou-repose-t-il.<sous-domain
 ### Nom de domaine
 
 Le domaine doit être géré par Cloudflare (acheté chez Cloudflare Registrar ou
-transféré). Puis : **Workers & Pages** > `ou-repose-t-il` > **Settings** >
+transféré). Puis : **Workers & Pages** > `tombtrotter` > **Settings** >
 **Domains & Routes** > **Add** > **Custom Domain**. Cloudflare crée l'entrée
 DNS et le certificat HTTPS
 ([doc](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)).
