@@ -1,7 +1,7 @@
 """Génère les pages HTML du site à partir de site/data/graves.json.
 
     python scripts/build_site.py                     # sans URL publique
-    SITE_URL=https://exemple.com python scripts/build_site.py
+    python scripts/build_site.py            (adresse : https://tombtrotter.com)
 
 Pages produites (dans site/) :
     index.html                 jeu (français)
@@ -10,7 +10,7 @@ Pages produites (dans site/) :
     pays/<slug>.html           une fiche par pays (français)
     en/countries/index.html    liste des pays (anglais)
     en/countries/<slug>.html   une fiche par pays (anglais)
-    sitemap.xml, robots.txt    seulement si SITE_URL est défini (URL absolues requises)
+    sitemap.xml, robots.txt    sauf si SITE_URL est vide (URL absolues requises)
 """
 import html
 import json
@@ -22,7 +22,8 @@ import unicodedata
 from collections import Counter, defaultdict
 
 SITE = pathlib.Path(__file__).resolve().parent.parent / "site"
-SITE_URL = os.environ.get("SITE_URL", "").rstrip("/")
+# Adresse publique du site (sitemap, canonical, hreflang). SITE_URL="" pour les désactiver.
+SITE_URL = os.environ.get("SITE_URL", "https://tombtrotter.com").rstrip("/")
 # Thème visuel (fichier site/themes/<THEME>.css, généré par build_themes.py).
 THEME = "ofrenda"
 MIN_PEOPLE = 3        # en dessous, pas de fiche pays (contenu trop mince)
@@ -403,7 +404,7 @@ def country_index(lang, countries, slugs):
     alternates = {lg: f"{PREFIX[lg]}{L[lg]['countries_dir']}/" for lg in L}
     items = sorted(countries.items(), key=lambda kv: (-len(kv[1]["people"]), l10(kv[1]["label"], lang)))
     lis = "\n".join(
-        f'    <li><a href="{slugs[lang][q]}.html">{e(l10(c["label"], lang))}</a> '
+        f'    <li><a href="{slugs[lang][q]}">{e(l10(c["label"], lang))}</a> '
         f'<span class="muted">{t["n_people"](len(c["people"]))}</span></li>'
         for q, c in items)
     return head(lang, f"{t['idx_title']} — {t['site']}", t["idx_intro"], root, alternates) + f"""<body>
@@ -425,7 +426,9 @@ def country_page(lang, qid, c, slugs):
     root = depth(PREFIX[lang]) + "../"
     name = l10(c["label"], lang)
     people = c["people"]
-    alternates = {lg: f"{PREFIX[lg]}{L[lg]['countries_dir']}/{slugs[lg][qid]}.html" for lg in L}
+    # Adresses sans « .html » : c'est la forme servie par Cloudflare (html_handling
+    # « auto-trailing-slash » redirige /x.html vers /x).
+    alternates = {lg: f"{PREFIX[lg]}{L[lg]['countries_dir']}/{slugs[lg][qid]}" for lg in L}
 
     by_place = defaultdict(list)
     for p in people:
@@ -527,7 +530,7 @@ def main():
         urls += [PREFIX[lang], f"{PREFIX[lang]}{L[lang]['countries_dir']}/"]
         for q, c in countries.items():
             (cdir / f"{slugs[lang][q]}.html").write_text(country_page(lang, q, c, slugs))
-            urls.append(f"{PREFIX[lang]}{L[lang]['countries_dir']}/{slugs[lang][q]}.html")
+            urls.append(f"{PREFIX[lang]}{L[lang]['countries_dir']}/{slugs[lang][q]}")
 
     for f in ("sitemap.xml", "robots.txt"):
         (SITE / f).unlink(missing_ok=True)

@@ -24,3 +24,8 @@
 /data/*
   ! Cache-Control
   Cache-Control: public, max-age=3600
+
+# Adresse technique *.workers.dev : ne pas l'indexer (l'adresse officielle est
+# tombtrotter.com). Les pages portent aussi une balise canonical.
+https://tombtrotter.:account.workers.dev/*
+  X-Robots-Tag: noindex

@@ -1,7 +1,7 @@
 # Tombtrotter
 
 Le jeu des tombes célèbres : deviner sur la carte où reposent les personnalités.
-Nom de domaine envisagé : `tombtrotter.com`.
+Adresse : https://tombtrotter.com
 
 Jeu de géolocalisation des tombes célèbres, en français, anglais, espagnol et portugais.
 Une personnalité décédée s'affiche (photo, dates, description) : le joueur clique
@@ -50,13 +50,16 @@ script, pas les fichiers.
 
 ```bash
 python3 scripts/fetch_graves.py 50     # données (50 = nb minimal d'articles Wikipédia) ~7 min
-python3 scripts/build_site.py          # pages
-SITE_URL=https://votre-domaine.com python3 scripts/build_site.py   # + sitemap.xml, robots.txt, hreflang
-cd site && python3 -m http.server 8000 # test local : http://localhost:8000
+python3 scripts/build_site.py          # pages + sitemap.xml, robots.txt, canonical, hreflang
+python3 scripts/serve.py               # aperçu local : http://localhost:8000
 ```
 
-`SITE_URL` est nécessaire une fois le nom de domaine choisi : Google exige des
-URL absolues pour le sitemap et les balises hreflang (liens entre les langues).
+Les adresses publiques sont en `https://tombtrotter.com/…` (variable `SITE_URL`
+de `build_site.py`) et **sans `.html`** (`/pays/mexique`) : c'est la forme que
+sert Cloudflare, qui redirige `/pays/mexique.html` vers `/pays/mexique`
+([doc](https://developers.cloudflare.com/workers/static-assets/routing/advanced/html-handling/)).
+`serve.py` reproduit ce comportement en local (y compris les pages 404) ;
+`python3 -m http.server` ne le fait pas.
 
 ## Design
 
@@ -100,19 +103,29 @@ npm run deploy           # mise en ligne → https://tombtrotter.<sous-domaine>.
 2. Copier l'**Account ID** : **Workers & Pages** > section **Account Details**
    ([doc](https://developers.cloudflare.com/fundamentals/account/find-account-and-zone-ids/)).
 3. GitHub > dépôt > **Settings** > **Secrets and variables** > **Actions** :
-   - secrets `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID` ;
-   - variable `SITE_URL` = l'adresse définitive du site (ex.
-     `https://www.mon-domaine.com`), une fois le domaine choisi : elle active
-     sitemap, robots.txt, canonical et hreflang.
+   secrets `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID`.
 
-### Nom de domaine
+### Nom de domaine : tombtrotter.com
 
-Le domaine doit être géré par Cloudflare (acheté chez Cloudflare Registrar ou
-transféré). Puis : **Workers & Pages** > `tombtrotter` > **Settings** >
-**Domains & Routes** > **Add** > **Custom Domain**. Cloudflare crée l'entrée
-DNS et le certificat HTTPS
+`cloudflare.config.ts` rattache `tombtrotter.com` et `www.tombtrotter.com` au
+Worker à chaque mise en ligne ; Cloudflare crée les entrées DNS et les
+certificats HTTPS
 ([doc](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)).
-Penser ensuite à renseigner `SITE_URL`.
+Si une entrée DNS existe déjà sur ces noms (par exemple une page de parking
+créée à l'achat), la supprimer d'abord : un domaine personnalisé ne peut pas
+être créé sur un nom qui a déjà un enregistrement CNAME.
+
+À faire une fois dans le tableau de bord, domaine `tombtrotter.com` :
+
+1. **Rediriger www vers l'adresse principale** : **Rules** > **Create rule** >
+   **Redirect Rule** ; **Wildcard pattern**, Request URL `https://www.*`,
+   Target URL `https://${1}`, code **301**, **Preserve query string** coché
+   ([doc](https://developers.cloudflare.com/rules/url-forwarding/examples/redirect-www-to-root/)).
+2. **SSL/TLS** > **Edge Certificates** > **Always Use HTTPS** : activé.
+3. Déclarer le site à Google : [Search Console](https://search.google.com/search-console),
+   propriété de type « Domaine » `tombtrotter.com` (vérification par un
+   enregistrement DNS TXT, à ajouter dans Cloudflare), puis envoyer
+   `https://tombtrotter.com/sitemap.xml`.
 
 ### Réglages
 
